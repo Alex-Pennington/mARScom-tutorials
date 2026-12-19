@@ -11,7 +11,8 @@ folder is the demo agent's part (mARScom-tutorials#1).
 | [`plans/demo-video-plan.md`](plans/demo-video-plan.md) | The plan for the recorded and annotated T6 video: Alex's rulings and the research notes on the kiosk relay, audio sources, subtitle sources, encoding and serving. |
 | [`plans/demo-appliance-plan.md`](plans/demo-appliance-plan.md) | The interactive live demo plan. **Parked.** Alex answered "Plan only for now". No droplet exists. |
 | [`reviews/cb93f52d-findings.md`](reviews/cb93f52d-findings.md) | The five open findings on the latest cut, measured offline, with a change request for each owner. |
-| [`captions/`](captions/README.md) | A sanitized editorial caption sample and how it was derived. |
+| [`captions/`](captions/README.md) | The full sanitized editorial caption track of cut `cb93f52d`, a three-minute sample of it, and how both were derived. |
+| [`tools/derive_editorial_track.py`](tools/derive_editorial_track.py) | Derives the full track from the cut's transcript and the run's logs. Its test is `tools/test_derive_editorial_track.py`. |
 | [`tools/derive_editorial_sample.py`](tools/derive_editorial_sample.py) | The small script that derives the sample. |
 
 Each plan opens with a provenance header: source repo, branch, commit, path and what was scrubbed.

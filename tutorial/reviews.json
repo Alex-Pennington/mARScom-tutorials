@@ -3,157 +3,157 @@
   "lessons": {
     "T01/confirm-call": {
       "en_sha256": "84c41cce13a4b157859821fb9e0f5237fe01e4023e2a8be798dabef6486afa5f",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T01-3)",
       "ste_sha256": "6f90aa41378aef75f10eb50f349b5a4245690b6a4fec04e0e09f47959dd9e56c"
     },
     "T01/done": {
       "en_sha256": "d580eef92de99762d260e50f35292c1deb7c518c43aa61f8b9823379772ec915",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T01-3)",
       "ste_sha256": "5bbcf1c71938c23f07084c1a21f41ff2cdf4d758960dfdf2afe04dc72d14092b"
     },
     "T01/set-call": {
       "en_sha256": "8fc65b6b934c9b4fe38fb7875ae846d7d0cb47e02f3c6d65996e99020b1d5d44",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
-      "ste_sha256": "0d986ccca0341e1e5efa6d55543a0787df5817f5ddeebfa143ac52d0662d7a5b"
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T01-3)",
+      "ste_sha256": "6385ab14215b730054c4216dc7aa0338f0e120a50072e45e2448aea9f7ec0fe6"
     },
     "T01/start": {
       "en_sha256": "6e82c8cfecdc0151a6d672c50c345a7d2da47fed5c4b2029f27e4602c0685808",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T01-3)",
       "ste_sha256": "134228657e072c8a160f31b26f75a62d21539867a5d2adc0cd9f6066b5074b86"
     },
     "T01/type-call": {
       "en_sha256": "55d7ff62ddbfff11a40714792a3f9d1f0a0de8bddc8e768d941b4f0343167062",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
-      "ste_sha256": "c2700aadec7bcdd215782a17136b1d65bf235998df88c978325cb332951b7728"
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T01-3)",
+      "ste_sha256": "c59baab112338ee89d45be289cebe62c336a1d2024fbaafbd299049e00621df7"
     },
     "T02/confirm-off": {
       "en_sha256": "898bde3b6059cfe13ddebfdec1f8e434a32d887aa2419621e5695572a2926de3",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T02-3,T02-4)",
       "ste_sha256": "1724dd71d18f2717594dc6601a10f5f39a815dfbf710d3f4c49bcd393ec995ee"
     },
     "T02/confirm-on": {
       "en_sha256": "e481c0bd364a32bf877eaa10d9b444f03fe3d7c56b91f4a4194b0ddeaec64847",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T02-3,T02-4)",
       "ste_sha256": "418ab1c74d880099bb1d4e66a9a96bbb29434911088ff5db6ee8ed471403703d"
     },
     "T02/open-training": {
       "en_sha256": "09886dfbd40c3b8c8eaf94d95defda966fca4eb91d5cf46237571a5d034bac8f",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T02-3,T02-4)",
       "ste_sha256": "2533a36bb942e7f4e850540853ca7f3c47e4c82b4525184020ed82e2383e7a71"
     },
     "T02/start": {
       "en_sha256": "65be49a352a3854bd16c084dcd20b41f904eb9eeb6e520e9d2841cfb53be65d0",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T02-3,T02-4)",
       "ste_sha256": "5aea30ce4498b2801d29093fa1cf6cbd9a5d2611ad6e8af581f957acd4f29807"
     },
     "T02/station-setup": {
       "en_sha256": "b5cf0cc48014ed695f14419d9839a2e0d259cdf3149ae0c8b3f6b87e3fb59a55",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T02-3,T02-4)",
       "ste_sha256": "238c4feac07285774a0a0a9303b7f3dbb92d20233436bef202dbabd8b18d86de"
     },
     "T02/turn-off": {
       "en_sha256": "4de6abd237fa130f2fbe8ee6798731a0f50e55d12fef15cde7aa99c1ba579b42",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T02-3,T02-4)",
       "ste_sha256": "d4e1052f44cb4403b40e8ade1cd303440e68959d1949ae0e3102c38ac24dfe3f"
     },
     "T02/turn-on": {
       "en_sha256": "403f5f47062fe84db939c3514de74d6ef730454194a189e43c0596c76bda25e5",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
-      "ste_sha256": "704105a883282851da32e16a8660a743ea2dd933d1d6789c2662729bb705bd73"
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T02-3,T02-4)",
+      "ste_sha256": "4b52b1fe8f33a25afecf46ee28b792c0ee953a13b4fb74ea5bdd5ac48724e400"
     },
     "T03/open-inbox": {
       "en_sha256": "c8e953d565fed9826b7f16396614d94c9f5b607999be56bf9e1cf6762d2db080",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T03-2,T03-3)",
       "ste_sha256": "c8e953d565fed9826b7f16396614d94c9f5b607999be56bf9e1cf6762d2db080"
     },
     "T03/open-message": {
       "en_sha256": "246af5d117f662a883d5086a2d9460e3ee083bf11e55950fc394487d47f91a5d",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T03-2,T03-3)",
       "ste_sha256": "d073ca27cbca5f5061586dd13b09a71656a3218ef9e641a0a932530ce2b6a0f4"
     },
     "T03/pick-row": {
       "en_sha256": "2775cba56909f6ef0dc309fe2dfd379ab56563dde3b43a972927e144cd10d4e1",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
-      "ste_sha256": "ec1c20d17398e3e176c61ada970a1aee6e1a89e5304e9de7e45193fd760f7cc3"
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T03-2,T03-3)",
+      "ste_sha256": "542b0b4c557918a4b0c2d752d71f1c7cd4d232c9869b92568c4546a32a4852d0"
     },
     "T03/start": {
       "en_sha256": "6b94b437b83146ec156af45153caeba9eeb6ee776d1fc6c440338b1ebbb08685",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T03-2,T03-3)",
       "ste_sha256": "26da96149b85776d49fdadf647d7e7ca22de0555e4db8d8b2d4d78ea8accddb8"
     },
     "T04/confirm-send": {
       "en_sha256": "7661ef553c5b753bfa978721e2b7a1bdcb6b6d782ed98aea1fcf507a9bc975ee",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
-      "ste_sha256": "4d8a54e8a58eec62a1f236704d2d38f8c848b058a27fbf3b143078e5ce6c7918"
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T04-2 (note))",
+      "ste_sha256": "7661ef553c5b753bfa978721e2b7a1bdcb6b6d782ed98aea1fcf507a9bc975ee"
     },
     "T04/go-subject": {
       "en_sha256": "6febbf11f94a11a429d4cba29dc8c52157591ac6d4d3ea71e1fba0612eb93948",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T04-2 (note))",
       "ste_sha256": "6febbf11f94a11a429d4cba29dc8c52157591ac6d4d3ea71e1fba0612eb93948"
     },
     "T04/go-text": {
       "en_sha256": "eb316f248c99153e7dfd4ac90c7cdcd2112228383e11eedfe51660502e6296d8",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T04-2 (note))",
       "ste_sha256": "eb316f248c99153e7dfd4ac90c7cdcd2112228383e11eedfe51660502e6296d8"
     },
     "T04/open-compose": {
       "en_sha256": "c8e953d565fed9826b7f16396614d94c9f5b607999be56bf9e1cf6762d2db080",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T04-2 (note))",
       "ste_sha256": "c8e953d565fed9826b7f16396614d94c9f5b607999be56bf9e1cf6762d2db080"
     },
     "T04/send": {
       "en_sha256": "7ca1cef61f91579f7a9bfe4e739ac339fa70e2da2f426ee7599178acf605c715",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T04-2 (note))",
       "ste_sha256": "7ca1cef61f91579f7a9bfe4e739ac339fa70e2da2f426ee7599178acf605c715"
     },
     "T04/start": {
       "en_sha256": "16c75a5fe20e323160d60c4e3d3d01685b4d96f72dc89fe75fdd61bd0d66db33",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T04-2 (note))",
       "ste_sha256": "16c75a5fe20e323160d60c4e3d3d01685b4d96f72dc89fe75fdd61bd0d66db33"
     },
     "T04/type-subject": {
       "en_sha256": "72e4a6339bcc9abb59a95cd1c1b67be9a7a49b4ce21bf1b11a01a3171c314d10",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T04-2 (note))",
       "ste_sha256": "72e4a6339bcc9abb59a95cd1c1b67be9a7a49b4ce21bf1b11a01a3171c314d10"
     },
     "T04/type-text": {
       "en_sha256": "d8293a421a3deab502c0ba799f8eacaa09bf3ac7a17c32ed3afcd90bf62f6864",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T04-2 (note))",
       "ste_sha256": "ac82c9b36b0525439088c86966ea1835d57925f6a8f36896c9d71435e872bdbc"
     },
     "T04/type-to": {
       "en_sha256": "6a869b64917ed22a92dd0dc7aa00068e33a22ab9a0a161aae22fd86b76e7303c",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T04-2 (note))",
       "ste_sha256": "5f36272a5a78b528da6b4f022b3845f9cc16a99c14bade6942b3eccd04da029d"
     },
     "T05/open-message": {
       "en_sha256": "7ddca6ade04ab5ff910cfa2f38cea4635340d7adcddab70e58dded0697872fe9",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings none)",
       "ste_sha256": "ed3cd75af904d5d5afac5cd32bef0bd8883fc7f6cc89534a103a71c375857542"
     },
     "T05/open-outbox": {
       "en_sha256": "2c4d404fa11b0065ae62735bbcdbd723a6a3aa0e37564f6a185418f33664afcc",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings none)",
       "ste_sha256": "ad0cab476f078aefdb83c61fe60a76c443d66f4bb51e5652699038b0ab155f6b"
     },
     "T05/pick-row": {
       "en_sha256": "8350494ebf04cae91c2485b3655bd0e917164d2dc7af1727d57070a42506412d",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings none)",
       "ste_sha256": "8350494ebf04cae91c2485b3655bd0e917164d2dc7af1727d57070a42506412d"
     },
     "T05/start": {
       "en_sha256": "f5f6a1baee47b34b1b85d0403bfcdcb81bbc302e59136ebd2cfda1b14f6ec1d9",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings none)",
       "ste_sha256": "563707c72363098cc362b292ab04d3b12e152d02f38e8087c7b0efa991d7b53b"
     },
     "T06/look-last-call": {
       "en_sha256": "d87958961087a713f6512e490cc93567b292fbc9edbd2423b7666c9570af0a57",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings none)",
       "ste_sha256": "286188000786e5a005cd58e8d3990235eb2aeb2d264e1c8f73f0a750d8f575f7"
     },
     "T06/look-strip": {
       "en_sha256": "1d59d041a64e1f1d9cb458c0b8fb000679004a554672169b8300ddef12250a71",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings none)",
       "ste_sha256": "25b4c3b2694ceecbcfc4969c536c59fd1dfb33635ac9237a21aee20aa3cabe82"
     },
     "T07/confirm-emcon": {
@@ -183,167 +183,167 @@
     },
     "T08/open-heard": {
       "en_sha256": "31c5ab7b5bfd76fd00e811b64ea8723b6d01afb93e0d6451d52b837ee8d180bb",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
-      "ste_sha256": "a95f3a9f42d49646794a7d34ac43066f96ffbd7a37a6eb3e8bf1b0041c4b0d77"
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T08-2)",
+      "ste_sha256": "162eb4b1c58a7c1b9e57acadfed40bee10e9784eb1718df395ddc9e3605a38a0"
     },
     "T08/start": {
       "en_sha256": "04f5ceecf13e9cefd4471efb6eca38399bc2f78b8d9bb3efa897b56aa8638d42",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
-      "ste_sha256": "d4713fa78f8f162376bf565b97ef6ac59da38065ee09ae924441f377dd990d2b"
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T08-2)",
+      "ste_sha256": "ef7d9ec7e50be4c596c3e905e26517b4289fbf23ce7946d07fe2202d41534c72"
     },
     "T08/station-setup": {
       "en_sha256": "4672f77ad810ccc03fc617086e70b06af33b08e455bf097e80d0add5166ff469",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T08-2)",
       "ste_sha256": "4672f77ad810ccc03fc617086e70b06af33b08e455bf097e80d0add5166ff469"
     },
     "T09/confirm-load": {
       "en_sha256": "b2568e5e89bc57a916c3f327b6f50147c60a684935f17db6c323a4e46f4c0e68",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
-      "ste_sha256": "b2568e5e89bc57a916c3f327b6f50147c60a684935f17db6c323a4e46f4c0e68"
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T09-3)",
+      "ste_sha256": "b59d1e7aaa844d772c946e0e9cce0debb25383cd4d857b1e4e7247f8bac721a5"
     },
     "T09/go-on": {
       "en_sha256": "4f20221384fa1767e2cf15d16483a528ef7ebcc34fabbaac673c592f39f36e94",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T09-3)",
       "ste_sha256": "4f20221384fa1767e2cf15d16483a528ef7ebcc34fabbaac673c592f39f36e94"
     },
     "T09/load-tape": {
       "en_sha256": "a26094bdf4f86c854bed5756b21327394db5f79ef88d070132d9f73b3469dc23",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T09-3)",
       "ste_sha256": "a26094bdf4f86c854bed5756b21327394db5f79ef88d070132d9f73b3469dc23"
     },
     "T09/open-keys": {
       "en_sha256": "5553c3544dc72e5aa6d5f77b2b09e276669e6e30a07e1c8c3190db1a13f6105c",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T09-3)",
       "ste_sha256": "e21271272c084b73ec6918401616ac3ef36f1c6daa6c7bb67b84a17c7aa4729a"
     },
     "T09/paste-tape": {
       "en_sha256": "01eb46f637ed9acbbad05b6b2b8087b99813f94f72324ae74ad6a5a01ec4ab3d",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T09-3)",
       "ste_sha256": "01eb46f637ed9acbbad05b6b2b8087b99813f94f72324ae74ad6a5a01ec4ab3d"
     },
     "T09/start": {
       "en_sha256": "16c75a5fe20e323160d60c4e3d3d01685b4d96f72dc89fe75fdd61bd0d66db33",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T09-3)",
       "ste_sha256": "16c75a5fe20e323160d60c4e3d3d01685b4d96f72dc89fe75fdd61bd0d66db33"
     },
     "T09/station-setup": {
       "en_sha256": "a9fe0e76d8f77aa9ed97c1d57678f856da38d6e43f9868d79b5dfa64aa8760fd",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T09-3)",
       "ste_sha256": "a9fe0e76d8f77aa9ed97c1d57678f856da38d6e43f9868d79b5dfa64aa8760fd"
     },
     "T09/submit-tape": {
       "en_sha256": "c28200cdf292dd916670f83cd25bb967dff68d6c5e6a4c5a96a4c0d042aa5e33",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T09-3)",
       "ste_sha256": "c28200cdf292dd916670f83cd25bb967dff68d6c5e6a4c5a96a4c0d042aa5e33"
     },
     "T09/type-word": {
       "en_sha256": "72e4a6339bcc9abb59a95cd1c1b67be9a7a49b4ce21bf1b11a01a3171c314d10",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T09-3)",
       "ste_sha256": "72e4a6339bcc9abb59a95cd1c1b67be9a7a49b4ce21bf1b11a01a3171c314d10"
     },
     "T10/change": {
       "en_sha256": "5e6cb13c84832615371ff9b0ad8e71c1209498234d8e1e3b59958f3152c71f67",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
-      "ste_sha256": "6bed21578f8a0f7997a4efbbbba2e4b173f83bf8bf072944cded84e8d31766d8"
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T10-3,T10-4)",
+      "ste_sha256": "b9529cef4c16a3cfaa0b06634ddde73ee07c71c83ff73c705ec7197cb9390081"
     },
     "T10/clear-value": {
       "en_sha256": "fc28d53aaf549bcfa538ef679a844256f28c0659cfc62f1cdb34091e2d02cbb8",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T10-3,T10-4)",
       "ste_sha256": "fc28d53aaf549bcfa538ef679a844256f28c0659cfc62f1cdb34091e2d02cbb8"
     },
     "T10/confirm-set": {
       "en_sha256": "55f9fdda49bf9555f059fb843fffa686a75a35c97beac02f2cd74d550dfe55cb",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T10-3,T10-4)",
       "ste_sha256": "e645522d22e6acbaabacb0af9b417290987b0736a1172928e0bb4ae3ade14561"
     },
     "T10/find": {
       "en_sha256": "a033fc0d64aed09e342f97e7ef5945cd89d9850ad810e8441c1964269fd1e0da",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
-      "ste_sha256": "40e537c1171379d6f4bf9ec37c0de365324b889f44b699e95231b9728269c568"
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T10-3,T10-4)",
+      "ste_sha256": "96b50bcf8aa11f35d347d6e637fc6fb99649f307874e9506b580909508cacd45"
     },
     "T10/leave-find": {
       "en_sha256": "db47710856d0e2cf740450a161a7fd55759d8bb66dbddeb678f7411583ea9ac6",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T10-3,T10-4)",
       "ste_sha256": "dfbee7c779d6850e97a2bcd815c121e8360d125322583cc0e6d23e358be3d6a2"
     },
     "T10/open-settings": {
       "en_sha256": "e9c034b55879183875412ca3049b90938342e4ca07fc4c766cf1ab1d9ac496c3",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T10-3,T10-4)",
       "ste_sha256": "e9c034b55879183875412ca3049b90938342e4ca07fc4c766cf1ab1d9ac496c3"
     },
     "T10/pick-row": {
       "en_sha256": "de6c91bcafaa2c47ca9b0e1c93745533784c24daa7f8a8409d177f90716e6ad4",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T10-3,T10-4)",
       "ste_sha256": "de6c91bcafaa2c47ca9b0e1c93745533784c24daa7f8a8409d177f90716e6ad4"
     },
     "T10/set": {
       "en_sha256": "71a7f2c70816f6a93e42692415c9b04dd9d97b7018d99732e0ab919eaede4730",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T10-3,T10-4)",
       "ste_sha256": "71a7f2c70816f6a93e42692415c9b04dd9d97b7018d99732e0ab919eaede4730"
     },
     "T10/start": {
       "en_sha256": "16c75a5fe20e323160d60c4e3d3d01685b4d96f72dc89fe75fdd61bd0d66db33",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T10-3,T10-4)",
       "ste_sha256": "16c75a5fe20e323160d60c4e3d3d01685b4d96f72dc89fe75fdd61bd0d66db33"
     },
     "T10/station-setup": {
       "en_sha256": "88cf6015d1726dbaa43fba194b9be2e648c0a0dcb770609dc7971d1f7f4be3e4",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T10-3,T10-4)",
       "ste_sha256": "88cf6015d1726dbaa43fba194b9be2e648c0a0dcb770609dc7971d1f7f4be3e4"
     },
     "T10/type-find": {
       "en_sha256": "72e4a6339bcc9abb59a95cd1c1b67be9a7a49b4ce21bf1b11a01a3171c314d10",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T10-3,T10-4)",
       "ste_sha256": "72e4a6339bcc9abb59a95cd1c1b67be9a7a49b4ce21bf1b11a01a3171c314d10"
     },
     "T10/type-value": {
       "en_sha256": "72e4a6339bcc9abb59a95cd1c1b67be9a7a49b4ce21bf1b11a01a3171c314d10",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T10-3,T10-4)",
       "ste_sha256": "72e4a6339bcc9abb59a95cd1c1b67be9a7a49b4ce21bf1b11a01a3171c314d10"
     },
     "T11/back-to-screen": {
       "en_sha256": "e588a601b3fccd4011fea35dfbea4cd5c5ba92124a9e268037d05fb3c3b0f238",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T11-2,T11-3 (note))",
       "ste_sha256": "746f7553813f9475a094cf6769286de38803776666c27563ebd14a978c3919ed"
     },
     "T11/clear-marks": {
       "en_sha256": "cf5f7fed2ee1138cb3277522b841858c8e30049b8e8ce861b620f602da41ec7e",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T11-2,T11-3 (note))",
       "ste_sha256": "cf5f7fed2ee1138cb3277522b841858c8e30049b8e8ce861b620f602da41ec7e"
     },
     "T11/go-ask": {
       "en_sha256": "5302b91dd98b869c89b53b0e79613e0b9194691447f464aab78c11a0f316eb42",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T11-2,T11-3 (note))",
       "ste_sha256": "72b3b94f88539439ae85703c05a3891c16f4ead259dd414699d81e708a53061c"
     },
     "T11/no-answer": {
       "en_sha256": "f7a18de86539f5b0398d2c456b7d80b29a73cb9d4ac505c435c5f90609158f9a",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
-      "ste_sha256": "2897fb033d21e44d29f08c12504ba924e1c5f1357f7c5127329ffa2f9c38d5d4"
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T11-2,T11-3 (note))",
+      "ste_sha256": "f7a18de86539f5b0398d2c456b7d80b29a73cb9d4ac505c435c5f90609158f9a"
     },
     "T11/open-guide": {
       "en_sha256": "1aff861a31177d7dfe7209b83a066a2ca5e3338f2f1cff51da3b8cea59e27ebb",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T11-2,T11-3 (note))",
       "ste_sha256": "1aff861a31177d7dfe7209b83a066a2ca5e3338f2f1cff51da3b8cea59e27ebb"
     },
     "T11/read-answer": {
       "en_sha256": "227fac020da7dd1c175dcc15ce328f347f23d6847cdfbe7fd0de46e676a4bbb7",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T11-2,T11-3 (note))",
       "ste_sha256": "6653a54656f2bbe758f9c91f3fac8aa1cc48f9aff2e5844a0b2f108efa488671"
     },
     "T11/send-question": {
       "en_sha256": "309cc4744996277602b50082d261b4624dee1328d6312520b74b3943eea27547",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T11-2,T11-3 (note))",
       "ste_sha256": "309cc4744996277602b50082d261b4624dee1328d6312520b74b3943eea27547"
     },
     "T11/start": {
       "en_sha256": "dce072491026434ee9c7ce444b9b52825e57cb2dd7303b244be01383e6a2f27c",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T11-2,T11-3 (note))",
       "ste_sha256": "d027765276403725aaebb824e3438bb80e05c028aa662c29e62374b739f9976f"
     },
     "T11/type-question": {
       "en_sha256": "72e4a6339bcc9abb59a95cd1c1b67be9a7a49b4ce21bf1b11a01a3171c314d10",
-      "reviewer": "tutorials-lessons-worker: author review only, independent review pending",
+      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T11-2,T11-3 (note))",
       "ste_sha256": "72e4a6339bcc9abb59a95cd1c1b67be9a7a49b4ce21bf1b11a01a3171c314d10"
     }
   }

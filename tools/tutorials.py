@@ -5,6 +5,8 @@ Commands
   check          The one verification command: pins, lint, records, lessons, pictures, stale-card report.
   build          Write the walk records and the rendered lessons. `build --check` writes nothing.
   cards          The stale-card report alone.
+  generate-cards Write Apps' guide/ layout from tutorial/cards/ into a disposable copy of Apps under .t/.
+                 `--check` writes nothing and fails on a difference.
   review         `review card ID --reviewer NAME` or `review lesson ID [--step S] --reviewer NAME`.
   sidecar        Write the provenance file of a picture: `sidecar T07.settings.new-en.png`.
   import-walk    One-time import of a Web walk record into tutorial/walks/ (names the steps).
@@ -120,6 +122,23 @@ def cmd_cards(a, root, cfg, web, lesson_rows):
     return rows, unused
 
 
+def cmd_generate_cards(a, root):
+    cfg = config(root)
+    dest = Path(a.apps_copy).resolve()
+    allowed = (Path(root).resolve() / ".t").resolve()
+    if allowed != dest and allowed not in dest.parents:
+        raise Fail(f"{a.apps_copy}: the target must be a disposable copy of Apps under {allowed}; Apps itself is only read", 2)
+    if not dest.is_dir():
+        raise Fail(f"{a.apps_copy}: no such folder. Copy Apps there first, for example `cp -r <apps checkout> {allowed}/apps-copy`", 2)
+    written, same, extra = cardlib.generate(cfg, root, dest, check=a.check)
+    for rel in written:
+        print(("would write " if a.check else "wrote ") + rel)
+    for rel in extra:
+        print(f"extra (no source generates it; left alone): {rel}")
+    print(f"generate-cards: {len(written)} file(s) {'that differ' if a.check else 'written'}, {same} unchanged, {len(extra)} extra")
+    return 1 if a.check and (written or extra) else 0
+
+
 def report(rows, lrows, cap, unused, strict):
     out = []
     for title, rs in (("Guide cards", rows), ("Lesson blocks", lrows)):
@@ -155,6 +174,9 @@ def cmd_check(a, root):
     out, records, lrows = compute(root, cfg, web)
     cap = check_captures(root, records)
     rows, unused = cmd_cards(a, root, cfg, web, lrows)
+    miss, diff, extra = cardlib.apps_drift(cfg, root, repo_dir(cfg, "apps", root))
+    lines.append(f"Apps guide/ against tutorial/cards/ (informational; Apps adopts the sources in its card migration): "
+                 f"{len(miss)} missing, {len(diff)} differ, {len(extra)} extra. Run `generate-cards` on a copy to see the files.")
     txt = "\n".join(lines) + "\n\n" + report(rows, lrows, cap, unused, a.strict)
     if a.report:
         Path(a.report).parent.mkdir(parents=True, exist_ok=True)
@@ -313,6 +335,9 @@ def main(argv=None):
         p.add_argument("--report", help="also write the report to this path (and a .json beside it)")
         if n == "build":
             p.add_argument("--check", action="store_true", help="write nothing; fail if a generated file differs")
+    p = sub.add_parser("generate-cards")
+    p.add_argument("--apps-copy", required=True, help="a disposable copy of Apps under .t/ (never the Apps checkout itself)")
+    p.add_argument("--check", action="store_true", help="write nothing; exit 1 if a file would change")
     p = sub.add_parser("review")
     p.add_argument("what", choices=["card", "lesson"])
     p.add_argument("id")
@@ -343,7 +368,7 @@ def main(argv=None):
             rows, unused = cmd_cards(a, root, cfg, web, lrows)
             print(report(rows, lrows, [], unused, a.strict))
             return 1 if any(r["status"] != "current" and not r.get("waived") for r in rows) else 0
-        return {"review": cmd_review, "sidecar": cmd_sidecar, "import-walk": cmd_import_walk}[a.cmd](a, root)
+        return {"generate-cards": cmd_generate_cards, "review": cmd_review, "sidecar": cmd_sidecar, "import-walk": cmd_import_walk}[a.cmd](a, root)
     except Fail as e:
         print(f"FAIL: {e}", file=sys.stderr)
         return e.code

@@ -1,0 +1,63 @@
+{
+  "notes": [
+    "HEARD gives Last heard as a time: HH:MMZ for today (UTC), DD HH:MMZ before that. A station heard today shows a time with no day."
+  ],
+  "source": {
+    "path": "docs/ui-review/walk-tasks.new.json",
+    "repo": "mARScom-web",
+    "rev": "c791693434a04320957c19cc3e083bd161b7c56a",
+    "task": "f"
+  },
+  "steps": [
+    {
+      "id": "start",
+      "note": "power-on: the start screen; MAIN's Contacts panel lists stations heard, with the time each was last heard, with no key",
+      "reads": [
+        {
+          "tags": [
+            "main-contacts-title"
+          ],
+          "where": "main-contacts"
+        }
+      ],
+      "screen": "MAIN"
+    },
+    {
+      "action": "layer-station",
+      "id": "station-setup",
+      "note": "HEARD is in the Station setup layer only",
+      "reads": [
+        {
+          "tags": [
+            "layer.station"
+          ],
+          "where": "layer"
+        }
+      ],
+      "screen": "MAIN",
+      "table": "fkeys"
+    },
+    {
+      "action": "HEARD",
+      "id": "open-heard",
+      "reads": [
+        {
+          "tags": [
+            "screen-HEARD.help"
+          ],
+          "where": "help-line"
+        },
+        {
+          "tags": [
+            "heard-list.head.last-heard"
+          ],
+          "where": "heard-list-head"
+        }
+      ],
+      "screen": "HEARD",
+      "table": "screens"
+    }
+  ],
+  "task": "find a station heard today",
+  "walk": "f"
+}

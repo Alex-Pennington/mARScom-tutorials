@@ -1,0 +1,91 @@
+{
+  "generatedBy": "tools/tutorials.py build",
+  "row": "new:en",
+  "screenLabels": {
+    "HEARD": "Stations heard (HEARD)",
+    "MAIN": "Start (MAIN)"
+  },
+  "sources": {
+    "mARScom-web": {
+      "files": {
+        "lang/en/new/compose.json": "cc36a1dd97c5b44c0a9884ab061f39875e959fee8e12b6111b5a86eeeef1778c",
+        "lang/en/new/frame.json": "5ba5351dd052725f1d548ea6ec1ae43319b21e54c042d0a322c5d2f3fb52c799",
+        "lang/en/new/radio.json": "fbd0f4f8b22e94b957f74a403518bf04222c0976556720be21d59ba7b488dd20",
+        "sheets/new/frame.json": "a9277e78298294b093aa755d316f98b41e9b04c1ff7b98197f305a7970e57376"
+      },
+      "rev": "c791693434a04320957c19cc3e083bd161b7c56a"
+    }
+  },
+  "steps": [
+    {
+      "id": "start",
+      "n": 1,
+      "note": "power-on: the start screen; MAIN's Contacts panel lists stations heard, with the time each was last heard, with no key",
+      "reads": [
+        {
+          "expected": "Contacts",
+          "tags": [
+            "main-contacts-title"
+          ],
+          "where": "main-contacts"
+        }
+      ],
+      "screen": "MAIN"
+    },
+    {
+      "action": "layer-station",
+      "id": "station-setup",
+      "key": "F8",
+      "label": "Station setup",
+      "n": 2,
+      "note": "HEARD is in the Station setup layer only",
+      "reads": [
+        {
+          "expected": "Station setup",
+          "tags": [
+            "layer.station"
+          ],
+          "where": "layer"
+        }
+      ],
+      "screen": "MAIN",
+      "show": "F8",
+      "table": "fkeys"
+    },
+    {
+      "action": "HEARD",
+      "id": "open-heard",
+      "key": "w",
+      "label": "",
+      "n": 3,
+      "reads": [
+        {
+          "expected": "Every station heard, the most recent first, with your favourites starred.",
+          "tags": [
+            "screen-HEARD.help"
+          ],
+          "where": "help-line"
+        },
+        {
+          "expected": "Last heard",
+          "tags": [
+            "heard-list.head.last-heard"
+          ],
+          "where": "heard-list-head"
+        }
+      ],
+      "screen": "HEARD",
+      "show": "w",
+      "table": "screens"
+    }
+  ],
+  "task": "find a station heard today",
+  "walk": "f",
+  "walkSha256": "f691a31294c7f4c66934402a1288b42e3ffc0aa079df2340f5388e55ede508fc",
+  "walkSource": {
+    "path": "docs/ui-review/walk-tasks.new.json",
+    "repo": "mARScom-web",
+    "rev": "c791693434a04320957c19cc3e083bd161b7c56a",
+    "task": "f"
+  }
+}

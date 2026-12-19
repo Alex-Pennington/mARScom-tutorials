@@ -1,0 +1,97 @@
+{
+  "generatedBy": "tools/tutorials.py build",
+  "row": "new:ste",
+  "screenLabels": {
+    "MAIN": "Start (MAIN)",
+    "MSG-INBOX": "Received (INBOX)",
+    "MSG-VIEW": "Read a message (MSG-VIEW)"
+  },
+  "sources": {
+    "mARScom-web": {
+      "files": {
+        "lang/ste/new/compose.json": "9ea0eaf51e3b5fe4171ad82c7979d5b93edb50cfc1b413b1be77744fc7ca490c",
+        "lang/ste/new/frame.json": "5c42e4be5af2902abdf55ea22711bb7779ff5f626f6ede69e9e5d02a652e6b67",
+        "sheets/new/frame.json": "a9277e78298294b093aa755d316f98b41e9b04c1ff7b98197f305a7970e57376",
+        "sheets/new/msg.json": "2945e430cd469adccdcebc77cb18e475dbd836d73f6b474831196e766ae0224c"
+      },
+      "rev": "c791693434a04320957c19cc3e083bd161b7c56a"
+    }
+  },
+  "steps": [
+    {
+      "id": "start",
+      "n": 1,
+      "note": "power-on: the start screen; MAIN lists the newest received, one line each, with no key",
+      "reads": [
+        {
+          "expected": "Received",
+          "tags": [
+            "main-received-title"
+          ],
+          "where": "main-received"
+        }
+      ],
+      "screen": "MAIN"
+    },
+    {
+      "action": "MSG-INBOX",
+      "id": "open-inbox",
+      "key": "m",
+      "label": "",
+      "n": 2,
+      "reads": [
+        {
+          "expected": "Messages that came in, newest first.",
+          "tags": [
+            "screen-MSG-INBOX.help"
+          ],
+          "where": "help-line"
+        }
+      ],
+      "screen": "MSG-INBOX",
+      "show": "m",
+      "table": "screens"
+    },
+    {
+      "action": "down",
+      "id": "pick-row",
+      "key": "ArrowDown",
+      "label": "Pick",
+      "n": 3,
+      "note": "nothing is selected until the member selects",
+      "reads": [],
+      "screen": "MSG-INBOX",
+      "show": "Up/Down",
+      "table": "msg-list"
+    },
+    {
+      "action": "read",
+      "id": "open-message",
+      "key": "Enter",
+      "label": "Read",
+      "n": 4,
+      "note": "opening it marks it read",
+      "reads": [
+        {
+          "expected": "One message: its text, decoded text, events and properties.",
+          "tags": [
+            "screen-MSG-VIEW.help"
+          ],
+          "where": "help-line"
+        }
+      ],
+      "screen": "MSG-VIEW",
+      "show": "Enter",
+      "table": "msg-inbox"
+    }
+  ],
+  "task": "read a received message",
+  "walk": "a",
+  "walkSha256": "85b9ed94f7989efd9166f079064bec3e031fa81ffd2259519b1cbb85ef05c439",
+  "walkSource": {
+    "path": "docs/ui-review/walk-tasks.new.json",
+    "repo": "mARScom-web",
+    "rev": "c791693434a04320957c19cc3e083bd161b7c56a",
+    "task": "a"
+  }
+}

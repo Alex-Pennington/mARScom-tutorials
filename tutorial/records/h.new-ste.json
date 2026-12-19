@@ -1,0 +1,179 @@
+{
+  "generatedBy": "tools/tutorials.py build",
+  "row": "new:ste",
+  "screenLabels": {
+    "MAIN": "Start (MAIN)",
+    "SETTINGS": "Settings (SETTINGS)"
+  },
+  "sources": {
+    "mARScom-web": {
+      "files": {
+        "lang/ste/new/frame.json": "5c42e4be5af2902abdf55ea22711bb7779ff5f626f6ede69e9e5d02a652e6b67",
+        "lang/ste/new/settings.json": "267a18b3f8dc0b1ee15d576071f55c77f37fe0785d844f9a8c4ac2459c8b2b45",
+        "sheets/new/frame.json": "a9277e78298294b093aa755d316f98b41e9b04c1ff7b98197f305a7970e57376",
+        "sheets/new/radio.json": "5c449e8b2cc5fdf9cceea0bd3014ce936a9750bc12ee1bfaa0c9c9b03decf25a"
+      },
+      "rev": "c791693434a04320957c19cc3e083bd161b7c56a"
+    }
+  },
+  "steps": [
+    {
+      "id": "start",
+      "n": 1,
+      "note": "power-on: the start screen",
+      "reads": [],
+      "screen": "MAIN"
+    },
+    {
+      "action": "layer-station",
+      "id": "station-setup",
+      "key": "F8",
+      "label": "Station setup",
+      "n": 2,
+      "note": "SETTINGS is in the Station setup layer only",
+      "reads": [
+        {
+          "expected": "Station setup",
+          "tags": [
+            "layer.station"
+          ],
+          "where": "layer"
+        }
+      ],
+      "screen": "MAIN",
+      "show": "F8",
+      "table": "fkeys"
+    },
+    {
+      "action": "SETTINGS",
+      "id": "open-settings",
+      "key": "x",
+      "label": "",
+      "n": 3,
+      "reads": [],
+      "screen": "SETTINGS",
+      "show": "x",
+      "table": "screens"
+    },
+    {
+      "action": "find",
+      "id": "find",
+      "key": "/",
+      "label": "Find",
+      "n": 4,
+      "note": "Find: a box that shows only the settings whose label holds what is typed",
+      "reads": [],
+      "screen": "SETTINGS",
+      "show": "/",
+      "table": "radio-SETTINGS"
+    },
+    {
+      "id": "type-find",
+      "n": 5,
+      "reads": [],
+      "screen": "SETTINGS",
+      "typed": "the first words of the label of the setting"
+    },
+    {
+      "id": "leave-find",
+      "key": "Enter",
+      "label": "",
+      "n": 6,
+      "note": "leaves the box and keeps what was typed",
+      "pressSource": "sheets/new/radio.json radio-SETTINGS.find help: Enter or Esc leaves the box",
+      "reads": [],
+      "screen": "SETTINGS",
+      "show": "Enter",
+      "unsheeted": true
+    },
+    {
+      "id": "pick-row",
+      "key": "ArrowDown",
+      "label": "",
+      "n": 7,
+      "pressSource": "docs/ui-review/walk-tasks.new.json task h step 7: no sheet binds the arrow keys on SETTINGS",
+      "reads": [],
+      "screen": "SETTINGS",
+      "show": "Down",
+      "unsheeted": true
+    },
+    {
+      "action": "change",
+      "id": "change",
+      "key": "Enter",
+      "label": "Change",
+      "n": 8,
+      "note": "the box opens holding the value now, with the cursor after it",
+      "reads": [],
+      "screen": "SETTINGS",
+      "show": "Enter",
+      "table": "radio-SETTINGS"
+    },
+    {
+      "id": "clear-value",
+      "key": "Backspace",
+      "label": "",
+      "n": 9,
+      "pressSource": "docs/ui-review/walk-tasks.new.json task h step 9: no sheet binds Backspace in the value box",
+      "reads": [],
+      "screen": "SETTINGS",
+      "show": "Backspace",
+      "unsheeted": true
+    },
+    {
+      "id": "type-value",
+      "n": 10,
+      "reads": [],
+      "screen": "SETTINGS",
+      "typed": "the new value"
+    },
+    {
+      "action": "save",
+      "id": "set",
+      "key": "Ctrl+Enter",
+      "label": "Set",
+      "n": 11,
+      "reads": [
+        {
+          "expected": "Set it?",
+          "tags": [
+            "act.set.ask"
+          ],
+          "where": "confirm"
+        }
+      ],
+      "screen": "SETTINGS",
+      "show": "Ctrl+Enter",
+      "table": "radio-SETTINGS"
+    },
+    {
+      "action": "yes",
+      "id": "confirm-set",
+      "key": "y",
+      "label": "Yes: keyboard only",
+      "n": 12,
+      "note": "saved, and when it takes effect: the row shows the new value and when it takes effect; the screen's own line on when settings take effect",
+      "reads": [
+        {
+          "expected": "takes effect from the next start",
+          "tags": [
+            "act.set.restart"
+          ],
+          "where": "help-line"
+        }
+      ],
+      "screen": "SETTINGS",
+      "show": "y",
+      "table": "confirm"
+    }
+  ],
+  "task": "change a setting, and confirm on screen that it was saved and when it takes effect",
+  "walk": "h",
+  "walkSha256": "b1074d1e0dc1f58e9a0815841eee05abd4248ab3ec59747c1da68dbb3b5253cf",
+  "walkSource": {
+    "path": "docs/ui-review/walk-tasks.new.json",
+    "repo": "mARScom-web",
+    "rev": "c791693434a04320957c19cc3e083bd161b7c56a",
+    "task": "h"
+  }
+}

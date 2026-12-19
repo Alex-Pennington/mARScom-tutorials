@@ -1,0 +1,57 @@
+{
+  "generatedBy": "tools/tutorials.py build",
+  "row": "new:en",
+  "screenLabels": {
+    "MAIN": "Start (MAIN)"
+  },
+  "sources": {
+    "mARScom-web": {
+      "files": {
+        "lang/en/new/compose.json": "cc36a1dd97c5b44c0a9884ab061f39875e959fee8e12b6111b5a86eeeef1778c",
+        "lang/en/new/frame.json": "5ba5351dd052725f1d548ea6ec1ae43319b21e54c042d0a322c5d2f3fb52c799"
+      },
+      "rev": "c791693434a04320957c19cc3e083bd161b7c56a"
+    }
+  },
+  "steps": [
+    {
+      "id": "look-strip",
+      "n": 1,
+      "note": "power-on: the start screen; the status strip reads ale_calls: the one place that answers linked",
+      "reads": [
+        {
+          "expected": "no link",
+          "tags": [
+            "strip.no-link"
+          ],
+          "where": "st-link"
+        }
+      ],
+      "screen": "MAIN"
+    },
+    {
+      "id": "look-last-call",
+      "n": 2,
+      "note": "the Call panel gives the last call, not the link",
+      "reads": [
+        {
+          "expected": "Last call: none",
+          "tags": [
+            "main-last-call.none"
+          ],
+          "where": "main-last-call"
+        }
+      ],
+      "screen": "MAIN"
+    }
+  ],
+  "task": "see whether the station is linked",
+  "walk": "d",
+  "walkSha256": "be202ded12fc5ded698a12d7d4830d74b40a3aa3e4d1547ae12be86d3d88c77b",
+  "walkSource": {
+    "path": "docs/ui-review/walk-tasks.new.json",
+    "repo": "mARScom-web",
+    "rev": "c791693434a04320957c19cc3e083bd161b7c56a",
+    "task": "d"
+  }
+}

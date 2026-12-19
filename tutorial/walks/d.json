@@ -1,0 +1,41 @@
+{
+  "notDeterminable": [
+    "Whether status.link and ale_calls disagree on a real core with a scanner running: T1 has no scanner (Task 3.1). The strip shows the station controller's view either way. (Web walk record, task d, notDeterminable.)"
+  ],
+  "source": {
+    "path": "docs/ui-review/walk-tasks.new.json",
+    "repo": "mARScom-web",
+    "rev": "c791693434a04320957c19cc3e083bd161b7c56a",
+    "task": "d"
+  },
+  "steps": [
+    {
+      "id": "look-strip",
+      "note": "power-on: the start screen; the status strip reads ale_calls: the one place that answers linked",
+      "reads": [
+        {
+          "tags": [
+            "strip.no-link"
+          ],
+          "where": "st-link"
+        }
+      ],
+      "screen": "MAIN"
+    },
+    {
+      "id": "look-last-call",
+      "note": "the Call panel gives the last call, not the link",
+      "reads": [
+        {
+          "tags": [
+            "main-last-call.none"
+          ],
+          "where": "main-last-call"
+        }
+      ],
+      "screen": "MAIN"
+    }
+  ],
+  "task": "see whether the station is linked",
+  "walk": "d"
+}

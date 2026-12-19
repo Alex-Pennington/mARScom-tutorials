@@ -1,0 +1,67 @@
+{
+  "notes": [
+    "Started from a message sent before the walk, as an operator checks one sent earlier."
+  ],
+  "source": {
+    "path": "docs/ui-review/walk-tasks.new.json",
+    "repo": "mARScom-web",
+    "rev": "c791693434a04320957c19cc3e083bd161b7c56a",
+    "task": "c"
+  },
+  "steps": [
+    {
+      "id": "start",
+      "note": "power-on: the start screen; the status strip counts receipts back; it does not say for which message",
+      "screen": "MAIN"
+    },
+    {
+      "action": "MSG-OUTBOX",
+      "id": "open-outbox",
+      "note": "Arrived? names the three marks apart: Frame ACK, Delivery, Station receipt (QSL); the last names the addressee",
+      "reads": [
+        {
+          "tags": [
+            "screen-MSG-OUTBOX.help"
+          ],
+          "where": "help-line"
+        },
+        {
+          "tags": [
+            "arrived-col"
+          ],
+          "where": "outbox-head"
+        }
+      ],
+      "screen": "MSG-OUTBOX",
+      "table": "screens"
+    },
+    {
+      "action": "down",
+      "id": "pick-row",
+      "screen": "MSG-OUTBOX",
+      "table": "msg-list"
+    },
+    {
+      "action": "read",
+      "id": "open-message",
+      "reads": [
+        {
+          "tags": [
+            "arrived-col"
+          ],
+          "where": "view-arrived-title"
+        },
+        {
+          "tags": [
+            "arrived-receipt"
+          ],
+          "where": "view-mark-receipt-label"
+        }
+      ],
+      "screen": "MSG-VIEW",
+      "table": "msg-outbox"
+    }
+  ],
+  "task": "confirm a sent message arrived",
+  "walk": "c"
+}

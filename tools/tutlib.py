@@ -193,12 +193,33 @@ def resolve_record(web, walk_path_text, walk, row):
             a = web.action(lang, st["table"], st["action"])
             out.update({"table": st["table"], "action": st["action"], "key": a["key"], "show": a["show"], "label": a["label"]})
             files[web.table_file[st["table"]]] = None
+        if "press" in st:
+            # A key no sheet binds (for example Tab between form fields). It is taken from a pinned source the
+            # walk names, never from prose, and the record flags it so a reviewer sees it is not sheet-driven.
+            if "table" in st:
+                raise Fail(f"walk {walk['walk']}: step '{st['id']}' has both a table action and a literal press")
+            if not st.get("source"):
+                raise Fail(f"walk {walk['walk']}: step '{st['id']}' presses a key no sheet binds; name the pinned source in 'source'")
+            out.update({"key": st["press"], "show": st.get("show", st["press"]), "label": st.get("label", ""),
+                        "unsheeted": True, "pressSource": st["source"]})
+        if "typed" in st:
+            # What the operator types, described. The text itself is never recorded here: no call, key or sample data.
+            out["typed"] = st["typed"]
         reads = []
         for r in st.get("reads", []):
             text = "".join(web.words(lang, t) for t in r["tags"])
             if r.get("upto"):
                 text = text.split(r["upto"])[0]
-            reads.append({"where": r["where"], "tags": r["tags"], "expected": text})
+            for slot, val in sorted(r.get("slots", {}).items()):
+                text = text.replace("{" + slot + "}", val)
+            left = SLOT_RE.search(text)
+            if left:
+                raise Fail(f"walk {walk['walk']}: step '{st['id']}' read '{r['where']}': the words keep the slot {left.group(0)}. "
+                           f"Fill it with \"slots\" in the walk, or read a tag without slots")
+            item = {"where": r["where"], "tags": r["tags"], "expected": text}
+            if r.get("slots"):
+                item["slots"] = r["slots"]
+            reads.append(item)
             for t in r["tags"]:
                 files[web.tag_file(lang, t)] = None
         out["reads"] = reads
@@ -224,6 +245,7 @@ def resolve_record(web, walk_path_text, walk, row):
 
 # ---------------------------------------------------------------- lessons
 
+SLOT_RE = re.compile(r"\{[A-Za-z_]\w*\}")
 STEP_RE = re.compile(r"^## (\S+)\s*$")
 PH_RE = re.compile(r"\{\{([a-z]+)(?::([^}]+))?\}\}")
 KEY_SHAPES = [
@@ -286,6 +308,10 @@ def fill(path, row, step, prose, rec, web, lang):
             if "key" not in st:
                 raise Fail(f"{path}: step '{st['id']}' uses {{{{key}}}} but the walk presses no key there")
             return st["show"]
+        if kind == "typed":
+            if "typed" not in st:
+                raise Fail(f"{path}: step '{st['id']}' uses {{{{typed}}}} but the walk types nothing there")
+            return st["typed"]
         if kind == "label":
             if "label" not in st:
                 raise Fail(f"{path}: step '{st['id']}' uses {{{{label}}}} but the walk presses no key there")

@@ -1,0 +1,160 @@
+{
+  "generatedBy": "tools/tutorials.py build",
+  "row": "new:ste",
+  "screenLabels": {
+    "MAIN": "Start (MAIN)",
+    "guide": "Guide (GUIDE)"
+  },
+  "sources": {
+    "mARScom-web": {
+      "files": {
+        "lang/ste/new/frame.json": "5c42e4be5af2902abdf55ea22711bb7779ff5f626f6ede69e9e5d02a652e6b67",
+        "sheets/new/bbs.json": "4a80af29f84b466cc95cbb946ceb41fac3a2dc54b0dc275f8b07fe51ccf89ee3",
+        "sheets/new/compose.json": "e11ed8abe8c2a1e284d6b0efcf36673716772f735b348135062945c9dbebdef7"
+      },
+      "rev": "c791693434a04320957c19cc3e083bd161b7c56a"
+    }
+  },
+  "steps": [
+    {
+      "id": "start",
+      "n": 1,
+      "note": "power-on: the start screen; the question is about this screen",
+      "reads": [],
+      "screen": "MAIN"
+    },
+    {
+      "action": "guide",
+      "id": "open-guide",
+      "key": "?",
+      "label": "Guide",
+      "n": 2,
+      "reads": [
+        {
+          "expected": "The guide page for the screen you came from.",
+          "tags": [
+            "screen-guide.help"
+          ],
+          "where": "help-line"
+        }
+      ],
+      "screen": "guide",
+      "show": "?",
+      "table": "main"
+    },
+    {
+      "action": "topic-prev",
+      "id": "go-ask",
+      "key": "ArrowLeft",
+      "label": "Topic",
+      "n": 3,
+      "note": "Ask is the last topic, so Left from the first topic reaches it",
+      "reads": [
+        {
+          "expected": "Ask",
+          "tags": [
+            "guide-ask.topic"
+          ],
+          "where": "guide-topic-ask"
+        }
+      ],
+      "screen": "guide",
+      "show": "ArrowLeft",
+      "table": "guide"
+    },
+    {
+      "id": "type-question",
+      "n": 4,
+      "reads": [],
+      "screen": "guide",
+      "typed": "your question"
+    },
+    {
+      "id": "send-question",
+      "key": "Enter",
+      "label": "",
+      "n": 5,
+      "pressSource": "apps guide/GUIDE-ASK.page KEY Enter: asks the question you typed; e2e/guide-ask.spec.ts askFromMain",
+      "reads": [
+        {
+          "expected": "Wait for the answer. It can take some minutes.",
+          "tags": [
+            "guide-ask.waiting"
+          ],
+          "where": "guide-ask-waiting"
+        }
+      ],
+      "screen": "guide",
+      "show": "Enter",
+      "unsheeted": true
+    },
+    {
+      "id": "read-answer",
+      "n": 6,
+      "reads": [
+        {
+          "expected": "Help:",
+          "tags": [
+            "guide-ask.help"
+          ],
+          "where": "guide-ask-help"
+        }
+      ],
+      "screen": "guide"
+    },
+    {
+      "id": "no-answer",
+      "n": 7,
+      "note": "the two cases in which no answer comes",
+      "reads": [
+        {
+          "expected": "This station cannot get help now. Try again later.",
+          "tags": [
+            "guide-ask.not-reachable"
+          ],
+          "where": "guide-ask-not-reachable"
+        },
+        {
+          "expected": "Help cannot answer this question. Ask it in different words.",
+          "tags": [
+            "guide-ask.refused"
+          ],
+          "where": "guide-ask-refused"
+        }
+      ],
+      "screen": "guide"
+    },
+    {
+      "action": "back",
+      "id": "back-to-screen",
+      "key": "Escape",
+      "label": "Back",
+      "n": 8,
+      "note": "back on the screen you came from; any part the answer named is outlined and numbered",
+      "reads": [],
+      "screen": "MAIN",
+      "show": "Esc",
+      "table": "guide"
+    },
+    {
+      "id": "clear-marks",
+      "key": "Escape",
+      "label": "",
+      "n": 9,
+      "pressSource": "apps guide/GUIDE-ASK.page: Esc again clears them; e2e/guide-ask.spec.ts",
+      "reads": [],
+      "screen": "MAIN",
+      "show": "Esc",
+      "unsheeted": true
+    }
+  ],
+  "task": "ask the guide a question about the screen you are on",
+  "walk": "ask",
+  "walkSha256": "01b21b07eabcb2ce87d295f40fe1c968acb4a999b94355db1ec2065bb68f84d1",
+  "walkSource": {
+    "path": "e2e/guide-ask.spec.ts",
+    "repo": "mARScom-web",
+    "rev": "c791693434a04320957c19cc3e083bd161b7c56a",
+    "task": "Ask from MAIN: the stub answers, Esc shows the named element outlined with its step, Esc clears it"
+  }
+}

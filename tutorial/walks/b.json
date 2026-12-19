@@ -1,0 +1,109 @@
+{
+  "notes": [
+    "The send is queued as audio for the outbox; the stub keys nothing. Whether it went is task c."
+  ],
+  "source": {
+    "path": "docs/ui-review/walk-tasks.new.json",
+    "repo": "mARScom-web",
+    "rev": "c791693434a04320957c19cc3e083bd161b7c56a",
+    "task": "b"
+  },
+  "steps": [
+    {
+      "id": "start",
+      "note": "power-on: the start screen",
+      "screen": "MAIN"
+    },
+    {
+      "action": "compose",
+      "id": "open-compose",
+      "reads": [
+        {
+          "tags": [
+            "screen-MSG-COMPOSE.help"
+          ],
+          "where": "help-line"
+        }
+      ],
+      "screen": "MSG-COMPOSE",
+      "table": "fkeys"
+    },
+    {
+      "id": "type-to",
+      "note": "To",
+      "screen": "MSG-COMPOSE",
+      "typed": "the call of the station you send to"
+    },
+    {
+      "id": "go-subject",
+      "press": "Tab",
+      "screen": "MSG-COMPOSE",
+      "source": "docs/ui-review/walk-tasks.new.json task b step 4: no sheet binds Tab between the fields of the form"
+    },
+    {
+      "id": "type-subject",
+      "note": "Subject",
+      "screen": "MSG-COMPOSE",
+      "typed": "the subject"
+    },
+    {
+      "id": "go-text",
+      "press": "Tab",
+      "screen": "MSG-COMPOSE",
+      "source": "docs/ui-review/walk-tasks.new.json task b step 6: no sheet binds Tab between the fields of the form"
+    },
+    {
+      "id": "type-text",
+      "note": "Text; the urgency is filled in: routine unless changed; filled in by the core, never typed",
+      "reads": [
+        {
+          "tags": [
+            "shown-prec-word.R"
+          ],
+          "where": "f-prec"
+        },
+        {
+          "tags": [
+            "shown-dtg-value"
+          ],
+          "where": "shown-dtg"
+        }
+      ],
+      "screen": "MSG-COMPOSE",
+      "typed": "the text of the message"
+    },
+    {
+      "action": "send",
+      "id": "send",
+      "reads": [
+        {
+          "tags": [
+            "gate.wav-queued"
+          ],
+          "where": "confirm"
+        }
+      ],
+      "screen": "MSG-COMPOSE",
+      "table": "compose"
+    },
+    {
+      "action": "yes",
+      "id": "confirm-send",
+      "reads": [
+        {
+          "slots": {
+            "n": "1"
+          },
+          "tags": [
+            "strip.waiting"
+          ],
+          "where": "st-queued"
+        }
+      ],
+      "screen": "MSG-COMPOSE",
+      "table": "confirm"
+    }
+  ],
+  "task": "send a routine message to one station",
+  "walk": "b"
+}

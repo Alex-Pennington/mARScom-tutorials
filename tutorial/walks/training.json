@@ -1,0 +1,130 @@
+{
+  "notDeterminable": [
+    "How many sample messages the practice store holds. Apps guide/TRAINING.page says about eighty; the stub answers 3 (the spec's done-on line, n: 3). The lesson states no count."
+  ],
+  "source": {
+    "path": "e2e/w4-training.spec.ts",
+    "repo": "mARScom-web",
+    "rev": "c791693434a04320957c19cc3e083bd161b7c56a",
+    "task": "training on from the Station layer, the practice store on every screen, nothing sent, then off"
+  },
+  "steps": [
+    {
+      "id": "start",
+      "note": "power-on: the start screen",
+      "screen": "MAIN"
+    },
+    {
+      "action": "layer-station",
+      "id": "station-setup",
+      "note": "TRAINING is entered and left from the Station layer only",
+      "reads": [
+        {
+          "tags": [
+            "layer.station"
+          ],
+          "where": "layer"
+        }
+      ],
+      "screen": "MAIN",
+      "table": "fkeys"
+    },
+    {
+      "action": "TRAINING",
+      "id": "open-training",
+      "reads": [
+        {
+          "tags": [
+            "screen-TRAINING.help"
+          ],
+          "where": "help-line"
+        },
+        {
+          "tags": [
+            "training-on.off"
+          ],
+          "where": "training-on"
+        }
+      ],
+      "screen": "TRAINING",
+      "table": "screens"
+    },
+    {
+      "action": "enter",
+      "id": "turn-on",
+      "reads": [
+        {
+          "tags": [
+            "training-ask.on.ask"
+          ],
+          "where": "confirm"
+        },
+        {
+          "tags": [
+            "training-ask.title-on"
+          ],
+          "where": "confirm-title"
+        }
+      ],
+      "screen": "TRAINING",
+      "table": "training"
+    },
+    {
+      "action": "yes",
+      "id": "confirm-on",
+      "note": "the title bar shows the badge on every screen while it is on",
+      "reads": [
+        {
+          "tags": [
+            "training-on.on"
+          ],
+          "where": "training-on"
+        },
+        {
+          "tags": [
+            "training"
+          ],
+          "where": "training"
+        }
+      ],
+      "screen": "TRAINING",
+      "table": "confirm"
+    },
+    {
+      "action": "leave",
+      "id": "turn-off",
+      "reads": [
+        {
+          "tags": [
+            "training-ask.off.ask"
+          ],
+          "where": "confirm"
+        },
+        {
+          "tags": [
+            "training-ask.title-off"
+          ],
+          "where": "confirm-title"
+        }
+      ],
+      "screen": "TRAINING",
+      "table": "training"
+    },
+    {
+      "action": "yes",
+      "id": "confirm-off",
+      "reads": [
+        {
+          "tags": [
+            "training-ask.done-off"
+          ],
+          "where": "help-line"
+        }
+      ],
+      "screen": "TRAINING",
+      "table": "confirm"
+    }
+  ],
+  "task": "turn practice traffic on, look around, and turn it off",
+  "walk": "training"
+}

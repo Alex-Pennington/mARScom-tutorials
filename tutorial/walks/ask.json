@@ -1,0 +1,114 @@
+{
+  "notDeterminable": [
+    "What the help agent answers on a real station. The stub answers a fixed practice answer, so the pinned spec cannot show a real answer, its wait or its numbered choices. The lesson names the places to look and teaches no answer text.",
+    "Whether an answer points at parts of the screen. It depends on the answer (apps guide/GUIDE-ASK.page); the spec shows the outline for the stub's answer only."
+  ],
+  "source": {
+    "path": "e2e/guide-ask.spec.ts",
+    "repo": "mARScom-web",
+    "rev": "c791693434a04320957c19cc3e083bd161b7c56a",
+    "task": "Ask from MAIN: the stub answers, Esc shows the named element outlined with its step, Esc clears it"
+  },
+  "steps": [
+    {
+      "id": "start",
+      "note": "power-on: the start screen; the question is about this screen",
+      "screen": "MAIN"
+    },
+    {
+      "action": "guide",
+      "id": "open-guide",
+      "reads": [
+        {
+          "tags": [
+            "screen-guide.help"
+          ],
+          "where": "help-line"
+        }
+      ],
+      "screen": "guide",
+      "table": "main"
+    },
+    {
+      "action": "topic-prev",
+      "id": "go-ask",
+      "note": "Ask is the last topic, so Left from the first topic reaches it",
+      "reads": [
+        {
+          "tags": [
+            "guide-ask.topic"
+          ],
+          "where": "guide-topic-ask"
+        }
+      ],
+      "screen": "guide",
+      "table": "guide"
+    },
+    {
+      "id": "type-question",
+      "screen": "guide",
+      "typed": "your question"
+    },
+    {
+      "id": "send-question",
+      "press": "Enter",
+      "reads": [
+        {
+          "tags": [
+            "guide-ask.waiting"
+          ],
+          "where": "guide-ask-waiting"
+        }
+      ],
+      "screen": "guide",
+      "source": "apps guide/GUIDE-ASK.page KEY Enter: asks the question you typed; e2e/guide-ask.spec.ts askFromMain"
+    },
+    {
+      "id": "read-answer",
+      "reads": [
+        {
+          "tags": [
+            "guide-ask.help"
+          ],
+          "where": "guide-ask-help"
+        }
+      ],
+      "screen": "guide"
+    },
+    {
+      "id": "no-answer",
+      "note": "the two cases in which no answer comes",
+      "reads": [
+        {
+          "tags": [
+            "guide-ask.not-reachable"
+          ],
+          "where": "guide-ask-not-reachable"
+        },
+        {
+          "tags": [
+            "guide-ask.refused"
+          ],
+          "where": "guide-ask-refused"
+        }
+      ],
+      "screen": "guide"
+    },
+    {
+      "action": "back",
+      "id": "back-to-screen",
+      "note": "back on the screen you came from; any part the answer named is outlined and numbered",
+      "screen": "MAIN",
+      "table": "guide"
+    },
+    {
+      "id": "clear-marks",
+      "press": "Escape",
+      "screen": "MAIN",
+      "show": "Esc",
+      "source": "apps guide/GUIDE-ASK.page: Esc again clears them; e2e/guide-ask.spec.ts"
+    }
+  ],
+  "task": "ask the guide a question about the screen you are on",
+  "walk": "ask"
+}

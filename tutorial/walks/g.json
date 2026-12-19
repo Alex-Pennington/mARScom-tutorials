@@ -1,0 +1,107 @@
+{
+  "notDeterminable": [
+    "Whether a real core lists a just-loaded key in 'Keys now'. The stub's rally_status answers a fixed keys_now (src/core/stub-forms.ts:280). A load on a real core with a tape current today would answer it. (Web walk record, task g, notDeterminable.)",
+    "Replace: KEYS offers Zeroize (a key or a whole tape, its indicator typed again, then y). It was not walked: wiping the key in use is not a routine step. This walk stops after the load. (Web walk record, task g, notes.)",
+    "How a held key is put into use: after the load the loaded key shows under the keys held and the keys in use still name the old one; KEYS offers no key that puts a held key into use. (Web walk record, task g, stoppedAt.)"
+  ],
+  "source": {
+    "path": "docs/ui-review/walk-tasks.new.json",
+    "repo": "mARScom-web",
+    "rev": "c791693434a04320957c19cc3e083bd161b7c56a",
+    "task": "g"
+  },
+  "steps": [
+    {
+      "id": "start",
+      "note": "power-on: the start screen",
+      "screen": "MAIN"
+    },
+    {
+      "action": "layer-station",
+      "id": "station-setup",
+      "note": "KEYS is in the Station setup layer only",
+      "reads": [
+        {
+          "tags": [
+            "layer.station"
+          ],
+          "where": "layer"
+        }
+      ],
+      "screen": "MAIN",
+      "table": "fkeys"
+    },
+    {
+      "action": "KEYS",
+      "id": "open-keys",
+      "reads": [
+        {
+          "tags": [
+            "screen-KEYS.help"
+          ],
+          "where": "help-line"
+        }
+      ],
+      "screen": "KEYS",
+      "table": "screens"
+    },
+    {
+      "action": "load",
+      "id": "load-tape",
+      "screen": "KEYS",
+      "table": "keys"
+    },
+    {
+      "id": "paste-tape",
+      "note": "the key tape, pasted into a masked box",
+      "screen": "KEYS",
+      "typed": "the key tape"
+    },
+    {
+      "action": "tape-load",
+      "id": "submit-tape",
+      "reads": [
+        {
+          "slots": {
+            "word": "LOAD"
+          },
+          "tags": [
+            "act.keys.load.type"
+          ],
+          "where": "confirm"
+        }
+      ],
+      "screen": "KEYS",
+      "table": "keys"
+    },
+    {
+      "id": "type-word",
+      "screen": "KEYS",
+      "typed": "the word the box asks for"
+    },
+    {
+      "id": "go-on",
+      "press": "Enter",
+      "screen": "KEYS",
+      "source": "lang/en/new/settings.json act.keys.load.type: the question names Enter after the word"
+    },
+    {
+      "action": "yes",
+      "id": "confirm-load",
+      "note": "the loaded key is listed as held; the key in use is still the one that was in use before",
+      "reads": [
+        {
+          "tags": [
+            "act.keys.loaded"
+          ],
+          "upto": ":",
+          "where": "help-line"
+        }
+      ],
+      "screen": "KEYS",
+      "table": "confirm"
+    }
+  ],
+  "task": "load or replace a key, and confirm on screen that it is the one in use",
+  "walk": "g"
+}

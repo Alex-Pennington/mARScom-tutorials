@@ -1,0 +1,61 @@
+{
+  "source": {
+    "path": "docs/ui-review/walk-tasks.new.json",
+    "repo": "mARScom-web",
+    "rev": "c791693434a04320957c19cc3e083bd161b7c56a",
+    "task": "a"
+  },
+  "steps": [
+    {
+      "id": "start",
+      "note": "power-on: the start screen; MAIN lists the newest received, one line each, with no key",
+      "reads": [
+        {
+          "tags": [
+            "main-received-title"
+          ],
+          "where": "main-received"
+        }
+      ],
+      "screen": "MAIN"
+    },
+    {
+      "action": "MSG-INBOX",
+      "id": "open-inbox",
+      "reads": [
+        {
+          "tags": [
+            "screen-MSG-INBOX.help"
+          ],
+          "where": "help-line"
+        }
+      ],
+      "screen": "MSG-INBOX",
+      "table": "screens"
+    },
+    {
+      "action": "down",
+      "id": "pick-row",
+      "note": "nothing is selected until the member selects",
+      "screen": "MSG-INBOX",
+      "table": "msg-list"
+    },
+    {
+      "action": "read",
+      "id": "open-message",
+      "note": "opening it marks it read",
+      "reads": [
+        {
+          "tags": [
+            "screen-MSG-VIEW.help"
+          ],
+          "where": "help-line"
+        }
+      ],
+      "screen": "MSG-VIEW",
+      "table": "msg-inbox"
+    }
+  ],
+  "task": "read a received message",
+  "walk": "a"
+}

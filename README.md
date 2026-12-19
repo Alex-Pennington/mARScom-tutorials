@@ -103,6 +103,10 @@ The player is not here; where it lives is Alex's decision.
 
 1. Import or write the walk: `python3 -I tools/tutorials.py import-walk <task> --ids <names>` (names one step each; `--hint N=table.action` settles a key bound twice).
 2. Write `tutorial/lessons/Tnn.en.md` and `Tnn.ste.md` with one block per step. Placeholders: `{{key}}`, `{{label}}`, `{{screen}}`, `{{text:TAG}}`, `{{read:WHERE}}`.
+   A step may also carry `typed` (what the operator types, described; never the text itself), `press` with a `source` (a key no sheet
+   binds, such as Tab between form fields; the pinned file that shows it is named, and the record flags the step `unsheeted`), and
+   `reads` with `slots` (fills `{n}`-style slots in the words; an open slot fails the build). A walk lists what the pinned sources
+   cannot settle in `notDeterminable`; write none of it into a lesson.
 3. `python3 -I tools/tutorials.py build`, review the rendered file, `review lesson`, then `sh verification/verify.sh`.
 
 Evidence of the first hand-off: [verification/evidence/first-handoff.md](verification/evidence/first-handoff.md).

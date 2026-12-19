@@ -1,0 +1,158 @@
+{
+  "generatedBy": "tools/tutorials.py build",
+  "row": "new:ste",
+  "screenLabels": {
+    "MAIN": "Start (MAIN)",
+    "MSG-COMPOSE": "New message (COMPOSE)"
+  },
+  "sources": {
+    "mARScom-web": {
+      "files": {
+        "lang/ste/new/compose.json": "9ea0eaf51e3b5fe4171ad82c7979d5b93edb50cfc1b413b1be77744fc7ca490c",
+        "lang/ste/new/frame.json": "5c42e4be5af2902abdf55ea22711bb7779ff5f626f6ede69e9e5d02a652e6b67",
+        "sheets/new/compose.json": "e11ed8abe8c2a1e284d6b0efcf36673716772f735b348135062945c9dbebdef7",
+        "sheets/new/frame.json": "a9277e78298294b093aa755d316f98b41e9b04c1ff7b98197f305a7970e57376"
+      },
+      "rev": "c791693434a04320957c19cc3e083bd161b7c56a"
+    }
+  },
+  "steps": [
+    {
+      "id": "start",
+      "n": 1,
+      "note": "power-on: the start screen",
+      "reads": [],
+      "screen": "MAIN"
+    },
+    {
+      "action": "compose",
+      "id": "open-compose",
+      "key": "F2",
+      "label": "New message",
+      "n": 2,
+      "reads": [
+        {
+          "expected": "Write a message. Fill in To, Subject and Text. The core fills in the rest.",
+          "tags": [
+            "screen-MSG-COMPOSE.help"
+          ],
+          "where": "help-line"
+        }
+      ],
+      "screen": "MSG-COMPOSE",
+      "show": "F2",
+      "table": "fkeys"
+    },
+    {
+      "id": "type-to",
+      "n": 3,
+      "note": "To",
+      "reads": [],
+      "screen": "MSG-COMPOSE",
+      "typed": "the call of the station you send to"
+    },
+    {
+      "id": "go-subject",
+      "key": "Tab",
+      "label": "",
+      "n": 4,
+      "pressSource": "docs/ui-review/walk-tasks.new.json task b step 4: no sheet binds Tab between the fields of the form",
+      "reads": [],
+      "screen": "MSG-COMPOSE",
+      "show": "Tab",
+      "unsheeted": true
+    },
+    {
+      "id": "type-subject",
+      "n": 5,
+      "note": "Subject",
+      "reads": [],
+      "screen": "MSG-COMPOSE",
+      "typed": "the subject"
+    },
+    {
+      "id": "go-text",
+      "key": "Tab",
+      "label": "",
+      "n": 6,
+      "pressSource": "docs/ui-review/walk-tasks.new.json task b step 6: no sheet binds Tab between the fields of the form",
+      "reads": [],
+      "screen": "MSG-COMPOSE",
+      "show": "Tab",
+      "unsheeted": true
+    },
+    {
+      "id": "type-text",
+      "n": 7,
+      "note": "Text; the urgency is filled in: routine unless changed; filled in by the core, never typed",
+      "reads": [
+        {
+          "expected": "Routine",
+          "tags": [
+            "shown-prec-word.R"
+          ],
+          "where": "f-prec"
+        },
+        {
+          "expected": "the core sets it when it sends the message (DTG)",
+          "tags": [
+            "shown-dtg-value"
+          ],
+          "where": "shown-dtg"
+        }
+      ],
+      "screen": "MSG-COMPOSE",
+      "typed": "the text of the message"
+    },
+    {
+      "action": "send",
+      "id": "send",
+      "key": "Ctrl+Enter",
+      "label": "Send",
+      "n": 8,
+      "reads": [
+        {
+          "expected": "Queue it in the outbox of the station as audio (WAV). The core does not key the radio.",
+          "tags": [
+            "gate.wav-queued"
+          ],
+          "where": "confirm"
+        }
+      ],
+      "screen": "MSG-COMPOSE",
+      "show": "Ctrl+Enter",
+      "table": "compose"
+    },
+    {
+      "action": "yes",
+      "id": "confirm-send",
+      "key": "y",
+      "label": "Yes: keyboard only",
+      "n": 9,
+      "reads": [
+        {
+          "expected": "queued 1",
+          "slots": {
+            "n": "1"
+          },
+          "tags": [
+            "strip.waiting"
+          ],
+          "where": "st-queued"
+        }
+      ],
+      "screen": "MSG-COMPOSE",
+      "show": "y",
+      "table": "confirm"
+    }
+  ],
+  "task": "send a routine message to one station",
+  "walk": "b",
+  "walkSha256": "ea98c85674b795cf7ca7f5f643f6f4c0d1a568930d955876ae750985c4176e91",
+  "walkSource": {
+    "path": "docs/ui-review/walk-tasks.new.json",
+    "repo": "mARScom-web",
+    "rev": "c791693434a04320957c19cc3e083bd161b7c56a",
+    "task": "b"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "generatedBy": "tools/tutorials.py build",
+  "row": "new:ste",
+  "screenLabels": {
+    "MAIN": "Start (MAIN)",
+    "MSG-OUTBOX": "Messages to send (OUTBOX)",
+    "MSG-VIEW": "Read a message (MSG-VIEW)"
+  },
+  "sources": {
+    "mARScom-web": {
+      "files": {
+        "lang/ste/new/frame.json": "5c42e4be5af2902abdf55ea22711bb7779ff5f626f6ede69e9e5d02a652e6b67",
+        "lang/ste/new/msg.json": "216fd77546bae3759551ea57685e77ea1382e06746d459eacf35fb36b214647c",
+        "sheets/new/frame.json": "a9277e78298294b093aa755d316f98b41e9b04c1ff7b98197f305a7970e57376",
+        "sheets/new/msg.json": "2945e430cd469adccdcebc77cb18e475dbd836d73f6b474831196e766ae0224c"
+      },
+      "rev": "c791693434a04320957c19cc3e083bd161b7c56a"
+    }
+  },
+  "steps": [
+    {
+      "id": "start",
+      "n": 1,
+      "note": "power-on: the start screen; the status strip counts receipts back; it does not say for which message",
+      "reads": [],
+      "screen": "MAIN"
+    },
+    {
+      "action": "MSG-OUTBOX",
+      "id": "open-outbox",
+      "key": "o",
+      "label": "",
+      "n": 2,
+      "note": "Arrived? names the three marks apart: Frame ACK, Delivery, Station receipt (QSL); the last names the addressee",
+      "reads": [
+        {
+          "expected": "Messages that go, messages on the air, and messages that the core sent or that failed.",
+          "tags": [
+            "screen-MSG-OUTBOX.help"
+          ],
+          "where": "help-line"
+        },
+        {
+          "expected": "Arrived?",
+          "tags": [
+            "arrived-col"
+          ],
+          "where": "outbox-head"
+        }
+      ],
+      "screen": "MSG-OUTBOX",
+      "show": "o",
+      "table": "screens"
+    },
+    {
+      "action": "down",
+      "id": "pick-row",
+      "key": "ArrowDown",
+      "label": "Pick",
+      "n": 3,
+      "reads": [],
+      "screen": "MSG-OUTBOX",
+      "show": "Up/Down",
+      "table": "msg-list"
+    },
+    {
+      "action": "read",
+      "id": "open-message",
+      "key": "Enter",
+      "label": "Read",
+      "n": 4,
+      "reads": [
+        {
+          "expected": "Arrived?",
+          "tags": [
+            "arrived-col"
+          ],
+          "where": "view-arrived-title"
+        },
+        {
+          "expected": "Station receipt (QSL)",
+          "tags": [
+            "arrived-receipt"
+          ],
+          "where": "view-mark-receipt-label"
+        }
+      ],
+      "screen": "MSG-VIEW",
+      "show": "Enter",
+      "table": "msg-outbox"
+    }
+  ],
+  "task": "confirm a sent message arrived",
+  "walk": "c",
+  "walkSha256": "fa66c1e6bd68bca915f581a646fa664310972578c9b666d335780a32ffeb8673",
+  "walkSource": {
+    "path": "docs/ui-review/walk-tasks.new.json",
+    "repo": "mARScom-web",
+    "rev": "c791693434a04320957c19cc3e083bd161b7c56a",
+    "task": "c"
+  }
+}

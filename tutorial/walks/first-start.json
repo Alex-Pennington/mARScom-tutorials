@@ -1,0 +1,84 @@
+{
+  "notDeterminable": [
+    "The START walkthrough's steps 2 to 5 (show the card to the keymaster, choose whose authority, enter the channels, know when the nets meet; apps guide/START.page): this walk covers step 1 only, and the pinned Web has no walk for the others.",
+    "How the member learns the fingerprint to read to the keymaster is shown here (STATION, fingerprint), but the spoken exchange with a keymaster is outside the screens and outside the pinned sources."
+  ],
+  "source": {
+    "path": "e2e/walk.spec.ts",
+    "repo": "mARScom-web",
+    "rev": "c791693434a04320957c19cc3e083bd161b7c56a",
+    "task": "a fresh box: SETUP, then one message sent in the Operate layer"
+  },
+  "steps": [
+    {
+      "id": "start",
+      "note": "a fresh box with no call sign: the first-run screen opens by itself",
+      "reads": [
+        {
+          "tags": [
+            "screen-first-run.help"
+          ],
+          "where": "help-line"
+        }
+      ],
+      "screen": "first-run"
+    },
+    {
+      "id": "type-call",
+      "screen": "first-run",
+      "typed": "the call sign of the station"
+    },
+    {
+      "action": "set",
+      "id": "set-call",
+      "note": "the pinned walk presses Enter in the field; the sheet's help says Enter in the field does the same as this key",
+      "reads": [
+        {
+          "tags": [
+            "setup-ask.ask"
+          ],
+          "where": "confirm"
+        },
+        {
+          "tags": [
+            "setup-ask.l2"
+          ],
+          "where": "confirm-note"
+        }
+      ],
+      "screen": "first-run",
+      "table": "setup"
+    },
+    {
+      "action": "yes",
+      "id": "confirm-call",
+      "note": "the fingerprint stays on STATION until the member moves on",
+      "reads": [
+        {
+          "tags": [
+            "station-fingerprint-hint"
+          ],
+          "where": "station-fingerprint-hint"
+        }
+      ],
+      "screen": "STATION",
+      "table": "confirm"
+    },
+    {
+      "action": "done",
+      "id": "done",
+      "reads": [
+        {
+          "tags": [
+            "screen-MAIN.help"
+          ],
+          "where": "help-line"
+        }
+      ],
+      "screen": "MAIN",
+      "table": "station"
+    }
+  ],
+  "task": "give a fresh box its call and read its fingerprint",
+  "walk": "first-start"
+}

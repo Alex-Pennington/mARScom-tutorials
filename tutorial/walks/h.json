@@ -1,0 +1,111 @@
+{
+  "source": {
+    "path": "docs/ui-review/walk-tasks.new.json",
+    "repo": "mARScom-web",
+    "rev": "c791693434a04320957c19cc3e083bd161b7c56a",
+    "task": "h"
+  },
+  "steps": [
+    {
+      "id": "start",
+      "note": "power-on: the start screen",
+      "screen": "MAIN"
+    },
+    {
+      "action": "layer-station",
+      "id": "station-setup",
+      "note": "SETTINGS is in the Station setup layer only",
+      "reads": [
+        {
+          "tags": [
+            "layer.station"
+          ],
+          "where": "layer"
+        }
+      ],
+      "screen": "MAIN",
+      "table": "fkeys"
+    },
+    {
+      "action": "SETTINGS",
+      "id": "open-settings",
+      "screen": "SETTINGS",
+      "table": "screens"
+    },
+    {
+      "action": "find",
+      "id": "find",
+      "note": "Find: a box that shows only the settings whose label holds what is typed",
+      "screen": "SETTINGS",
+      "table": "radio-SETTINGS"
+    },
+    {
+      "id": "type-find",
+      "screen": "SETTINGS",
+      "typed": "the first words of the label of the setting"
+    },
+    {
+      "id": "leave-find",
+      "note": "leaves the box and keeps what was typed",
+      "press": "Enter",
+      "screen": "SETTINGS",
+      "source": "sheets/new/radio.json radio-SETTINGS.find help: Enter or Esc leaves the box"
+    },
+    {
+      "id": "pick-row",
+      "press": "ArrowDown",
+      "screen": "SETTINGS",
+      "show": "Down",
+      "source": "docs/ui-review/walk-tasks.new.json task h step 7: no sheet binds the arrow keys on SETTINGS"
+    },
+    {
+      "action": "change",
+      "id": "change",
+      "note": "the box opens holding the value now, with the cursor after it",
+      "screen": "SETTINGS",
+      "table": "radio-SETTINGS"
+    },
+    {
+      "id": "clear-value",
+      "press": "Backspace",
+      "screen": "SETTINGS",
+      "source": "docs/ui-review/walk-tasks.new.json task h step 9: no sheet binds Backspace in the value box"
+    },
+    {
+      "id": "type-value",
+      "screen": "SETTINGS",
+      "typed": "the new value"
+    },
+    {
+      "action": "save",
+      "id": "set",
+      "reads": [
+        {
+          "tags": [
+            "act.set.ask"
+          ],
+          "where": "confirm"
+        }
+      ],
+      "screen": "SETTINGS",
+      "table": "radio-SETTINGS"
+    },
+    {
+      "action": "yes",
+      "id": "confirm-set",
+      "note": "saved, and when it takes effect: the row shows the new value and when it takes effect; the screen's own line on when settings take effect",
+      "reads": [
+        {
+          "tags": [
+            "act.set.restart"
+          ],
+          "where": "help-line"
+        }
+      ],
+      "screen": "SETTINGS",
+      "table": "confirm"
+    }
+  ],
+  "task": "change a setting, and confirm on screen that it was saved and when it takes effect",
+  "walk": "h"
+}

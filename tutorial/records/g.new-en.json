@@ -1,0 +1,155 @@
+{
+  "generatedBy": "tools/tutorials.py build",
+  "row": "new:en",
+  "screenLabels": {
+    "KEYS": "Keymasters and cards (KEYS)",
+    "MAIN": "Start (MAIN)"
+  },
+  "sources": {
+    "mARScom-web": {
+      "files": {
+        "lang/en/new/frame.json": "5ba5351dd052725f1d548ea6ec1ae43319b21e54c042d0a322c5d2f3fb52c799",
+        "lang/en/new/settings.json": "c645cd436572f02bd14d9a97f7ff949f01bb8f2b465c80464e155c4bd7cd9728",
+        "sheets/new/bbs.json": "4a80af29f84b466cc95cbb946ceb41fac3a2dc54b0dc275f8b07fe51ccf89ee3",
+        "sheets/new/frame.json": "a9277e78298294b093aa755d316f98b41e9b04c1ff7b98197f305a7970e57376"
+      },
+      "rev": "c791693434a04320957c19cc3e083bd161b7c56a"
+    }
+  },
+  "steps": [
+    {
+      "id": "start",
+      "n": 1,
+      "note": "power-on: the start screen",
+      "reads": [],
+      "screen": "MAIN"
+    },
+    {
+      "action": "layer-station",
+      "id": "station-setup",
+      "key": "F8",
+      "label": "Station setup",
+      "n": 2,
+      "note": "KEYS is in the Station setup layer only",
+      "reads": [
+        {
+          "expected": "Station setup",
+          "tags": [
+            "layer.station"
+          ],
+          "where": "layer"
+        }
+      ],
+      "screen": "MAIN",
+      "show": "F8",
+      "table": "fkeys"
+    },
+    {
+      "action": "KEYS",
+      "id": "open-keys",
+      "key": "j",
+      "label": "",
+      "n": 3,
+      "reads": [
+        {
+          "expected": "Whose key tapes this box takes, and the cards it holds: accept, refuse, check a card by voice.",
+          "tags": [
+            "screen-KEYS.help"
+          ],
+          "where": "help-line"
+        }
+      ],
+      "screen": "KEYS",
+      "show": "j",
+      "table": "screens"
+    },
+    {
+      "action": "load",
+      "id": "load-tape",
+      "key": "L",
+      "label": "Load tape",
+      "n": 4,
+      "reads": [],
+      "screen": "KEYS",
+      "show": "L",
+      "table": "keys"
+    },
+    {
+      "id": "paste-tape",
+      "n": 5,
+      "note": "the key tape, pasted into a masked box",
+      "reads": [],
+      "screen": "KEYS",
+      "typed": "the key tape"
+    },
+    {
+      "action": "tape-load",
+      "id": "submit-tape",
+      "key": "Ctrl+Enter",
+      "label": "Load",
+      "n": 6,
+      "reads": [
+        {
+          "expected": "Type LOAD, Enter, then y to load it.",
+          "slots": {
+            "word": "LOAD"
+          },
+          "tags": [
+            "act.keys.load.type"
+          ],
+          "where": "confirm"
+        }
+      ],
+      "screen": "KEYS",
+      "show": "Ctrl+Enter",
+      "table": "keys"
+    },
+    {
+      "id": "type-word",
+      "n": 7,
+      "reads": [],
+      "screen": "KEYS",
+      "typed": "the word the box asks for"
+    },
+    {
+      "id": "go-on",
+      "key": "Enter",
+      "label": "",
+      "n": 8,
+      "pressSource": "lang/en/new/settings.json act.keys.load.type: the question names Enter after the word",
+      "reads": [],
+      "screen": "KEYS",
+      "show": "Enter",
+      "unsheeted": true
+    },
+    {
+      "action": "yes",
+      "id": "confirm-load",
+      "key": "y",
+      "label": "Yes: keyboard only",
+      "n": 9,
+      "note": "the loaded key is listed as held; the key in use is still the one that was in use before",
+      "reads": [
+        {
+          "expected": "loaded",
+          "tags": [
+            "act.keys.loaded"
+          ],
+          "where": "help-line"
+        }
+      ],
+      "screen": "KEYS",
+      "show": "y",
+      "table": "confirm"
+    }
+  ],
+  "task": "load or replace a key, and confirm on screen that it is the one in use",
+  "walk": "g",
+  "walkSha256": "e330f6fde13f689541f145776158c36f0b457e784addf7da3318e4ba7700d175",
+  "walkSource": {
+    "path": "docs/ui-review/walk-tasks.new.json",
+    "repo": "mARScom-web",
+    "rev": "c791693434a04320957c19cc3e083bd161b7c56a",
+    "task": "g"
+  }
+}

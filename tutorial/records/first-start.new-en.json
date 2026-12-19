@@ -1,0 +1,119 @@
+{
+  "generatedBy": "tools/tutorials.py build",
+  "row": "new:en",
+  "screenLabels": {
+    "MAIN": "Start (MAIN)",
+    "STATION": "This station (STATION)",
+    "first-run": "First start (SETUP)"
+  },
+  "sources": {
+    "mARScom-web": {
+      "files": {
+        "lang/en/new/frame.json": "5ba5351dd052725f1d548ea6ec1ae43319b21e54c042d0a322c5d2f3fb52c799",
+        "lang/en/new/settings.json": "c645cd436572f02bd14d9a97f7ff949f01bb8f2b465c80464e155c4bd7cd9728",
+        "sheets/new/frame.json": "a9277e78298294b093aa755d316f98b41e9b04c1ff7b98197f305a7970e57376",
+        "sheets/new/settings.json": "35d5297bd3f76cf13c5133dfd1b289533ee6db09d69c272a75c9e2c0cf663185"
+      },
+      "rev": "c791693434a04320957c19cc3e083bd161b7c56a"
+    }
+  },
+  "steps": [
+    {
+      "id": "start",
+      "n": 1,
+      "note": "a fresh box with no call sign: the first-run screen opens by itself",
+      "reads": [
+        {
+          "expected": "This box has no call sign yet. Give it the station's call first; nothing else works until then.",
+          "tags": [
+            "screen-first-run.help"
+          ],
+          "where": "help-line"
+        }
+      ],
+      "screen": "first-run"
+    },
+    {
+      "id": "type-call",
+      "n": 2,
+      "reads": [],
+      "screen": "first-run",
+      "typed": "the call sign of the station"
+    },
+    {
+      "action": "set",
+      "id": "set-call",
+      "key": "Ctrl+Enter",
+      "label": "Set the call sign",
+      "n": 3,
+      "note": "the pinned walk presses Enter in the field; the sheet's help says Enter in the field does the same as this key",
+      "reads": [
+        {
+          "expected": "Set the call sign?",
+          "tags": [
+            "setup-ask.ask"
+          ],
+          "where": "confirm"
+        },
+        {
+          "expected": "The call can't be changed here once it is set: check it now.",
+          "tags": [
+            "setup-ask.l2"
+          ],
+          "where": "confirm-note"
+        }
+      ],
+      "screen": "first-run",
+      "show": "Ctrl+Enter",
+      "table": "setup"
+    },
+    {
+      "action": "yes",
+      "id": "confirm-call",
+      "key": "y",
+      "label": "Yes: keyboard only",
+      "n": 4,
+      "note": "the fingerprint stays on STATION until the member moves on",
+      "reads": [
+        {
+          "expected": "Read the fingerprint to your keymaster by voice, so other stations can trust your card.",
+          "tags": [
+            "station-fingerprint-hint"
+          ],
+          "where": "station-fingerprint-hint"
+        }
+      ],
+      "screen": "STATION",
+      "show": "y",
+      "table": "confirm"
+    },
+    {
+      "action": "done",
+      "id": "done",
+      "key": "Enter",
+      "label": "Done: to the start screen",
+      "n": 5,
+      "reads": [
+        {
+          "expected": "The start screen: pick what to do from the keys on the left.",
+          "tags": [
+            "screen-MAIN.help"
+          ],
+          "where": "help-line"
+        }
+      ],
+      "screen": "MAIN",
+      "show": "Enter",
+      "table": "station"
+    }
+  ],
+  "task": "give a fresh box its call and read its fingerprint",
+  "walk": "first-start",
+  "walkSha256": "b8ef085660d9e920a5dc4029108dc70adf1a1b32305734e300154dc4a42c7095",
+  "walkSource": {
+    "path": "e2e/walk.spec.ts",
+    "repo": "mARScom-web",
+    "rev": "c791693434a04320957c19cc3e083bd161b7c56a",
+    "task": "a fresh box: SETUP, then one message sent in the Operate layer"
+  }
+}

@@ -1,0 +1,325 @@
+"""Tests for tools/tutorials.py on a small synthetic tree. Offline. Run: python3 -I -m unittest discover -s verification -p 'test_*.py'"""
+import contextlib
+import io
+import json
+import os
+import shutil
+import struct
+import sys
+import tempfile
+import unittest
+import zlib
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "tools"))
+import tutorials  # noqa: E402
+from tutlib import sha  # noqa: E402
+
+
+def w(p, text):
+    p = Path(p)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text if isinstance(text, str) else json.dumps(text, indent=1))
+
+
+def png():
+    def chunk(t, d):
+        c = struct.pack(">I", len(d)) + t + d
+        return c + struct.pack(">I", zlib.crc32(t + d) & 0xFFFFFFFF)
+    raw = b"\x00\x00\x00\x00"
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
+
+
+PAGE = "PAGE {id}\nTITLE {id}\nKIND screen\nSCREENS {scr}\nBEGIN_TEXT\n{text}\nEND\n"
+
+
+class Tree(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(dir=os.environ.get("TMPDIR") or None))
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        t = self.tmp
+        web, apps = t / "web", t / "apps"
+        for lang in ("en", "ste"):
+            w(web / f"lang/{lang}/new/frame.json", {"text": {
+                "strip.emcon-off": "EMCON off", "strip.emcon-on": "radio silence ON", "layer.station": "Station setup",
+                "screen-MAIN": "Start (MAIN)", "screen-SETTINGS": "Settings (SETTINGS)",
+                "settings-emcon.before": "Radio silence: ", "settings-emcon.off": "OFF", "settings-emcon.on": "ON"}})
+        w(web / "sheets/new/frame.json", {"keys": {
+            "fkeys": {"layer-station": {"key": "F8", "label": "Station setup"}},
+            "screens": {"SETTINGS": {"key": "x"}},
+            "confirm": {"yes": {"key": "y", "label": "Yes"}}}})
+        w(web / "sheets/new/radio.json", {"keys": {"radio-SETTINGS": {"emcon-on": {"key": "e", "label": "Radio silence ON"}}}})
+        w(web / "operator/tests/guide_features.txt", "MAIN main\nSETTINGS radio-SETTINGS emcon-on\n")
+        for cid, scr in (("MAIN", "MAIN"), ("SETTINGS", "SETTINGS"), ("OTHER", "MAIN")):
+            w(apps / f"guide/{cid}.page", PAGE.format(id=cid, scr=scr, text=f"Text of {cid}."))
+            w(web / f"src/core/core-guide/{cid}.page", PAGE.format(id=cid, scr=scr, text=f"Text of {cid}."))
+        for lang in ("en", "ste"):
+            pass
+        self.env = {"TUT_WEB": str(web), "TUT_APPS": str(apps), "TUT_CONTRACTS": str(t / "contracts")}
+        (t / "contracts").mkdir()
+        os.environ.update(self.env)
+        self.addCleanup(lambda: [os.environ.pop(k, None) for k in self.env])
+        root = t / "tut"
+        self.root = root
+        w(root / "tutorial/sources.json", {
+            "repos": {k: {"repo": "x", "rev": "0" * 40} for k in ("web", "apps", "contracts")},
+            "rows": ["new:en", "new:ste"],
+            "cards": {"en": "{apps}/guide", "ste": "{apps}/guide/ste", "mirror": "{web}/src/core/core-guide"},
+            "features": "{web}/operator/tests/guide_features.txt"})
+        w(root / "tutorial/walks/e.json", {"walk": "e", "task": "radio silence", "steps": [
+            {"id": "start", "screen": "MAIN", "reads": [{"where": "st", "tags": ["strip.emcon-off"]}]},
+            {"id": "station-setup", "screen": "MAIN", "table": "fkeys", "action": "layer-station",
+             "reads": [{"where": "layer", "tags": ["layer.station"]}]},
+            {"id": "settings", "screen": "SETTINGS", "table": "screens", "action": "SETTINGS",
+             "reads": [{"where": "row", "tags": ["settings-emcon.before", "settings-emcon.off"]}]},
+            {"id": "emcon-on", "screen": "SETTINGS", "table": "radio-SETTINGS", "action": "emcon-on"},
+            {"id": "confirm", "screen": "SETTINGS", "table": "confirm", "action": "yes",
+             "reads": [{"where": "st", "tags": ["strip.emcon-on"]}]}]})
+        self.en = ("---\nid: T07\ntitle: Radio silence\ntask: Turn it on.\nwalk: e\n---\n\n"
+                   "## start\nThe strip shows **{{read:st}}**.\n\n## station-setup\nPress {{key}} for {{label}}.\n\n"
+                   "## settings\nPress {{key}} for {{screen}}. It reads **{{read:row}}**\n\n"
+                   "## emcon-on\nPress {{key}}.\n\n## confirm\nPress {{key}}. The strip shows **{{read:st}}**.\n")
+        self.ste = self.en.replace("title: Radio silence", "title: Radio silence STE")
+        w(root / "tutorial/lessons/T07.en.md", self.en)
+        w(root / "tutorial/lessons/T07.ste.md", self.ste)
+        self.web, self.apps = web, apps
+
+    def run_cmd(self, *args, root=None):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            rc = tutorials.main(["--root", str(root or self.root), *args])
+        return rc, out.getvalue() + err.getvalue()
+
+    def build(self):
+        rc, out = self.run_cmd("build", "--no-pin-check")
+        self.assertEqual(rc, 0, out)
+
+    def review_all(self):
+        self.assertEqual(self.run_cmd("review", "lesson", "T07", "--reviewer", "t")[0], 0)
+        self.build()
+
+    def set_ste_cards(self, ids=("MAIN", "SETTINGS", "OTHER")):
+        for cid in ids:
+            en = (self.apps / f"guide/{cid}.page").read_bytes()
+            w(self.apps / f"guide/ste/{cid}.page", f"; EN_SHA256 {sha(en)}\n" + en.decode().replace("Text of", "STE text of"))
+            self.assertEqual(self.run_cmd("review", "card", cid, "--reviewer", "t")[0], 0)
+
+    def check(self, *extra):
+        return self.run_cmd("check", "--no-pin-check", *extra)
+
+
+class TestWalk(Tree):
+    def test_key_comes_from_sheet_and_follows_a_change(self):
+        self.build()
+        rec = json.loads((self.root / "tutorial/records/e.new-en.json").read_text())
+        self.assertEqual([s.get("key") for s in rec["steps"]], [None, "F8", "x", "e", "y"])
+        self.assertIn("Press e.", (self.root / "tutorial/build/new-en/T07.md").read_text())
+        sheet = self.web / "sheets/new/radio.json"
+        sheet.write_text(sheet.read_text().replace('"e"', '"E"'))
+        rc, out = self.run_cmd("build", "--check", "--no-pin-check")
+        self.assertEqual(rc, 1)
+        self.assertIn("sheets/new/radio.json", out)
+        self.build()
+        rec = json.loads((self.root / "tutorial/records/e.new-en.json").read_text())
+        self.assertEqual(rec["steps"][3]["key"], "E")  # no walk or lesson edit
+        self.assertIn("Press E.", (self.root / "tutorial/build/new-en/T07.md").read_text())
+
+    def test_second_build_changes_nothing(self):
+        self.build()
+        before = {p: p.read_text() for p in (self.root / "tutorial").rglob("*") if p.is_file()}
+        rc, out = self.run_cmd("build", "--no-pin-check")
+        self.assertIn("0 file(s) written", out)
+        self.assertEqual(before, {p: p.read_text() for p in (self.root / "tutorial").rglob("*") if p.is_file()})
+
+    def test_typed_key_fails(self):
+        w(self.root / "tutorial/lessons/T07.en.md", self.en.replace("Press {{key}}.\n\n## confirm", "Press e.\n\n## confirm"))
+        rc, out = self.run_cmd("build", "--no-pin-check")
+        self.assertEqual(rc, 1)
+        self.assertIn("types a key after 'press'", out)
+        self.assertIn("emcon-on", out)
+
+    def test_function_key_in_prose_fails(self):
+        w(self.root / "tutorial/lessons/T07.en.md", self.en.replace("The strip shows **{{read:st}}**.\n\n## station", "Use F8.\n\n## station", 1))
+        rc, out = self.run_cmd("build", "--no-pin-check")
+        self.assertEqual(rc, 1)
+        self.assertIn("a function key", out)
+
+    def test_unknown_step_fails(self):
+        w(self.root / "tutorial/lessons/T07.en.md", self.en + "\n## no-such-step\nHello.\n")
+        rc, out = self.run_cmd("build", "--no-pin-check")
+        self.assertEqual(rc, 1)
+        self.assertIn("'no-such-step' is not a step of walk 'e'", out)
+
+    def test_missing_tag_fails(self):
+        w(self.root / "tutorial/lessons/T07.en.md", self.en.replace("The strip shows **{{read:st}}**.", "{{text:no.such.tag}}", 1))
+        rc, out = self.run_cmd("build", "--no-pin-check")
+        self.assertEqual(rc, 1)
+        self.assertIn("missing tag 'no.such.tag'", out)
+
+    def test_missing_tag_in_walk_fails(self):
+        p = self.root / "tutorial/walks/e.json"
+        p.write_text(p.read_text().replace("strip.emcon-off", "strip.gone"))
+        rc, out = self.run_cmd("build", "--no-pin-check")
+        self.assertEqual(rc, 1)
+        self.assertIn("missing tag 'strip.gone'", out)
+
+    def test_unknown_action_fails(self):
+        p = self.root / "tutorial/walks/e.json"
+        p.write_text(p.read_text().replace('"emcon-on", "screen"', '"emcon-zzz", "screen"').replace('"action": "emcon-on"', '"action": "emcon-zzz"'))
+        rc, out = self.run_cmd("build", "--no-pin-check")
+        self.assertEqual(rc, 1)
+        self.assertIn("unknown action 'emcon-zzz'", out)
+
+    def test_hand_edited_build_fails(self):
+        self.build()
+        p = self.root / "tutorial/build/new-en/T07.md"
+        p.write_text(p.read_text().replace("Press y", "Press n"))
+        rc, out = self.run_cmd("build", "--check", "--no-pin-check")
+        self.assertEqual(rc, 1)
+        self.assertIn("T07.md: stale", out)
+
+    def test_pin_mismatch_fails(self):
+        rc, out = self.run_cmd("build")
+        self.assertEqual(rc, 2)
+        self.assertIn("not a git checkout", out)
+
+
+class TestStale(Tree):
+    def setup_clean(self):
+        self.build()
+        self.review_all()
+        self.set_ste_cards()
+        rc, out = self.check()
+        self.assertEqual(rc, 0, out)
+
+    def test_clean_tree_passes_with_all_current(self):
+        self.setup_clean()
+        rc, out = self.check()
+        self.assertIn("Guide cards: current 6, stale 0, missing 0, fallback 0", out)
+
+    def test_english_edit_flags_ste_pair_only(self):
+        self.setup_clean()
+        p = self.apps / "guide/SETTINGS.page"
+        p.write_text(p.read_text().replace("Text of SETTINGS", "New text of SETTINGS"))
+        (self.web / "src/core/core-guide/SETTINGS.page").write_text(p.read_text())
+        rc, out = self.check()
+        self.assertEqual(rc, 1)
+        self.assertRegex(out, r"SETTINGS\s+ste\s+stale\s+yes")
+        self.assertIn("English guide/SETTINGS.page changed", out)
+        self.assertIn("current 5, stale 1, missing 0, fallback 1", out)
+        self.assertNotRegex(out, r"\nMAIN\s+(en|ste)")
+        # regeneration alone does not clear it
+        self.build()
+        rc, out = self.check()
+        self.assertEqual(rc, 1)
+        self.assertRegex(out, r"SETTINGS\s+ste\s+stale")
+        # a hand-set marker without the ledger does not clear it either
+        en = p.read_bytes()
+        s = self.apps / "guide/ste/SETTINGS.page"
+        s.write_text(f"; EN_SHA256 {sha(en)}\n" + s.read_text().split("\n", 1)[1])
+        rc, out = self.check()
+        self.assertEqual(rc, 1)
+        self.assertIn("review ledger", out)
+        # review clears it
+        self.assertEqual(self.run_cmd("review", "card", "SETTINGS", "--reviewer", "t")[0], 0)
+        rc, out = self.check()
+        self.assertEqual(rc, 0, out)
+
+    def test_ste_edit_after_review_flags(self):
+        self.setup_clean()
+        s = self.apps / "guide/ste/MAIN.page"
+        s.write_text(s.read_text() + "\n")
+        rc, out = self.check()
+        self.assertEqual(rc, 1)
+        self.assertIn("STE text edited since the review", out)
+
+    def test_missing_card_and_mirror_mismatch(self):
+        self.setup_clean()
+        (self.apps / "guide/ste/OTHER.page").unlink()
+        rc, out = self.check()
+        self.assertEqual(rc, 1)
+        self.assertRegex(out, r"OTHER\s+ste\s+missing\s+yes")
+        (self.web / "src/core/core-guide/MAIN.page").write_text("PAGE MAIN\nSCREENS MAIN\nBEGIN_TEXT\nx\nEND\n")
+        rc, out = self.check()
+        self.assertIn("core-guide:sync", out)
+
+    def test_wrong_key_line_is_stale(self):
+        self.setup_clean()
+        p = self.apps / "guide/SETTINGS.page"
+        p.write_text(p.read_text().replace("BEGIN_TEXT", "KEY q Quit.\nBEGIN_TEXT"))
+        (self.web / "src/core/core-guide/SETTINGS.page").write_text(p.read_text())
+        rc, out = self.check("--strict")
+        self.assertEqual(rc, 1)
+        self.assertIn("KEY line(s) q not bound on SETTINGS", out)
+
+    def test_known_gap_waives_and_unused_gap_fails(self):
+        self.setup_clean()
+        (self.apps / "guide/ste/OTHER.page").unlink()
+        w(self.root / "verification/known-gaps.json", {"gaps": [{"lang": "ste", "status": "missing", "cards": ["OTHER"], "reason": "r"}]})
+        rc, out = self.check()
+        self.assertEqual(rc, 0, out)
+        rc, out = self.check("--strict")
+        self.assertEqual(rc, 1)
+        self.set_ste_cards(["OTHER"])
+        rc, out = self.check()
+        self.assertEqual(rc, 1)
+        self.assertIn("unused known gap", out)
+
+    def test_lesson_english_edit_flags_ste_block(self):
+        self.setup_clean()
+        p = self.root / "tutorial/lessons/T07.en.md"
+        p.write_text(p.read_text().replace("Press {{key}}.\n\n## confirm", "Press {{key}} now.\n\n## confirm"))
+        self.build()
+        rc, out = self.check()
+        self.assertEqual(rc, 1)
+        self.assertIn("T07/emcon-on", out)
+        self.assertIn("current 4, stale 1, missing 0, fallback 0", out)
+        self.assertEqual(self.run_cmd("review", "lesson", "T07", "--step", "emcon-on", "--reviewer", "t")[0], 0)
+        self.build()
+        self.assertEqual(self.check()[0], 0)
+
+    def test_missing_lesson_block_falls_back_and_fails(self):
+        self.setup_clean()
+        p = self.root / "tutorial/lessons/T07.ste.md"
+        t = p.read_text()
+        p.write_text(t[: t.index("## emcon-on")] + t[t.index("## confirm"):])
+        self.build()
+        rc, out = self.check()
+        self.assertEqual(rc, 1)
+        self.assertIn("emcon-on", out)
+        self.assertIn("fallback", (self.root / "tutorial/build/new-ste/T07.md").read_text())
+
+    def test_picture_provenance(self):
+        self.setup_clean()
+        cap = self.root / "tutorial/captures"
+        cap.mkdir(parents=True, exist_ok=True)
+        (cap / "T07.settings.new-en.png").write_bytes(png())
+        self.assertEqual(self.run_cmd("sidecar", "T07.settings.new-en.png")[0], 0)
+        self.assertEqual(self.check()[0], 0)
+        sheet = self.web / "sheets/new/frame.json"
+        sheet.write_text(sheet.read_text().replace('"x"', '"z"'))
+        self.build()
+        rc, out = self.check()
+        self.assertEqual(rc, 1)
+        self.assertIn("T07.settings.new-en.png: stale", out)
+        self.assertIn("retake the picture", out)
+
+    def test_picture_without_sidecar_fails(self):
+        self.setup_clean()
+        cap = self.root / "tutorial/captures"
+        cap.mkdir(parents=True, exist_ok=True)
+        (cap / "T07.settings.new-en.png").write_bytes(png())
+        rc, out = self.check()
+        self.assertEqual(rc, 1)
+        self.assertIn("missing", out)
+
+    def test_missing_source_is_an_input_error(self):
+        os.environ["TUT_WEB"] = str(self.tmp / "nowhere")
+        shutil.rmtree(self.tmp / "web")
+        rc, out = self.check()
+        self.assertEqual(rc, 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

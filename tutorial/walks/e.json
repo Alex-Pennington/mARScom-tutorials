@@ -1,0 +1,104 @@
+{
+  "source": {
+    "path": "docs/ui-review/walk-tasks.new.json",
+    "repo": "mARScom-web",
+    "rev": "c791693434a04320957c19cc3e083bd161b7c56a",
+    "task": "e"
+  },
+  "steps": [
+    {
+      "id": "start",
+      "note": "power-on: the start screen",
+      "reads": [
+        {
+          "tags": [
+            "strip.emcon-off"
+          ],
+          "where": "st-emcon"
+        }
+      ],
+      "screen": "MAIN"
+    },
+    {
+      "action": "layer-station",
+      "id": "station-setup",
+      "note": "SETTINGS is in the Station setup layer only",
+      "reads": [
+        {
+          "tags": [
+            "layer.station"
+          ],
+          "where": "layer"
+        }
+      ],
+      "screen": "MAIN",
+      "table": "fkeys"
+    },
+    {
+      "action": "SETTINGS",
+      "id": "settings",
+      "reads": [
+        {
+          "tags": [
+            "settings-emcon.before",
+            "settings-emcon.off"
+          ],
+          "where": "settings-emcon"
+        }
+      ],
+      "screen": "SETTINGS",
+      "table": "screens"
+    },
+    {
+      "action": "emcon-on",
+      "id": "emcon-on",
+      "reads": [
+        {
+          "tags": [
+            "act.emcon.on.ask"
+          ],
+          "where": "confirm"
+        },
+        {
+          "tags": [
+            "act.emcon.on.l2"
+          ],
+          "upto": ":",
+          "where": "confirm"
+        }
+      ],
+      "screen": "SETTINGS",
+      "table": "radio-SETTINGS"
+    },
+    {
+      "action": "yes",
+      "id": "confirm-emcon",
+      "note": "the status strip shows it on every screen",
+      "reads": [
+        {
+          "tags": [
+            "act.emcon.on.done"
+          ],
+          "where": "help-line"
+        },
+        {
+          "tags": [
+            "settings-emcon.before",
+            "settings-emcon.on"
+          ],
+          "where": "settings-emcon"
+        },
+        {
+          "tags": [
+            "strip.emcon-on"
+          ],
+          "where": "st-emcon"
+        }
+      ],
+      "screen": "SETTINGS",
+      "table": "confirm"
+    }
+  ],
+  "task": "turn radio silence (EMCON) on",
+  "walk": "e"
+}

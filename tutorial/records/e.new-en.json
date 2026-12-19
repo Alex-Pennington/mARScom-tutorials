@@ -1,0 +1,147 @@
+{
+  "generatedBy": "tools/tutorials.py build",
+  "row": "new:en",
+  "screenLabels": {
+    "MAIN": "Start (MAIN)",
+    "SETTINGS": "Settings (SETTINGS)"
+  },
+  "sources": {
+    "mARScom-web": {
+      "files": {
+        "lang/en/new/frame.json": "5ba5351dd052725f1d548ea6ec1ae43319b21e54c042d0a322c5d2f3fb52c799",
+        "lang/en/new/radio.json": "fbd0f4f8b22e94b957f74a403518bf04222c0976556720be21d59ba7b488dd20",
+        "lang/en/new/settings.json": "c645cd436572f02bd14d9a97f7ff949f01bb8f2b465c80464e155c4bd7cd9728",
+        "sheets/new/frame.json": "a9277e78298294b093aa755d316f98b41e9b04c1ff7b98197f305a7970e57376",
+        "sheets/new/radio.json": "5c449e8b2cc5fdf9cceea0bd3014ce936a9750bc12ee1bfaa0c9c9b03decf25a"
+      },
+      "rev": "c791693434a04320957c19cc3e083bd161b7c56a"
+    }
+  },
+  "steps": [
+    {
+      "id": "start",
+      "n": 1,
+      "note": "power-on: the start screen",
+      "reads": [
+        {
+          "expected": "EMCON off",
+          "tags": [
+            "strip.emcon-off"
+          ],
+          "where": "st-emcon"
+        }
+      ],
+      "screen": "MAIN"
+    },
+    {
+      "action": "layer-station",
+      "id": "station-setup",
+      "key": "F8",
+      "label": "Station setup",
+      "n": 2,
+      "note": "SETTINGS is in the Station setup layer only",
+      "reads": [
+        {
+          "expected": "Station setup",
+          "tags": [
+            "layer.station"
+          ],
+          "where": "layer"
+        }
+      ],
+      "screen": "MAIN",
+      "show": "F8",
+      "table": "fkeys"
+    },
+    {
+      "action": "SETTINGS",
+      "id": "settings",
+      "key": "x",
+      "label": "",
+      "n": 3,
+      "reads": [
+        {
+          "expected": "Radio silence (EMCON): OFF",
+          "tags": [
+            "settings-emcon.before",
+            "settings-emcon.off"
+          ],
+          "where": "settings-emcon"
+        }
+      ],
+      "screen": "SETTINGS",
+      "show": "x",
+      "table": "screens"
+    },
+    {
+      "action": "emcon-on",
+      "id": "emcon-on",
+      "key": "e",
+      "label": "Radio silence ON",
+      "n": 4,
+      "reads": [
+        {
+          "expected": "Turn radio silence (EMCON) ON?",
+          "tags": [
+            "act.emcon.on.ask"
+          ],
+          "where": "confirm"
+        },
+        {
+          "expected": "Every standing grant is revoked",
+          "tags": [
+            "act.emcon.on.l2"
+          ],
+          "where": "confirm"
+        }
+      ],
+      "screen": "SETTINGS",
+      "show": "e",
+      "table": "radio-SETTINGS"
+    },
+    {
+      "action": "yes",
+      "id": "confirm-emcon",
+      "key": "y",
+      "label": "Yes: keyboard only",
+      "n": 5,
+      "note": "the status strip shows it on every screen",
+      "reads": [
+        {
+          "expected": "radio silence ON (EMCON): nothing is sent; every standing grant is revoked",
+          "tags": [
+            "act.emcon.on.done"
+          ],
+          "where": "help-line"
+        },
+        {
+          "expected": "Radio silence (EMCON): ON",
+          "tags": [
+            "settings-emcon.before",
+            "settings-emcon.on"
+          ],
+          "where": "settings-emcon"
+        },
+        {
+          "expected": "radio silence ON (EMCON)",
+          "tags": [
+            "strip.emcon-on"
+          ],
+          "where": "st-emcon"
+        }
+      ],
+      "screen": "SETTINGS",
+      "show": "y",
+      "table": "confirm"
+    }
+  ],
+  "task": "turn radio silence (EMCON) on",
+  "walk": "e",
+  "walkSha256": "84aeb5aee65e621472c3bf2ee63ebfd4bbc7dfc9ea1962d5c49065a981e775e2",
+  "walkSource": {
+    "path": "docs/ui-review/walk-tasks.new.json",
+    "repo": "mARScom-web",
+    "rev": "c791693434a04320957c19cc3e083bd161b7c56a",
+    "task": "e"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "suite": {"repo": "mARScom", "path": "station-pins.txt", "rev": "47f581d05e1688bb217b8c4689cea706f2ae1b0e"},
+  "repos": {
+    "web": {"repo": "mARScom-web", "rev": "c791693434a04320957c19cc3e083bd161b7c56a"},
+    "apps": {"repo": "mARScom-apps", "rev": "e352b6995d94202ca7fcdd01e126e88cf8f154b2"},
+    "contracts": {"repo": "mARScom-contracts", "rev": "498c5256d43d988aa976c94b81f7e1b0a1f2ba42"}
+  },
+  "rows": ["new:en", "new:ste"],
+  "cards": {
+    "en": "{apps}/guide",
+    "ste": "{apps}/guide/ste",
+    "mirror": "{web}/src/core/core-guide"
+  },
+  "features": "{web}/operator/tests/guide_features.txt"
+}

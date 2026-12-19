@@ -1,0 +1,9 @@
+{
+  "note": "Each entry waives a state that exists at the pinned Apps and Web revisions. Remove an entry when its correction lands. An entry that matches no row fails the check. `check --strict` ignores this file.",
+  "gaps": [
+    {"lang": "ste", "status": "missing", "cards": "*",
+     "reason": "The Apps pin has no STE card set. It arrives with the Apps card migration (move-plan step 3)."},
+    {"lang": "en", "status": "stale", "cards": ["CAPTURES", "MSG-VIEW"],
+     "reason": "The KEY lines name keys the sheet does not bind (greybeard-ale #262: the sheet is right). Apps corrects them in the card migration."}
+  ]
+}

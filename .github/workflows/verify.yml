@@ -1,0 +1,44 @@
+name: verify
+
+# Runs the one verification command when this repository's sources or pins change, when an owning
+# repository announces a change (repository_dispatch type "sources-changed"), and weekly so a
+# pinned input that moved under a branch name is caught. No secrets: the pinned repositories are public.
+on:
+  push:
+    paths:
+      - "tutorial/**"
+      - "tools/**"
+      - "verification/**"
+      - "docs/contracts-guide-fields-proposal.md"
+      - ".github/workflows/verify.yml"
+  pull_request:
+    paths:
+      - "tutorial/**"
+      - "tools/**"
+      - "verification/**"
+      - ".github/workflows/verify.yml"
+  repository_dispatch:
+    types: [sources-changed]
+  workflow_dispatch: {}
+  schedule:
+    - cron: "17 5 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the pinned Web, Apps and Contracts checkouts
+        run: python3 -I tools/fetch_sources.py
+      - name: Verify (tests, pins, lint, records, lessons, pictures, stale-card report)
+        run: sh verification/verify.sh
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stale-report
+          path: verification/out/
+          if-no-files-found: ignore

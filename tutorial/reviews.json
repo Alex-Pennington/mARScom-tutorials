@@ -3,27 +3,27 @@
   "lessons": {
     "T07/confirm-emcon": {
       "en_sha256": "0a48eb9447d54aed203ac7ccf6a024a5a4254de1c2311660477f5e877f0831ef",
-      "reviewer": "tutorials-guide-agent: wording adapted from the independently reviewed STE set; second review pending",
-      "ste_sha256": "0129d03d7b74c1e736aeb0abc966e5b3597561852aae5b1fe44404c58db3033a"
+      "reviewer": "ste-review worker (independent of T07 author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T07-ste-review.md findings 4,5,6)",
+      "ste_sha256": "b71066a64bcb1b3efe62f476eb0925350535727427d29dbb019ef51979d64fa1"
     },
     "T07/emcon-on": {
       "en_sha256": "2ff0503d9129352a1f4f88a26fa8fab44f6a2acdec822118e010b7b4ad793c5f",
-      "reviewer": "tutorials-guide-agent: wording adapted from the independently reviewed STE set; second review pending",
+      "reviewer": "ste-review worker (independent of T07 author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T07-ste-review.md findings 4,5,6)",
       "ste_sha256": "2ff0503d9129352a1f4f88a26fa8fab44f6a2acdec822118e010b7b4ad793c5f"
     },
     "T07/settings": {
       "en_sha256": "bc5bf333769d223f4ac0ed5cbb5895c4f7e167356922efd7e0e299b45677f90a",
-      "reviewer": "tutorials-guide-agent: wording adapted from the independently reviewed STE set; second review pending",
-      "ste_sha256": "cd3beb58f84e68ad9377ed8cfb91cdb7356a63067dad59728a823e7c190084d4"
+      "reviewer": "ste-review worker (independent of T07 author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T07-ste-review.md findings 4,5,6)",
+      "ste_sha256": "4e5423e8b93cb9f4ef65971f3b48387a1234c8c982793b90528cf8b696aa3f63"
     },
     "T07/start": {
       "en_sha256": "334bfda39fd00be410a0ddb4d072a78bdc5b5caab7cd32e54a3940618d739d84",
-      "reviewer": "tutorials-guide-agent: wording adapted from the independently reviewed STE set; second review pending",
+      "reviewer": "ste-review worker (independent of T07 author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T07-ste-review.md findings 4,5,6)",
       "ste_sha256": "561cf6812542f8d6335bf5e03fe3d16f13236b7e1c4848b214f2741e430f694c"
     },
     "T07/station-setup": {
       "en_sha256": "69910049d8b89689ac80561aad14f2cd88babcd66f7b48f61f056d98c4e6d197",
-      "reviewer": "tutorials-guide-agent: wording adapted from the independently reviewed STE set; second review pending",
+      "reviewer": "ste-review worker (independent of T07 author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T07-ste-review.md findings 4,5,6)",
       "ste_sha256": "69910049d8b89689ac80561aad14f2cd88babcd66f7b48f61f056d98c4e6d197"
     }
   }

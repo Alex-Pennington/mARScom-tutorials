@@ -40,6 +40,7 @@ class Tree(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.tmp, True)
         t = self.tmp
         web, apps = t / "web", t / "apps"
+        root = t / "tut"
         for lang in ("en", "ste"):
             w(web / f"lang/{lang}/new/frame.json", {"text": {
                 "strip.emcon-off": "EMCON off", "strip.emcon-on": "radio silence ON", "layer.station": "Station setup",
@@ -52,6 +53,7 @@ class Tree(unittest.TestCase):
         w(web / "sheets/new/radio.json", {"keys": {"radio-SETTINGS": {"emcon-on": {"key": "e", "label": "Radio silence ON"}}}})
         w(web / "operator/tests/guide_features.txt", "MAIN main\nSETTINGS radio-SETTINGS emcon-on\n")
         for cid, scr in (("MAIN", "MAIN"), ("SETTINGS", "SETTINGS"), ("OTHER", "MAIN")):
+            w(root / f"tutorial/cards/en/{cid}.page", PAGE.format(id=cid, scr=scr, text=f"Text of {cid}."))
             w(apps / f"guide/{cid}.page", PAGE.format(id=cid, scr=scr, text=f"Text of {cid}."))
             w(web / f"src/core/core-guide/{cid}.page", PAGE.format(id=cid, scr=scr, text=f"Text of {cid}."))
         for lang in ("en", "ste"):
@@ -60,11 +62,11 @@ class Tree(unittest.TestCase):
         (t / "contracts").mkdir()
         os.environ.update(self.env)
         self.addCleanup(lambda: [os.environ.pop(k, None) for k in self.env])
-        root = t / "tut"
         self.root = root
         w(root / "tutorial/sources.json", {
             "repos": {k: {"repo": "x", "rev": "0" * 40} for k in ("web", "apps", "contracts")},
             "rows": ["new:en", "new:ste"],
+            "card_sources": {"en": "tutorial/cards/en", "ste": "tutorial/cards/ste"},
             "cards": {"en": "{apps}/guide", "ste": "{apps}/guide/ste", "mirror": "{web}/src/core/core-guide"},
             "features": "{web}/operator/tests/guide_features.txt"})
         w(root / "tutorial/walks/e.json", {"walk": "e", "task": "radio silence", "steps": [
@@ -101,8 +103,8 @@ class Tree(unittest.TestCase):
 
     def set_ste_cards(self, ids=("MAIN", "SETTINGS", "OTHER")):
         for cid in ids:
-            en = (self.apps / f"guide/{cid}.page").read_bytes()
-            w(self.apps / f"guide/ste/{cid}.page", f"; EN_SHA256 {sha(en)}\n" + en.decode().replace("Text of", "STE text of"))
+            en = (self.root / f"tutorial/cards/en/{cid}.page").read_bytes()
+            w(self.root / f"tutorial/cards/ste/{cid}.page", f"; EN_SHA256 {sha(en)}\n" + en.decode().replace("Text of", "STE text of"))
             self.assertEqual(self.run_cmd("review", "card", cid, "--reviewer", "t")[0], 0)
 
     def check(self, *extra):
@@ -185,6 +187,122 @@ class TestWalk(Tree):
         self.assertIn("not a git checkout", out)
 
 
+class TestGenerateCards(Tree):
+    def copy(self):
+        d = self.root / ".t" / "apps-copy"
+        shutil.copytree(self.apps, d)
+        return d
+
+    def snapshot(self, d):
+        return {str(p.relative_to(d)): p.read_bytes() for p in sorted(Path(d).rglob("*")) if p.is_file()}
+
+    def test_writes_apps_layout_and_second_run_changes_nothing(self):
+        self.set_ste_cards()
+        d = self.copy()
+        for f in (d / "guide").glob("*.page"):
+            f.unlink()  # a copy that lacks the cards, as Apps lacks the STE set
+        rc, out = self.run_cmd("generate-cards", "--apps-copy", str(d))
+        self.assertEqual(rc, 0, out)
+        self.assertIn("6 file(s) written, 0 unchanged", out)
+        for cid in ("MAIN", "SETTINGS", "OTHER"):
+            self.assertEqual((d / f"guide/{cid}.page").read_bytes(), (self.root / f"tutorial/cards/en/{cid}.page").read_bytes())
+            self.assertEqual((d / f"guide/ste/{cid}.page").read_bytes(), (self.root / f"tutorial/cards/ste/{cid}.page").read_bytes())
+        first = self.snapshot(d)
+        stamps = {p: p.stat().st_mtime_ns for p in d.rglob("*.page")}
+        rc, out = self.run_cmd("generate-cards", "--apps-copy", str(d))
+        self.assertEqual(rc, 0, out)
+        self.assertIn("0 file(s) written, 6 unchanged", out)
+        self.assertEqual(first, self.snapshot(d))
+        self.assertEqual(stamps, {p: p.stat().st_mtime_ns for p in d.rglob("*.page")})  # not even rewritten
+        self.assertEqual(self.run_cmd("generate-cards", "--apps-copy", str(d), "--check")[0], 0)
+
+    def test_check_writes_nothing_and_fails_on_a_difference(self):
+        self.set_ste_cards()
+        d = self.copy()
+        before = self.snapshot(d)
+        rc, out = self.run_cmd("generate-cards", "--apps-copy", str(d), "--check")
+        self.assertEqual(rc, 1)
+        self.assertIn("would write guide/ste/MAIN.page", out)
+        self.assertEqual(before, self.snapshot(d))
+
+    def test_a_source_edit_changes_only_its_file(self):
+        self.set_ste_cards()
+        d = self.copy()
+        self.assertEqual(self.run_cmd("generate-cards", "--apps-copy", str(d))[0], 0)
+        p = self.root / "tutorial/cards/en/OTHER.page"
+        p.write_text(p.read_text().replace("Text of OTHER", "Other words"))
+        rc, out = self.run_cmd("generate-cards", "--apps-copy", str(d))
+        self.assertEqual(rc, 0, out)
+        self.assertIn("wrote guide/OTHER.page", out)
+        self.assertIn("1 file(s) written, 5 unchanged", out)
+
+    def test_extra_file_is_reported_and_left_alone(self):
+        d = self.copy()
+        w(d / "guide/GONE.page", "PAGE GONE\n")
+        rc, out = self.run_cmd("generate-cards", "--apps-copy", str(d))
+        self.assertEqual(rc, 0, out)
+        self.assertIn("extra (no source generates it; left alone): guide/GONE.page", out)
+        self.assertTrue((d / "guide/GONE.page").is_file())
+        self.assertEqual(self.run_cmd("generate-cards", "--apps-copy", str(d), "--check")[0], 1)
+
+    def test_refuses_apps_itself_and_a_target_outside_the_work_folder(self):
+        before = self.snapshot(self.apps)
+        for target in (self.apps, self.tmp / "elsewhere"):
+            Path(target).mkdir(exist_ok=True)
+            rc, out = self.run_cmd("generate-cards", "--apps-copy", str(target))
+            self.assertEqual(rc, 2, out)
+            self.assertIn("disposable copy of Apps under", out)
+        self.assertEqual(before, self.snapshot(self.apps))
+        rc, out = self.run_cmd("generate-cards", "--apps-copy", str(self.root / ".t" / "absent"))
+        self.assertEqual(rc, 2)
+        self.assertIn("no such folder", out)
+
+    def test_rejects_ste_without_marker_or_without_english(self):
+        d = self.copy()
+        w(self.root / "tutorial/cards/ste/MAIN.page", "PAGE MAIN\n")
+        rc, out = self.run_cmd("generate-cards", "--apps-copy", str(d))
+        self.assertEqual(rc, 1)
+        self.assertIn("first line must be", out)
+        (self.root / "tutorial/cards/ste/MAIN.page").unlink()
+        w(self.root / "tutorial/cards/ste/NOPE.page", f"; EN_SHA256 {'0' * 64}\nPAGE NOPE\n")
+        rc, out = self.run_cmd("generate-cards", "--apps-copy", str(d))
+        self.assertEqual(rc, 1)
+        self.assertIn("has no English source", out)
+
+    def test_stale_report_reads_the_sources_not_apps(self):
+        self.build()
+        self.review_all()
+        self.set_ste_cards()
+        self.assertEqual(self.check()[0], 0)
+        # Apps's copy changing is not what the report judges; the source is
+        p = self.apps / "guide/MAIN.page"
+        p.write_text(p.read_text() + "\n")
+        rc, out = self.check()
+        self.assertEqual(rc, 0, out)
+        self.assertIn("1 differ", out)
+        # an edit of the source flags the STE pair, and the mirror
+        s = self.root / "tutorial/cards/en/MAIN.page"
+        s.write_text(s.read_text().replace("Text of MAIN", "New words of MAIN"))
+        rc, out = self.check()
+        self.assertEqual(rc, 1)
+        self.assertRegex(out, r"MAIN\s+ste\s+stale\s+yes")
+        self.assertRegex(out, r"MAIN\s+en\s+stale")
+        self.assertIn("tutorial/cards/en/MAIN.page", out)
+
+    def test_ste_card_marker_that_names_older_english_is_reported_not_rewritten(self):
+        self.build()
+        self.review_all()
+        self.set_ste_cards()
+        old = self.root / "tutorial/cards/ste/OTHER.page"
+        old.write_text(f"; EN_SHA256 {'a' * 64}\n" + old.read_text().split("\n", 1)[1])
+        text = old.read_bytes()
+        rc, out = self.check("--strict")
+        self.assertEqual(rc, 1)
+        self.assertRegex(out, r"OTHER\s+ste\s+stale\s+yes")
+        self.assertIn("aaaaaaaa vs", out)
+        self.assertEqual(text, old.read_bytes())  # the check never edits a source
+
+
 class TestStale(Tree):
     def setup_clean(self):
         self.build()
@@ -200,13 +318,13 @@ class TestStale(Tree):
 
     def test_english_edit_flags_ste_pair_only(self):
         self.setup_clean()
-        p = self.apps / "guide/SETTINGS.page"
+        p = self.root / "tutorial/cards/en/SETTINGS.page"
         p.write_text(p.read_text().replace("Text of SETTINGS", "New text of SETTINGS"))
         (self.web / "src/core/core-guide/SETTINGS.page").write_text(p.read_text())
         rc, out = self.check()
         self.assertEqual(rc, 1)
         self.assertRegex(out, r"SETTINGS\s+ste\s+stale\s+yes")
-        self.assertIn("English guide/SETTINGS.page changed", out)
+        self.assertIn("English tutorial/cards/en/SETTINGS.page changed", out)
         self.assertIn("current 5, stale 1, missing 0, fallback 1", out)
         self.assertNotRegex(out, r"\nMAIN\s+(en|ste)")
         # regeneration alone does not clear it
@@ -216,7 +334,7 @@ class TestStale(Tree):
         self.assertRegex(out, r"SETTINGS\s+ste\s+stale")
         # a hand-set marker without the ledger does not clear it either
         en = p.read_bytes()
-        s = self.apps / "guide/ste/SETTINGS.page"
+        s = self.root / "tutorial/cards/ste/SETTINGS.page"
         s.write_text(f"; EN_SHA256 {sha(en)}\n" + s.read_text().split("\n", 1)[1])
         rc, out = self.check()
         self.assertEqual(rc, 1)
@@ -228,7 +346,7 @@ class TestStale(Tree):
 
     def test_ste_edit_after_review_flags(self):
         self.setup_clean()
-        s = self.apps / "guide/ste/MAIN.page"
+        s = self.root / "tutorial/cards/ste/MAIN.page"
         s.write_text(s.read_text() + "\n")
         rc, out = self.check()
         self.assertEqual(rc, 1)
@@ -236,7 +354,7 @@ class TestStale(Tree):
 
     def test_missing_card_and_mirror_mismatch(self):
         self.setup_clean()
-        (self.apps / "guide/ste/OTHER.page").unlink()
+        (self.root / "tutorial/cards/ste/OTHER.page").unlink()
         rc, out = self.check()
         self.assertEqual(rc, 1)
         self.assertRegex(out, r"OTHER\s+ste\s+missing\s+yes")
@@ -246,7 +364,7 @@ class TestStale(Tree):
 
     def test_wrong_key_line_is_stale(self):
         self.setup_clean()
-        p = self.apps / "guide/SETTINGS.page"
+        p = self.root / "tutorial/cards/en/SETTINGS.page"
         p.write_text(p.read_text().replace("BEGIN_TEXT", "KEY q Quit.\nBEGIN_TEXT"))
         (self.web / "src/core/core-guide/SETTINGS.page").write_text(p.read_text())
         rc, out = self.check("--strict")
@@ -255,7 +373,7 @@ class TestStale(Tree):
 
     def test_known_gap_waives_and_unused_gap_fails(self):
         self.setup_clean()
-        (self.apps / "guide/ste/OTHER.page").unlink()
+        (self.root / "tutorial/cards/ste/OTHER.page").unlink()
         w(self.root / "verification/known-gaps.json", {"gaps": [{"lang": "ste", "status": "missing", "cards": ["OTHER"], "reason": "r"}]})
         rc, out = self.check()
         self.assertEqual(rc, 0, out)

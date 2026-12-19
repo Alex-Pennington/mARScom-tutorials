@@ -6,6 +6,10 @@
     "contracts": {"repo": "mARScom-contracts", "rev": "498c5256d43d988aa976c94b81f7e1b0a1f2ba42"}
   },
   "rows": ["new:en", "new:ste"],
+  "card_sources": {
+    "en": "tutorial/cards/en",
+    "ste": "tutorial/cards/ste"
+  },
   "cards": {
     "en": "{apps}/guide",
     "ste": "{apps}/guide/ste",

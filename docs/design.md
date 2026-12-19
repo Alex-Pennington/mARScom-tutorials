@@ -23,7 +23,7 @@ What the first hand-off built of this design:
 |---|---|
 | 5.2 homes, 5.3 the lesson (step names, keys by action, reads by tag, placeholders, lint) | Built for one walk. Walk specs live in `tutorial/walks/`; Web owns walks and should adopt them (see inventory). |
 | 5.4 drift table | Built: records, rendered lessons and pictures are compared, and the lint refuses typed keys. |
-| 5.5 guide cards (Keys block from the sheet, STE set, stale hash) | The stale report is built. The card edits and the Keys block belong to Apps and Web. The reply fields are proposed in [contracts-guide-fields-proposal.md](contracts-guide-fields-proposal.md). |
+| 5.5 guide cards (Keys block from the sheet, STE set, stale hash) | The stale report is built, and the card sources (English and STE) live in `tutorial/cards/` with a generator for Apps' `guide/` layout. The card text edits and the Keys block belong to Apps and Web. The reply fields are proposed in [contracts-guide-fields-proposal.md](contracts-guide-fields-proposal.md). |
 | 5.6 captures | Provenance sidecars and their check are built. The picture tool is Web's and is not yet changed. |
 | 5.7 two languages | Built for lessons (block hashes, review ledger) and cards (marker plus ledger). |
 | 5.8 player and bundle | Not started. Waits for Alex's decision on where the player lives. |

@@ -1,9 +1,68 @@
 {
   "note": "Each entry waives a state that exists at the pinned Apps and Web revisions. Remove an entry when its correction lands. An entry that matches no row fails the check. `check --strict` ignores this file.",
   "gaps": [
-    {"lang": "ste", "status": "missing", "cards": "*",
-     "reason": "The Apps pin has no STE card set. It arrives with the Apps card migration (move-plan step 3)."},
-    {"lang": "en", "status": "stale", "cards": ["CAPTURES", "MSG-VIEW"],
-     "reason": "The KEY lines name keys the sheet does not bind (greybeard-ale #262: the sheet is right). Apps corrects them in the card migration."}
+    {
+      "lang": "ste",
+      "status": "stale",
+      "cards": [
+        "BBS-GUARD",
+        "BBS-ROUTES",
+        "BBS-SETUP",
+        "CALLS",
+        "CAPTURES",
+        "CHAT",
+        "CISA-FOG",
+        "CONFIRM",
+        "DETAILS",
+        "DUTY",
+        "EMCON",
+        "FIRST-RUN",
+        "FKEYS",
+        "FORMS",
+        "GUIDE",
+        "GUIDE-ASK",
+        "GW-BOOK",
+        "GW-CHANNELS",
+        "GW-FORM-EDIT",
+        "GW-SCHEDULE",
+        "GW-STATION",
+        "GW-STEPS",
+        "HEALTH",
+        "HEARD",
+        "HELP",
+        "KEYS",
+        "MAIN",
+        "MONTHLY",
+        "MSG-ACTIVITY",
+        "MSG-COMPOSE",
+        "MSG-INBOX",
+        "MSG-LIST",
+        "MSG-OUTBOX",
+        "MSG-PENDING",
+        "MSG-REPORTS",
+        "MSG-SEARCH",
+        "MSG-SENDING",
+        "MSG-VIEW",
+        "NET",
+        "NO-DATA",
+        "RADIO",
+        "RESENDS",
+        "RX-LOG",
+        "SETTINGS",
+        "START",
+        "TRAINING",
+        "TUNER"
+      ],
+      "reason": "The STE cards come from the stopped migration branch (phoenix_nest_mars codex/tutorials-core-ste-sync3, 38081e6). 43 were written against English that the Apps pin does not have, so each marker differs from tutorial/cards/en. The other 4 match the English and wait for a review. Each is corrected, then reviewed, when Apps takes the migrated English (move-plan step 3)."
+    },
+    {
+      "lang": "en",
+      "status": "stale",
+      "cards": [
+        "CAPTURES",
+        "MSG-VIEW"
+      ],
+      "reason": "The KEY lines name keys the sheet does not bind (greybeard-ale #262: the sheet is right). Apps corrects them in the card migration."
+    }
   ]
 }

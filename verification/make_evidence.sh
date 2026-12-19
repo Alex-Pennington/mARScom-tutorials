@@ -10,11 +10,13 @@ OUT=$R/verification/evidence/first-handoff.md
 rm -rf "$E.old" 2>/dev/null; [ -d "$E" ] && mv "$E" "$E.old.$$"
 mkdir -p "$E/tut" "$E/web" "$E/apps/guide/ste"
 cp -r tools tutorial "$E/tut/"
-mkdir -p "$E/tut/verification"
+mkdir -p "$E/tut/verification" "$E/tut/tutorial/captures"
 for d in sheets lang operator/tests docs src/core/core-guide; do mkdir -p "$E/web/$d"; cp -r "$R/.t/src/mARScom-web/$d/." "$E/web/$d/"; done
-cp "$R/.t/old/cards/en/"*.page "$E/apps/guide/"
-cp "$R/.t/old/cards/ste/"*.page "$E/apps/guide/ste/"
-cp "$E/apps/guide/"*.page "$E/web/src/core/core-guide/"
+cp "$R/.t/old/cards/en/"*.page "$E/tut/tutorial/cards/en/"
+cp "$R/.t/old/cards/ste/"*.page "$E/tut/tutorial/cards/ste/"
+cp "$E/tut/tutorial/cards/en/"*.page "$E/apps/guide/"
+cp "$E/tut/tutorial/cards/ste/"*.page "$E/apps/guide/ste/"
+cp "$E/tut/tutorial/cards/en/"*.page "$E/web/src/core/core-guide/"
 export TUT_WEB=$E/web TUT_APPS=$E/apps TUT_CONTRACTS=$R/.t/src/mARScom-contracts
 export TMPDIR=$R/.t/tmp
 T="python3 -I $E/tut/tools/tutorials.py --root $E/tut"
@@ -35,7 +37,7 @@ say
 LINES_MAX=14 run "cd $R && env -u TUT_WEB -u TUT_APPS -u TUT_CONTRACTS python3 -I tools/tutorials.py check"
 say "## 2. A clean disposable copy"
 say
-for c in $(ls "$E/apps/guide/" | grep '\.page$' | sed 's/\.page$//'); do $T review card "$c" --reviewer "fixture" > /dev/null; done
+for c in $(ls "$E/tut/tutorial/cards/en/" | grep '\.page$' | sed 's/\.page$//'); do $T review card "$c" --reviewer "fixture" > /dev/null; done
 $T build --no-pin-check > /dev/null
 $T review lesson T07 --reviewer fixture > /dev/null
 $T build --no-pin-check > /dev/null
@@ -74,13 +76,13 @@ run "$T sidecar T07.emcon-on.new-en.png && $T check --no-pin-check --strict | ta
 say "## 4. One English card is edited"
 say
 python3 -I - <<PY
-p="$E/apps/guide/SETTINGS.page"; s=open(p).read()
+p="$E/tut/tutorial/cards/en/SETTINGS.page"; s=open(p).read()
 open(p,'w').write(s.replace("BEGIN_TEXT\n","BEGIN_TEXT\nA new first sentence added by the evidence run.\n",1))
 PY
 say "Edit: one sentence added to Apps guide/SETTINGS.page in the copy. The Web mirror copy is not yet synced."
 say
 LINES_MAX=30 run "$T check --no-pin-check --strict"
-cp "$E/apps/guide/SETTINGS.page" "$E/web/src/core/core-guide/SETTINGS.page"
+cp "$E/tut/tutorial/cards/en/SETTINGS.page" "$E/web/src/core/core-guide/SETTINGS.page"
 say "The mirror is synced (stands for \`npm run core-guide:sync -- ../mARScom-apps\`). The STE pair is still flagged, the other 46 cards are current:"
 say
 LINES_MAX=14 run "$T check --no-pin-check --strict"
@@ -91,8 +93,8 @@ say "Hand-editing only the marker does not clear it either (the ledger holds the
 say
 python3 -I - <<PY
 import hashlib,re
-en=open("$E/apps/guide/SETTINGS.page","rb").read()
-p="$E/apps/guide/ste/SETTINGS.page"; s=open(p).read()
+en=open("$E/tut/tutorial/cards/en/SETTINGS.page","rb").read()
+p="$E/tut/tutorial/cards/ste/SETTINGS.page"; s=open(p).read()
 s=re.sub(r"^; EN_SHA256 [0-9a-f]{64}", "; EN_SHA256 "+hashlib.sha256(en).hexdigest(), s)
 open(p,'w').write(s)
 PY
@@ -103,11 +105,11 @@ run "$T review card SETTINGS --reviewer fixture-reviewer"
 LINES_MAX=6 run "$T check --no-pin-check --strict | head -6"
 say "## 5. A missing card"
 say
-rm "$E/apps/guide/ste/TUNER.page"
+rm "$E/tut/tutorial/cards/ste/TUNER.page"
 say "Edit: guide/ste/TUNER.page deleted from the copy."
 say
 LINES_MAX=14 run "$T check --no-pin-check --strict"
-cp "$R/.t/old/cards/ste/TUNER.page" "$E/apps/guide/ste/TUNER.page"
+cp "$R/.t/old/cards/ste/TUNER.page" "$E/tut/tutorial/cards/ste/TUNER.page"
 $T review card TUNER --reviewer fixture-reviewer > /dev/null
 say "## 6. A typed key, an unknown step and a missing tag"
 say

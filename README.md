@@ -13,6 +13,7 @@ This repository teaches. It holds no deployment maps and no station test wiring.
 | Folder | Holds | Written by |
 |---|---|---|
 | `docs/` | The move plan, the design, the [inventory](docs/inventory.md) of mixed material, the [proposal for Contracts](docs/contracts-guide-fields-proposal.md) | hand |
+| `tutorial/cards/` | One editable file per guide card and language: `en/<ID>.page` and `ste/<ID>.page` (47 each). Apps' `guide/` layout is generated from them. See [tutorial/cards/README.md](tutorial/cards/README.md) | hand, `tools/tutorials.py review card` writes the STE marker |
 | `tutorial/lessons/` | One English and one Simplified Technical English (STE) file per lesson: `T07.en.md`, `T07.ste.md`. One `## step-name` block per walk step | hand |
 | `tutorial/walks/` | The walk of each lesson: named steps, the key action of each, the words read by tag. Imported once from Web's walk record. Web owns walks and should adopt this form | `tools/tutorials.py import-walk`, then hand |
 | `tutorial/records/` | The walk record of each walk and row (`new:en`, `new:ste`): keys, labels and words resolved, with the SHA-256 of every Web file used | generated |
@@ -20,7 +21,7 @@ This repository teaches. It holds no deployment maps and no station test wiring.
 | `tutorial/captures/` | Pictures and their provenance files (`<lesson>.<step>.<row>.png` and `.json`) | Web's screenshot tool, then `tools/tutorials.py sidecar` |
 | `tutorial/sources.json` | The pinned Web, Apps and Contracts revisions and where the cards live | hand, after review |
 | `tutorial/reviews.json` | The review ledger: the digests a reviewer approved for each STE card and STE lesson block | `tools/tutorials.py review` only |
-| `tools/` | `tutorials.py` (the command), `tutlib.py`, `cardlib.py`, `fetch_sources.py`, `card_table.py` | hand |
+| `tools/` | `tutorials.py` (the command, including `generate-cards`), `tutlib.py`, `cardlib.py`, `fetch_sources.py`, `card_table.py` | hand |
 | `verification/` | `verify.sh` (the one command), the tests, `known-gaps.json`, `evidence/` | hand |
 | `demos/` | Recorded and appliance demos. Owned by the demo agent. See `demos/README.md` once it lands | demo agent |
 
@@ -50,13 +51,13 @@ It runs the tests of the tools, then `python3 -I tools/tutorials.py check`. The 
 3. Every record and rendered lesson equals a fresh generation from the sheets, language files and prose. A hand-edited or out-of-date file fails
    and names the Web files that changed.
 4. Each picture has a provenance file whose digest equals the current record of its step. A stale picture fails and names the retake step.
-5. The stale-card report: one row per guide card and language with its screen, status (current, stale or missing), whether the guide would answer an
+5. The stale-card report: one row per card source and language with its screen, status (current, stale or missing), whether the guide would answer an
    STE request with English (fallback), the changed dependency, the owning file and the exact step to correct it. Totals follow.
    Lesson blocks are reported the same way.
 
 The report is written to `verification/out/report.txt` and `report.json`. The command exits 0 when nothing required is stale or missing, 1 when
 something is, and 2 when an input is missing so verification cannot run. `verification/known-gaps.json` waives exactly the gaps that exist at the
-pins today (the Apps pin has no STE cards). An unused waiver fails. `check --strict` ignores the waivers.
+pins today (the 47 STE cards are stale against their English or unreviewed, and 2 English cards name keys the sheet does not bind). An unused waiver fails. `check --strict` ignores the waivers.
 
 CI runs the same command (`.github/workflows/verify.yml`) when this repository's sources or pins change, on a `sources-changed` dispatch from an
 owning repository, and weekly.
@@ -81,10 +82,17 @@ An STE edit after a review makes the pair stale again.
 
 ## Guide cards
 
-English cards are `guide/<ID>.page` in Apps. STE cards are `guide/ste/<ID>.page` in Apps, with first line `; EN_SHA256 <digest of the English file>`.
-Web's mirror is `src/core/core-guide/<ID>.page`, synced with Web's `core-guide:sync`. This repository checks all three and reports; it edits none of
-them except the STE marker written by `review`. The move plan says Apps owns the card files, and the check follows that. Whether the single editable
-source for cards should instead live here, and be synced out, is open: see the questions in the first hand-off report.
+The editable source of each card is a file here: `tutorial/cards/en/<ID>.page` and `tutorial/cards/ste/<ID>.page`. An STE file's first line is
+`; EN_SHA256 <digest of the English file>`. The stale-card report reads these files and Web's mirror (`src/core/core-guide/<ID>.page`, synced with
+Web's `core-guide:sync`). It also prints how far Apps' `guide/` is from the sources, for information only.
+
+Write Apps' `guide/` layout into a disposable copy of Apps. A second run changes nothing, and `--check` writes nothing and fails on a difference:
+
+    cp -r <Apps checkout> .t/apps-copy
+    python3 -I tools/tutorials.py generate-cards --apps-copy .t/apps-copy
+
+This repository never writes into Apps. How Apps takes the generated files in its card migration is open; see the move plan and
+[tutorial/cards/README.md](tutorial/cards/README.md).
 
 ## Preview
 

@@ -1,0 +1,177 @@
+WEBVTT
+
+NOTE
+Editorial sample of cut cb93f52d, t + 09:30 to t + 12:30.
+10 kiosk capture notices in this window are not shown; they stay in the event record.
+
+NOTE
+dropped at 00:09:38.391: Har: kiosk: the test walk is attached again
+
+NOTE
+dropped at 00:09:48.391: Har: kiosk: the test walk is not attached, the picture stays as it was
+
+NOTE
+dropped at 00:09:56.072: Gangleri: kiosk: the test walk is attached again
+
+NOTE
+dropped at 00:09:56.602: Har: kiosk: the test walk is attached again
+
+NOTE
+dropped at 00:10:06.072: Gangleri: kiosk: the test walk is not attached, the picture stays as it was
+
+NOTE
+dropped at 00:10:06.602: Har: kiosk: the test walk is not attached, the picture stays as it was
+
+NOTE
+dropped at 00:11:14.566: Har: kiosk: the test walk is attached again
+
+NOTE
+dropped at 00:11:21.764: Gangleri: kiosk: the test walk is attached again
+
+NOTE
+dropped at 00:11:39.756: Gangleri: kiosk: the test walk is not attached, the picture stays as it was
+
+NOTE
+dropped at 00:12:07.810: Gangleri: kiosk: the test walk is attached again
+
+1
+00:09:30.000 --> 00:09:40.469
+t + 09:30  STAGE  Setup: Har is updated and checks itself
+Har gets the test software and checks itself before anything is sent.
+
+2
+00:09:40.469 --> 00:09:48.923
+t + 09:40  STAGE  Setup: WWV blocks held off on Har for this run
+Har holds off its WWV time-signal blocks for this run and restarts its scanner.
+
+3
+00:09:48.923 --> 00:10:04.105
+t + 09:48  STAGE  Setup: both stations check themselves together (T2)
+Each station checks its software, display, core, address tables, dummy load and clock before any radio step.
+
+4
+00:10:04.105 --> 00:10:06.008
+t + 10:04  STAGE  Setup: radio front ends read and set
+Each station reads its radio front-end settings, sets them, and reads them again to confirm.
+
+5
+00:10:06.008 --> 00:11:13.398
+t + 10:06  STAGE  Round trip: Har calls Gangleri, then messages and receipts both ways, from both kiosks
+A message is sent from one kiosk to the other station and receipted, then back the other way.
+
+6
+00:10:18.402 --> 00:10:24.402
+t + 10:18  Gangleri: Outgoing: burst written, waiting for the key
+
+7
+00:10:18.983 --> 00:10:24.983
+t + 10:18  Gangleri: transmitting: key down 8.2 s
+
+8
+00:10:27.931 --> 00:10:33.931
+t + 10:27  Gangleri: Outgoing: message sent on the air
+
+9
+00:10:27.967 --> 00:10:33.967
+t + 10:27  Har: Incoming: message received
+
+10
+00:10:28.972 --> 00:10:34.972
+t + 10:28  Har: Outgoing: message queued to send
+
+11
+00:10:34.001 --> 00:10:40.001
+t + 10:34  Har: Outgoing: burst written, waiting for the key
+
+12
+00:10:35.789 --> 00:10:41.789
+t + 10:35  Har: transmitting: key down 5.1 s
+
+13
+00:10:40.998 --> 00:10:46.998
+t + 10:40  Gangleri: Incoming: message received
+
+14
+00:10:41.107 --> 00:10:47.107
+t + 10:41  Har: Outgoing: message sent on the air
+
+15
+00:10:42.112 --> 00:10:48.112
+t + 10:42  Har: Outgoing: message queued to send
+
+16
+00:10:46.131 --> 00:10:52.131
+t + 10:46  Har: Outgoing: burst written, waiting for the key
+
+17
+00:10:47.912 --> 00:10:53.912
+t + 10:47  Har: transmitting: key down 9.3 s
+
+18
+00:10:57.090 --> 00:11:03.090
+t + 10:57  Gangleri: Incoming: message received
+
+19
+00:10:57.215 --> 00:11:03.215
+t + 10:57  Har: Outgoing: message sent on the air
+
+20
+00:10:58.095 --> 00:11:04.095
+t + 10:58  Gangleri: Outgoing: message queued to send
+
+21
+00:11:03.117 --> 00:11:09.117
+t + 11:03  Gangleri: Outgoing: burst written, waiting for the key
+
+22
+00:11:03.983 --> 00:11:09.983
+t + 11:03  Gangleri: transmitting: key down 4.0 s
+
+23
+00:11:08.270 --> 00:11:14.270
+t + 11:08  Har: Incoming: message received
+
+24
+00:11:08.463 --> 00:11:14.463
+t + 11:08  Gangleri: Outgoing: message sent on the air
+
+25
+00:11:13.398 --> 00:12:30.000
+t + 11:13  STAGE  ALE call: Har calls Gangleri, which is scanning
+Gangleri scans its channels. Har calls it. When Gangleri answers and Har acknowledges, the link is up.
+
+26
+00:11:46.002 --> 00:11:52.002
+t + 11:46  Har: transmitting: key down 10.3 s
+
+27
+00:11:46.505 --> 00:11:52.505
+t + 11:46  Har: ALE: calling (the call, MIL-STD-188-141B A.5.5.3.1)
+
+28
+00:11:56.967 --> 00:12:02.967
+t + 11:56  Gangleri: transmitting: key down 3.0 s
+
+29
+00:12:00.833 --> 00:12:06.833
+t + 12:00  Har: transmitting: key down 3.0 s
+
+30
+00:12:04.601 --> 00:12:10.601
+t + 12:04  Har: ALE: linked (call, response and acknowledgment done, A.5.5.3.4)
+
+31
+00:12:17.673 --> 00:12:23.673
+t + 12:17  Har: Outgoing: burst written, waiting for the key
+
+32
+00:12:18.433 --> 00:12:24.433
+t + 12:18  Har: transmitting: key down 2.5 s
+
+33
+00:12:22.783 --> 00:12:28.783
+t + 12:22  Gangleri: transmitting: key down 3.3 s
+
+34
+00:12:27.521 --> 00:12:33.521
+t + 12:27  Har: transmitting: key down 1.8 s

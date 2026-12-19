@@ -109,6 +109,58 @@ class Tree(unittest.TestCase):
         return self.run_cmd("check", "--no-pin-check", *extra)
 
 
+class TestPressAndTyped(Tree):
+    """A key no sheet binds is a literal `press` that names its pinned source. Typed text is described, never recorded."""
+
+    def add_lesson(self, steps, en):
+        w(self.root / "tutorial/walks/p.json", {"walk": "p", "task": "fill a form", "steps": steps})
+        w(self.root / "tutorial/lessons/T98.en.md", "---\nid: T98\ntitle: Form\ntask: Fill a form.\nwalk: p\n---\n\n" + en)
+
+    def test_press_and_typed_render_and_flag_the_record(self):
+        self.add_lesson([
+            {"id": "type-it", "screen": "MAIN", "typed": "the subject line"},
+            {"id": "next-field", "screen": "MAIN", "press": "Tab", "source": "walk-tasks.new.json task b step 4"},
+            {"id": "send", "screen": "MAIN", "table": "confirm", "action": "yes"}],
+            "## type-it\nType {{typed}}.\n\n## next-field\nPress {{key}} to go on.\n\n## send\nPress {{key}}.\n")
+        self.build()
+        rec = json.loads((self.root / "tutorial/records/p.new-en.json").read_text())
+        self.assertEqual(rec["steps"][0]["typed"], "the subject line")
+        self.assertNotIn("key", rec["steps"][0])
+        self.assertEqual(rec["steps"][1]["key"], "Tab")
+        self.assertTrue(rec["steps"][1]["unsheeted"])
+        self.assertEqual(rec["steps"][1]["pressSource"], "walk-tasks.new.json task b step 4")
+        self.assertNotIn("unsheeted", rec["steps"][2])
+        md = (self.root / "tutorial/build/new-en/T98.md").read_text()
+        self.assertIn("Type the subject line.", md)
+        self.assertIn("Press Tab to go on.", md)
+
+    def test_press_without_a_source_fails(self):
+        self.add_lesson([{"id": "next-field", "screen": "MAIN", "press": "Tab"}], "## next-field\nPress {{key}}.\n")
+        rc, out = self.run_cmd("build", "--no-pin-check")
+        self.assertNotEqual(rc, 0)
+        self.assertIn("name the pinned source", out)
+        self.assertIn("next-field", out)
+
+    def test_press_with_a_table_action_fails(self):
+        self.add_lesson([{"id": "x", "screen": "MAIN", "press": "Tab", "source": "s", "table": "confirm", "action": "yes"}],
+                        "## x\nPress {{key}}.\n")
+        rc, out = self.run_cmd("build", "--no-pin-check")
+        self.assertNotEqual(rc, 0)
+        self.assertIn("both a table action and a literal press", out)
+
+    def test_typed_placeholder_needs_a_typed_step(self):
+        self.add_lesson([{"id": "x", "screen": "MAIN"}], "## x\nType {{typed}}.\n")
+        rc, out = self.run_cmd("build", "--no-pin-check")
+        self.assertNotEqual(rc, 0)
+        self.assertIn("types nothing there", out)
+
+    def test_prose_still_may_not_type_a_key(self):
+        self.add_lesson([{"id": "next-field", "screen": "MAIN", "press": "Tab", "source": "s"}], "## next-field\nPress Tab.\n")
+        rc, out = self.run_cmd("build", "--no-pin-check")
+        self.assertNotEqual(rc, 0)
+        self.assertIn("types a key after 'press'", out)
+
+
 class TestWalk(Tree):
     def test_key_comes_from_sheet_and_follows_a_change(self):
         self.build()

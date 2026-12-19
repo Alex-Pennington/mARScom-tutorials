@@ -1,0 +1,26 @@
+# Progress
+
+## 2026-12-19 — tyr-ale-public-demo-1219-1054
+
+Took mARScom-tutorials#1 and #2 from the handoff of tyr-ale-public-demo-1219-1032.
+
+**What changed**
+- `tutorials/guide-cards` (#2): independent ASD-STE100 review of all eleven lessons; 47 card sources per language under `tutorial/cards/` with `generate-cards` for Apps' `guide/` layout; lessons T01-T06 and T08-T11 from walk specs in `tutorial/walks/`; the runtime simulation `verification/runtime_sim.sh` with `verification/evidence/runtime-sim.md`.
+- `demo/t6-video-findings` (#1): full editorial caption track `demos/captions/cb93f52d-editorial-track.vtt` and `demos/tools/derive_editorial_track.py`.
+- Filed on the owning repos: mARScom-station#36-#40, mARScom-apps#13, mARScom-web#12. Index: mARScom#2. Comment on mARScom-contracts#7.
+
+**Verified**
+- `sh verification/verify.sh` on `tutorials/guide-cards`: exit 0, 35 tests, 69 of 69 lesson blocks current, stale cards waived in `verification/known-gaps.json`.
+- `RT_CLEAN=1 sh verification/runtime_sim.sh`: exit 0, nine PASS lines.
+- `python3 -I demos/tools/test_derive_editorial_track.py` on `demo/t6-video-findings`: ok; two runs of the tool are byte-identical.
+
+**Next**
+- #2 stays open until fallback shows at the pinned Apps core: mARScom-apps#13 and mARScom-contracts#7.
+- Web work: mARScom-web#12.
+- Open STE findings (English wording, six words for a dictionary check): `tutorial/reviews/`.
+- Station change requests: mARScom-station#36-#40. The recorder request (#37) needs the bench lead.
+- Neither branch is merged into `plan/move-plan`.
+
+**Sessions started:** six in-process workers (card sources, lessons, runtime simulation, caption track, two STE reviews). All finished. None is running.
+
+**Tokens** (weekly-tokens.py exited 1 but wrote its JSON): 51 requests, peak context 151263, no compaction; input 120, cache creation 448673, cache read 5602721, output 32683; 6 workers.

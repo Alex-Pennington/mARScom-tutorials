@@ -210,7 +210,16 @@ def resolve_record(web, walk_path_text, walk, row):
             text = "".join(web.words(lang, t) for t in r["tags"])
             if r.get("upto"):
                 text = text.split(r["upto"])[0]
-            reads.append({"where": r["where"], "tags": r["tags"], "expected": text})
+            for slot, val in sorted(r.get("slots", {}).items()):
+                text = text.replace("{" + slot + "}", val)
+            left = SLOT_RE.search(text)
+            if left:
+                raise Fail(f"walk {walk['walk']}: step '{st['id']}' read '{r['where']}': the words keep the slot {left.group(0)}. "
+                           f"Fill it with \"slots\" in the walk, or read a tag without slots")
+            item = {"where": r["where"], "tags": r["tags"], "expected": text}
+            if r.get("slots"):
+                item["slots"] = r["slots"]
+            reads.append(item)
             for t in r["tags"]:
                 files[web.tag_file(lang, t)] = None
         out["reads"] = reads
@@ -236,6 +245,7 @@ def resolve_record(web, walk_path_text, walk, row):
 
 # ---------------------------------------------------------------- lessons
 
+SLOT_RE = re.compile(r"\{[A-Za-z_]\w*\}")
 STEP_RE = re.compile(r"^## (\S+)\s*$")
 PH_RE = re.compile(r"\{\{([a-z]+)(?::([^}]+))?\}\}")
 KEY_SHAPES = [

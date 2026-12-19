@@ -160,6 +160,24 @@ class TestPressAndTyped(Tree):
         self.assertNotEqual(rc, 0)
         self.assertIn("types a key after 'press'", out)
 
+    def test_slot_is_filled_from_the_walk_and_an_open_slot_fails(self):
+        for lang in ("en", "ste"):
+            f = self.web / f"lang/{lang}/new/frame.json"
+            d = json.loads(f.read_text())
+            d["text"]["ask.type"] = "Type {word}, then go."
+            f.write_text(json.dumps(d))
+        self.add_lesson([{"id": "ask", "screen": "MAIN", "reads": [{"where": "q", "tags": ["ask.type"], "slots": {"word": "LOAD"}}]}],
+                        "## ask\nThe box says **{{read:q}}**\n")
+        self.build()
+        self.assertIn("Type LOAD, then go.", (self.root / "tutorial/build/new-en/T98.md").read_text())
+        rec = json.loads((self.root / "tutorial/records/p.new-en.json").read_text())
+        self.assertEqual(rec["steps"][0]["reads"][0]["slots"], {"word": "LOAD"})
+        self.add_lesson([{"id": "ask", "screen": "MAIN", "reads": [{"where": "q", "tags": ["ask.type"]}]}],
+                        "## ask\nThe box says **{{read:q}}**\n")
+        rc, out = self.run_cmd("build", "--no-pin-check")
+        self.assertNotEqual(rc, 0)
+        self.assertIn("keep the slot {word}", out)
+
 
 class TestWalk(Tree):
     def test_key_comes_from_sheet_and_follows_a_change(self):

@@ -62,6 +62,16 @@ pins today (the 47 STE cards are stale against their English or unreviewed, and 
 CI runs the same command (`.github/workflows/verify.yml`) when this repository's sources or pins change, on a `sources-changed` dispatch from an
 owning repository, and weekly.
 
+## Runtime simulation
+
+    sh verification/runtime_sim.sh
+
+Builds the pinned Apps core, a read-only copy of the STE-aware core and the pinned Web client from disposable copies under `.t/`, with the cards
+written by `generate-cards`. It then asks each core for an embedded, a locally overridden and a fallback guide page, and presses `?` on the screen in
+the Web client under headless Chromium. It exits 0 only when all cases render as expected, and writes
+[verification/evidence/runtime-sim.md](verification/evidence/runtime-sim.md). It needs network, node, cmake and a C++ compiler, so it is not part of
+`verify.sh`. `RT_CLEAN=1` also removes the downloaded clones, npm cache and browser first.
+
 ## Generate
 
     python3 -I tools/tutorials.py build            # writes tutorial/records and tutorial/build

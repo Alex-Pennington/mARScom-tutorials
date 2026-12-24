@@ -146,9 +146,9 @@
       "ste_sha256": "66f7312a656c5de63187a40f1def7885288f985d0d237dbb5ef737bde9f3bde6"
     },
     "MSG-COMPOSE": {
-      "en_sha256": "70bafcf642eacafe830f94d74db7bbf4f1526238486d1055cefa108ee733832d",
-      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
-      "ste_sha256": "4425fedca5297593284e11de8f3ee1b6e0010b02096fbe4c2a3f1ccd04b00a2f"
+      "en_sha256": "2c8d9e05c27dc983b11ce1e929a310b87be2eb1c5038d026695ea062cbf8f6f2",
+      "reviewer": "agent review (Claude Opus 5.6, coordinator): classic-layout sentences removed in both languages, rest as reviewed; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "33884bd7e7f1e38523ee9d3fc57fc32db28ec3a011481090a05231a275b04668"
     },
     "MSG-INBOX": {
       "en_sha256": "b4ee0330df6f89e7aa0b2abb883f23cf1d8dbd4a8829ee6273e10106aab0287b",
@@ -211,9 +211,9 @@
       "ste_sha256": "70c861dc86e4cb43de016e33a20f4eec2f9592912513cdafa3b873790b19765b"
     },
     "RX-LOG": {
-      "en_sha256": "00cca64adc911facf1ba8ade55563dc885ea27327cf5fb32d30eab10acf7b4d3",
-      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
-      "ste_sha256": "78a66d60b82ba4a809e8da9b7f78436e0090b3dbd9af2ce269af6d7a1a29812c"
+      "en_sha256": "0e99faceb712110215c2e03abb8d79752d53cd80097d2db4e65a226d938d721e",
+      "reviewer": "agent review (Claude Opus 5.6, coordinator): classic-layout sentences removed in both languages, rest as reviewed; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "3fa56794e6991d6086f12b2ac9f86617befb676ac80b908014976c01a8af6f7a"
     },
     "SETTINGS": {
       "en_sha256": "5c9c6ceda54a6d4bbf6f86037aea9a19e07caeb8a7a90618390af0b6ecb13a98",

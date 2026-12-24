@@ -1,8 +1,8 @@
 {
-  "note": "Each entry waives a state that exists at the pinned Apps and Web revisions. Remove an entry when its correction lands. An entry that matches no row fails the check. `check --strict` ignores this file.",
+  "note": "Each entry waives a state that exists at the pinned Web revision. Remove an entry when its correction lands. An entry that matches no row fails the check. `check --strict` ignores this file.",
   "gaps": [
     {
-      "lang": "ste",
+      "lang": "en",
       "status": "stale",
       "cards": [
         "BBS-GUARD",
@@ -30,7 +30,6 @@
         "HEALTH",
         "HEARD",
         "HELP",
-        "KEYS",
         "MAIN",
         "MONTHLY",
         "MSG-ACTIVITY",
@@ -53,16 +52,7 @@
         "TRAINING",
         "TUNER"
       ],
-      "reason": "The STE cards come from the stopped migration branch (phoenix_nest_mars codex/tutorials-core-ste-sync3, 38081e6). 43 were written against English that the Apps pin does not have, so each marker differs from tutorial/cards/en. The other 4 match the English and wait for a review. Each is corrected, then reviewed, when Apps takes the migrated English (move-plan step 3)."
-    },
-    {
-      "lang": "en",
-      "status": "stale",
-      "cards": [
-        "CAPTURES",
-        "MSG-VIEW"
-      ],
-      "reason": "The KEY lines name keys the sheet does not bind (greybeard-ale #262: the sheet is right). Apps corrects them in the card migration."
+      "reason": "The English cards are the finished set with its corrections (mARScom-apps#13). The Web mirror at the pin holds older copies. Web takes these cards in its core-guide sync."
     }
   ]
 }

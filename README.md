@@ -57,7 +57,7 @@ It runs the tests of the tools, then `python3 -I tools/tutorials.py check`. The 
 
 The report is written to `verification/out/report.txt` and `report.json`. The command exits 0 when nothing required is stale or missing, 1 when
 something is, and 2 when an input is missing so verification cannot run. `verification/known-gaps.json` waives exactly the gaps that exist at the
-pins today (the 47 STE cards are stale against their English or unreviewed, and 2 English cards name keys the sheet does not bind). An unused waiver fails. `check --strict` ignores the waivers.
+pins today (46 English cards differ from Web's mirror, and no STE card has a recorded review). An unused waiver fails. `check --strict` ignores the waivers.
 
 CI runs the same command (`.github/workflows/verify.yml`) when this repository's sources or pins change, on a `sources-changed` dispatch from an
 owning repository, and weekly.

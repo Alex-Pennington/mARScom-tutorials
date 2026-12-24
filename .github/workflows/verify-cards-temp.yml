@@ -1,0 +1,42 @@
+name: verify-cards-temp
+
+# Temporary, on the scratch branch only.
+on:
+  push:
+    branches: [verify/cards-finished]
+
+permissions:
+  contents: read
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I tools/fetch_sources.py
+      - name: verify.sh
+        run: sh verification/verify.sh
+      - name: 47 of 47 in both languages, marks, no KEY or HELP line
+        run: |
+          set -e
+          en=$(ls tutorial/cards/en/*.page | wc -l); ste=$(ls tutorial/cards/ste/*.page | wc -l)
+          echo "cards en=$en ste=$ste"
+          test "$en" = 47 && test "$ste" = 47
+          ok=0
+          for f in tutorial/cards/en/*.page; do
+            d=$(sha256sum "$f" | cut -d' ' -f1)
+            test "$(head -1 tutorial/cards/ste/$(basename "$f"))" = "; EN_SHA256 $d" || { echo "bad mark $f"; exit 1; }
+            ok=$((ok+1))
+          done
+          echo "marks correct: $ok"
+          n=$(grep -hE '^(KEY|HELP) ' tutorial/cards/*/*.page | wc -l)
+          echo "KEY or HELP lines: $n"
+          test "$n" = 0
+      - name: generate-cards twice
+        run: |
+          set -e
+          cp -r .t/src/mARScom-apps .t/apps-copy
+          python3 -I tools/tutorials.py generate-cards --apps-copy .t/apps-copy | tail -1
+          second=$(python3 -I tools/tutorials.py generate-cards --apps-copy .t/apps-copy | tail -1)
+          echo "second run: $second"
+          case "$second" in "generate-cards: 0 file(s) written, 94 unchanged"*) ;; *) exit 1 ;; esac

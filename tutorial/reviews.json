@@ -12,7 +12,7 @@
     },
     "BBS-SETUP": {
       "en_sha256": "186b8cd2d1d9931dd5d401d9b7d746dd51446209627f97ac14c14ccdb9ea15b8",
-      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host; this reviewer also corrected the card: second reading needed",
+      "reviewer": "agent review (Claude Opus 5.6, coordinator), second reader, wrote neither text; ASD-STE100 from knowledge, no dictionary on host",
       "ste_sha256": "ef42ab02de01ffbd6c17c11f00dda4cef1e1e5b1988b0bc2a759079453d69404"
     },
     "CALLS": {
@@ -52,7 +52,7 @@
     },
     "EMCON": {
       "en_sha256": "87d15c8d3ea2ce79259de9e9c97700c03bbfdb6d1bfedc561684618b1676d2a5",
-      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host; this reviewer also corrected the card: second reading needed",
+      "reviewer": "agent review (Claude Opus 5.6, coordinator), second reader, wrote neither text; ASD-STE100 from knowledge, no dictionary on host",
       "ste_sha256": "34ac2874a6882aec9e31cfc8c0624d5424ca12f4fffb84ceab80265640f7d247"
     },
     "FIRST-RUN": {
@@ -77,7 +77,7 @@
     },
     "GUIDE-ASK": {
       "en_sha256": "45c2722dc1bcce61a1ffe30870db0111bbb60b828ff37ea3590f69bc8a6e016e",
-      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host; this reviewer also corrected the card: second reading needed",
+      "reviewer": "agent review (Claude Opus 5.6, coordinator), second reader, wrote neither text; ASD-STE100 from knowledge, no dictionary on host",
       "ste_sha256": "e6a7f2474fcd67a586263f1c0a761573af6be2e0da2c973b06018e31922f8649"
     },
     "GW-BOOK": {
@@ -87,7 +87,7 @@
     },
     "GW-CHANNELS": {
       "en_sha256": "5086d678f38e5c3543b3b7c50c1c908c9ec23f4321e3fb30849d00f8d9b945ac",
-      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host; this reviewer also corrected the card: second reading needed",
+      "reviewer": "agent review (Claude Opus 5.6, coordinator), second reader, wrote neither text; ASD-STE100 from knowledge, no dictionary on host",
       "ste_sha256": "593667d0d447bdc6b92626ad7cbc505dcb45ad35fc50da49d57827848821a165"
     },
     "GW-FORM-EDIT": {
@@ -107,7 +107,7 @@
     },
     "GW-STEPS": {
       "en_sha256": "c99f76b231375dbe7c63a37ee0042d0f014c05df16686f4e1759ccc987669c61",
-      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host; this reviewer also corrected the card: second reading needed",
+      "reviewer": "agent review (Claude Opus 5.6, coordinator), second reader, wrote neither text; ASD-STE100 from knowledge, no dictionary on host",
       "ste_sha256": "d0e7892aed972ab8eb99b9c0e656f86ec84e1b09cca7fb25330b4088841c9137"
     },
     "HEALTH": {
@@ -207,7 +207,7 @@
     },
     "RESENDS": {
       "en_sha256": "58171c44bc3dc5ef0a273b8d027c58563350720acbc940cfda0ddeb1a923fd3e",
-      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host; this reviewer also corrected the card: second reading needed",
+      "reviewer": "agent review (Claude Opus 5.6, coordinator), second reader, wrote neither text; ASD-STE100 from knowledge, no dictionary on host",
       "ste_sha256": "70c861dc86e4cb43de016e33a20f4eec2f9592912513cdafa3b873790b19765b"
     },
     "RX-LOG": {
@@ -227,7 +227,7 @@
     },
     "TRAINING": {
       "en_sha256": "f5d37d1745de65a9da4f19347b590a14b0add393b88523d44b63c86866c9011b",
-      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host; this reviewer also corrected the card: second reading needed",
+      "reviewer": "agent review (Claude Opus 5.6, coordinator), second reader, wrote neither text; ASD-STE100 from knowledge, no dictionary on host",
       "ste_sha256": "128b09a2bc5ee1712d993ef34a9558a180bfa5439a20044102294c6e56045722"
     },
     "TUNER": {

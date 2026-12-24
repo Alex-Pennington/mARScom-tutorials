@@ -7,7 +7,6 @@ Code checked: mARScom-web `3ed9acc` (`web:`), mARScom-apps `4e995bf` (`apps:`, u
 
 | Card | Old sentence | New sentence | Reason |
 |---|---|---|---|
-| TUNER | Before each transmit the tuner moves to the TX port; after it, back to RX. | The box does not move the tuner to the TX port; a transmit goes out on the port the tuner is on. Name the same port for RX and TX. | Nothing calls the pre-transmit sequence: `net:src/tuner.cpp:318`, `net:host/controller.inc:22` |
 | TUNER | A tune needs your Y; it is refused while transmit is pinned to recorded files. | This screen cannot tune a real tuner. A tune is an engineering step into the dummy load. | `station:tools/ldg_tuner.py:1069`, `station:docs/station-controller.md:2082` |
 | GW-STEPS | The screen shows the four steps. | The screen shows dummy load, first on air and ALE answer. Bench and PTT line are engineering steps. | `web:src/core/steps.ts:33` |
 | GW-STEPS | A dummy-load step holds at most an hour, only on the day it was made. | It holds until you clear it or the antenna setup changes. | `station:tools/gale_key.py:483` |
@@ -32,10 +31,20 @@ Code checked: mARScom-web `3ed9acc` (`web:`), mARScom-apps `4e995bf` (`apps:`, u
 | GW-BOOK | The book is written to and read from a file. | It is shown as CSV text and read back from text. | `web:src/screens/settings/Book.tsx:310`, `web:src/screens/settings/Book.tsx:360` |
 | GW-CHANNELS | Nets take check-ins when the tuner sets the channel. | Nets take check-ins from stations heard on their channel. | `apps:src/core.cpp.in:643`, `net:host/delivery.inc:200` |
 | MSG-COMPOSE, GW-FORM-EDIT, START | Press ? for help. | Press F1. In a box, ? types a character. | `web:src/keys.ts:99` |
+| EMCON | Station steps are refused. | Steps that key the radio and the ALE answer step are refused; the dummy-load and PTT-line steps are not. | `apps:src/api_steps.cpp:37`, `apps:src/api_steps.cpp:211` |
+| EMCON, TRAINING | (nothing about training) | In training, EMCON and F11 act on the practice copy only. | `apps:src/api_server.cpp:2867` (a call in training goes to the practice core), `web:src/confirm/controller.ts:312` |
+| TRAINING | Nothing goes on the air, and nothing is sent. | Nothing you do in training goes on the air; the real station still works and can transmit under your grants. | `apps:src/training.h:17`, `apps:docs/guide.md:124` |
+| BBS-SETUP | (grants: answers, QSL receipts, routed traffic) | Added: ALE answers. Every message it sends, not everything, shows in the Out Box and Activity. | `station:tools/services.py:44`, `station:tools/gale_rx.py:6257` |
 
 STE only, to say the same as the English: KEYS ("in use or not"), GW-STATION ("not to the practice station"),
 MSG-ACTIVITY ("this session" on duplicates and purges only), MSG-COMPOSE ("not asked"), MSG-OUTBOX (which
-cancelled message may still key).
+cancelled message may still key), GW-STEPS (on a radio that keys itself you make the dummy-load step; the
+station does not make it by itself), GUIDE-ASK (the text of the question), GW-CHANNELS (an example of why the
+table is not shown), RESENDS (Out Box).
+
+The TUNER card's account of the port switch is the finished set's. It is true only with the Station change on
+branch `fix/tuner-tx-port`, which switches the tuner to the TX port before each key and back after it. The
+card ships with that change.
 
 Left as written: MSG-OUTBOX "shows as UNACKED". The screen shows `No frame ACK (UNACKED)`
 (`web:lang/en/new/msg.json:201`, `web:src/screens/msg/rows.ts:213`).

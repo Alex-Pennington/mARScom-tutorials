@@ -1,4 +1,4 @@
-; EN_SHA256 d80670923c9484704daafee7d3b27a771004a8e913569fda8699afbdfb5737d0
+; EN_SHA256 f5d37d1745de65a9da4f19347b590a14b0add393b88523d44b63c86866c9011b
 PAGE TRAINING
 TITLE Training mode
 KIND topic
@@ -10,8 +10,13 @@ sample traffic for your call. The messages use the ACP format with
 fictitious calls and routing indicators. You can read and write messages.
 In Practice traffic, the screen rejects each send and each resend.
 
-During training, line 2 of each screen shows TRAINING. Nothing goes on the
-air, and the station sends nothing.
+During training, line 2 of each screen shows TRAINING. Nothing that you do
+in training goes on the air.
+
+CAUTION
+The real station continues to operate. It can still transmit with
+permissions that you gave. In training, EMCON and F11 apply only to the
+practice copy. To stop transmissions from the real station, set training to off first.
 
 Training does not change your real traffic. The real station continues to
 receive traffic. The screen shows the real scanner. The training screen

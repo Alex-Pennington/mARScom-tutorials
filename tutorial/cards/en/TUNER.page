@@ -6,13 +6,15 @@ SEE FORM-CHANNEL EMCON
 BEGIN_TEXT
 The LDG tuner has two antenna ports, 1 and 2. Each channel names one port
 to listen on (RX antenna) and one to transmit on (TX antenna), on the
-CHANNEL form. A channel that names none uses port 1 for both. Name the
-same port for both (see below).
+CHANNEL form. A channel that names none uses port 1 for both. Use one port
+for both, or receive on a quiet antenna and transmit on the other.
 
 The tuner never switches with RF on. On a channel change it moves to the
-channel's RX port and recalls that channel's tuner memory. The box does
-not move it to the TX port before a transmit: a transmit goes out on the
-port the tuner is on, which after a channel change is the RX port.
+channel's RX port and recalls that channel's tuner memory. Before each
+transmit, with RF off, it moves to the TX port; the radio keys only once
+the tuner says it is there. After the transmit, once the radio is unkeyed
+and the keying program has stopped, it moves back to the RX port. If it
+can't, the receiver may still be on the TX antenna: the log says so.
 
 A tune is a transmit. This screen cannot tune a real tuner: it refuses
 each tune. A tune is made only as an engineering step, on a steady carrier

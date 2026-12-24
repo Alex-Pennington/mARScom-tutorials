@@ -9,9 +9,9 @@ answers them by itself: it acknowledges, lists what it holds and sends it
 when asked. It is off until you turn it on.
 
 When it is on, the box keys the radio without a new y, only under grants
-you gave: answers, automatic QSL receipts and routed traffic. It still
-obeys EMCON, and everything it sends shows in the Out Box and in
-Activity.
+you gave: answers, automatic QSL receipts, routed traffic and ALE
+answers. It still obeys EMCON, and every message it sends shows in the Out
+Box and in Activity.
 
 Accept commands only on enciphered circuits unless your net says
 otherwise.

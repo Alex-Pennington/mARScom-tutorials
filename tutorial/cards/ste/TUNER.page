@@ -1,4 +1,4 @@
-; EN_SHA256 ac80e1dcd108e395d5ad139dec6e735e7cb5c315d98286b0492b4333106c23b5
+; EN_SHA256 6bff1b7772b68b10564b89bcccae3eefc1606826d61aca75c04ea013fed63ac9
 PAGE TUNER
 TITLE The antenna tuner
 KIND topic
@@ -9,17 +9,20 @@ The LDG tuner has two antenna ports, 1 and 2. On the CHANNEL form, each
 channel specifies a receive port (RX antenna) and a transmit port (TX
 antenna). If you specify no ports, the channel uses port 1 for both.
 
-Specify the same port for both functions. The reason is given below.
+You can use one port for both functions. You can also receive on a quiet
+antenna and transmit on the other antenna.
 
 The tuner never switches ports with RF on. When you change channels, the
 tuner selects the RX port for the new channel. It recalls the tuner memory
 for that channel.
 
-CAUTION
-The station does not select the TX port before a transmission. A
-transmission uses the port that the tuner is on. After a channel change,
-this is the RX port.
+Before each transmission, the tuner selects the TX port with RF off. The
+radio keys only after the tuner confirms the TX port. After transmission,
+the tuner waits until the radio stops keying and the keying program stops.
+Then it returns to the RX port. If the tuner cannot return to the RX port,
+the receiver can stay on the TX antenna. The log reports this condition.
 
+CAUTION
 A tune is a transmission. This screen cannot tune a real tuner. It rejects
 each tune. Do a tune only as an engineering step. That step uses a steady
 carrier of 25 W or less into the dummy load. EMCON also prevents a tune from

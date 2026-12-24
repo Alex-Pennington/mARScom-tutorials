@@ -44,8 +44,8 @@ The dummy load step stays valid until you clear it or the antenna setup
 changes. Time does not end it.
 
 No schedule or automatic mode can do a step. If the radio keys itself
-without a keying service, the station does the dummy load step. It also does
-ALE answer if the station supports it. The screen gives the reason why each
-other step does not apply. Training permits no steps because
+without a keying service, you can still do the dummy load step. You can
+also do ALE answer if the station supports it. The screen gives the reason
+why each other step does not apply. Training permits no steps because
 the radio belongs to the real station.
 END

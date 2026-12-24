@@ -15,7 +15,7 @@ A help agent reads the station program code and the guide pages to answer
 you. It never operates the station. It sends nothing, keys nothing and
 changes nothing.
 
-The agent sees your question as you type it. It sees the unit name,
+The agent sees the text of your question. It sees the unit name,
 software version, screen language, services, radios, EMCON state and
 current faults of the station. It sees the screen titles, labels, key hints
 and the IDs of screen parts. It does not take message text, keys,

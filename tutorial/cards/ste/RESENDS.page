@@ -12,8 +12,8 @@ The station combines requests. If several members need the same part, the
 station sends it once to the entire net. If only one member needs a part,
 the station sends it to that member. One transmission can answer many
 requests. After the station puts the part in the Out Box, each row for
-those parts shows SENT. SENT shows that the part is in the queue. It does
-not show a transmission.
+those parts shows SENT. SENT shows that the part is in the Out Box.
+It does not show a transmission.
 
 WAIT means the station can send now. HELD-EMCON waits for the end of EMCON.
 HELD-NET waits for the next net slot. Repeat requests can go with the other

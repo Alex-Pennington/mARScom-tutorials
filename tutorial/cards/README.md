@@ -8,7 +8,8 @@ One editable file per guide card and language. These are the only files a person
 | `ste/<ID>.page` | The Simplified Technical English card, 47 files. First line `; EN_SHA256 <digest of the English file>` | The same branch, `core-guide/ste/`, then corrected with the English |
 
 The corrections and the code that each one follows are in [docs/card-corrections.md](../../docs/card-corrections.md).
-Every STE mark matches its English card. No named reviewer has recorded a review, so the report lists each STE card as stale.
+Every STE mark matches its English card, and `tutorial/reviews.json` records a review of each STE card by an agent that did not write it.
+A later edit of either card makes the pair stale until it is reviewed again.
 A reviewer reads the STE card against the English, then `python3 -I tools/tutorials.py review card <ID> --reviewer NAME` writes the marker
 and the review ledger. The check never edits a card.
 

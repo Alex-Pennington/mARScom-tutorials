@@ -1,5 +1,241 @@
 {
-  "cards": {},
+  "cards": {
+    "BBS-GUARD": {
+      "en_sha256": "4c88aaeee9432295928d01884c7eb82a44dcd0690b3cf813452ca44451b220cd",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "73ebd7e7e24ade316d4bdf6ddef27d2aed2031a952ec4915afb2903cd676f463"
+    },
+    "BBS-ROUTES": {
+      "en_sha256": "d8c780a7cbe5f05af43eae6724c365ad669632e3760b4ef6639b591ca6ad21f1",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "e2e0f5f569f5dad39f90aed63a9fd388f51e4a8a5551109390cabc7c0ba4a5cc"
+    },
+    "BBS-SETUP": {
+      "en_sha256": "186b8cd2d1d9931dd5d401d9b7d746dd51446209627f97ac14c14ccdb9ea15b8",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host; this reviewer also corrected the card: second reading needed",
+      "ste_sha256": "ef42ab02de01ffbd6c17c11f00dda4cef1e1e5b1988b0bc2a759079453d69404"
+    },
+    "CALLS": {
+      "en_sha256": "74758c991fe98634bc8b7d98482e8f070321af4f27bef71eeed85e54c48d68e4",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "fdb97a8b907b8364d84e49557ce32780b26decb3f215387b683bc54013859a29"
+    },
+    "CAPTURES": {
+      "en_sha256": "6cb1b59351d29ce899551422bc3a7ab0bed93bcf13e1647e56f413c01889c708",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "b1dd62ef1b3ae823e3a0ad41fff29a9cae74077f4820c4744b444f74f2172ab2"
+    },
+    "CHAT": {
+      "en_sha256": "f1947258c11dc669673e34f44c1e1033ee75f26759a521e214ed7db8fa0c5e34",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "b38013b3d3fa14e82b4e45338ba2781e8897b5ca64c4cc0d0162a222d97fdd1d"
+    },
+    "CISA-FOG": {
+      "en_sha256": "4424ca9857685d42f3ada0692df9b22a0265a8da0d0eadc50203df943ce4551e",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "b96a0f869a5d2a0b369c45b4ceec7975dbb5c860e7d5890831f59cf6b6ab7709"
+    },
+    "CONFIRM": {
+      "en_sha256": "188383894b57888369de27d63bf3ff74659275df82b744cb7f55d46253d29f9b",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "dc6517dca25d4128702d59919af50828b21def3a6d149c64d250cb8b5fb4e814"
+    },
+    "DETAILS": {
+      "en_sha256": "0abceb054bd90189ab695b2b849ddd63a988f2037911386067704867499e32cd",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "238eb883562ceb1611870793cf9f2f6c1b0fb5eb081a9593e359de88f3801760"
+    },
+    "DUTY": {
+      "en_sha256": "a3b3d7910549f56783ca801ef12dcb936f86d951bfcba08987382e6b18e5f44a",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "7512e1895466760d3572484a26d36cf969dfa17851773126b8d3aa8b8fb5f7ff"
+    },
+    "EMCON": {
+      "en_sha256": "87d15c8d3ea2ce79259de9e9c97700c03bbfdb6d1bfedc561684618b1676d2a5",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host; this reviewer also corrected the card: second reading needed",
+      "ste_sha256": "34ac2874a6882aec9e31cfc8c0624d5424ca12f4fffb84ceab80265640f7d247"
+    },
+    "FIRST-RUN": {
+      "en_sha256": "285ef8f411eaadca8d3bfd974f8bb8de26ed76f76956a2f8c744d65affdf7d24",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "ce504131aaf743416e67269806f1745901f7d2f7c2ae0f1adfbf5c81680420fd"
+    },
+    "FKEYS": {
+      "en_sha256": "061148bd2baa76fa54bff3bc0afc93ac1ee3415e94fa16a7343d4be4269dc1ca",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "01d04b13487c3af315888631d593a4dd1e30b77b511bfd050b9ed32830777fa6"
+    },
+    "FORMS": {
+      "en_sha256": "abbefc897cd972251599eb0b629e79c112da8ec0d3924d6cb7029798c75fc28f",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "242ac2d2754775022b62a5bbcacb6fe2884fe0df30d04d868f30e3f621fd668f"
+    },
+    "GUIDE": {
+      "en_sha256": "534bc093051f031fefb5e047ec2c07ba16fb30b277c1451ad33a2c99c3b1a225",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "6900296eb1eaf5d62aecb7e8c92cb8d308433d1c3b36a9c5c4fe35ecc19888b7"
+    },
+    "GUIDE-ASK": {
+      "en_sha256": "45c2722dc1bcce61a1ffe30870db0111bbb60b828ff37ea3590f69bc8a6e016e",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host; this reviewer also corrected the card: second reading needed",
+      "ste_sha256": "e6a7f2474fcd67a586263f1c0a761573af6be2e0da2c973b06018e31922f8649"
+    },
+    "GW-BOOK": {
+      "en_sha256": "d8e8150a2aeb055efb138aad89116419a52f24f5f42717641fc5f975d8ea3bcb",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "ebba6799879b86acc2d5ef7e67cf5e92ba23c9cd1436950d5332df12dba83b00"
+    },
+    "GW-CHANNELS": {
+      "en_sha256": "5086d678f38e5c3543b3b7c50c1c908c9ec23f4321e3fb30849d00f8d9b945ac",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host; this reviewer also corrected the card: second reading needed",
+      "ste_sha256": "593667d0d447bdc6b92626ad7cbc505dcb45ad35fc50da49d57827848821a165"
+    },
+    "GW-FORM-EDIT": {
+      "en_sha256": "e09824e4174cefdc084f23a1ce9a20c85233a4f0e0cc9693f97b67e521dbc675",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "898b5bf34843024bb87eb37c15eb8668c18f7de5bf0fcfba68da69d5f881261e"
+    },
+    "GW-SCHEDULE": {
+      "en_sha256": "fe8e316226921e97ee9d1e6b92808784b474b20d59fd260e976eecf47c3cc518",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "836cde2861bb849b470a73152c89cf5b4ac8f77823324276de34c6e075795b28"
+    },
+    "GW-STATION": {
+      "en_sha256": "22f149dc901664aefc9ccd89676278d5c12fd1365ef0b152b3e14867edf20cd3",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "9b13469084764ff0ddfc2c71d01ca85231129db14b3da4ddb346d264bf0be018"
+    },
+    "GW-STEPS": {
+      "en_sha256": "c99f76b231375dbe7c63a37ee0042d0f014c05df16686f4e1759ccc987669c61",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host; this reviewer also corrected the card: second reading needed",
+      "ste_sha256": "d0e7892aed972ab8eb99b9c0e656f86ec84e1b09cca7fb25330b4088841c9137"
+    },
+    "HEALTH": {
+      "en_sha256": "7c535630a57c8ec56afe26212064ba638fdeeef76f6a7106972bc87bef75c0ab",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "775889fb518b58fb990dd3b0fee8470c620352c459e46be2d33cbcf4285e8c6e"
+    },
+    "HEARD": {
+      "en_sha256": "e23f3792cd455095a5f74700b642c98b2c4bdb791b6274d5c9a69837f221bea6",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "d1b76d9df84ba327cb9979e89f12830df34a3f83e6b9af0d1e35119fbd53367c"
+    },
+    "HELP": {
+      "en_sha256": "661dc4523eb0b5c76365d56b62b3e0d95df52361fd20f181dd3ef10a7d5cde19",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "1f967f5be504d0096ed4af127ffe73d85ed88fe04289e52a970b3cf27f4dfe90"
+    },
+    "KEYS": {
+      "en_sha256": "24e5231261f67a86126b0eb4920c0dd46e2a148cb506bb261c0584d9dd2aa289",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "8b03b2a3be2109905014b61a506697056446ff1b03588a58422f595e6450e825"
+    },
+    "MAIN": {
+      "en_sha256": "d955e3c29b4fff41c30af32274b6a7abd8fd21c38bb61d79dfdea12428de8ec8",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "608dc7d30cc6cd8305f6dc786f50c60974556e749071b8d49419f5394452c4a9"
+    },
+    "MONTHLY": {
+      "en_sha256": "b66427dc24796a52bd4ebb394b5567901b6bc9b0a5d8d78eec8d514558ee80e9",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "6fe5ffa487e732759410039d18a2d10f406293537c80dd351fb0a30acc2016d1"
+    },
+    "MSG-ACTIVITY": {
+      "en_sha256": "24b10bbc2ac0597d11ad01ce3979a50da8b50baf971ce0fa07b670b24ed62adb",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "66f7312a656c5de63187a40f1def7885288f985d0d237dbb5ef737bde9f3bde6"
+    },
+    "MSG-COMPOSE": {
+      "en_sha256": "70bafcf642eacafe830f94d74db7bbf4f1526238486d1055cefa108ee733832d",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "4425fedca5297593284e11de8f3ee1b6e0010b02096fbe4c2a3f1ccd04b00a2f"
+    },
+    "MSG-INBOX": {
+      "en_sha256": "b4ee0330df6f89e7aa0b2abb883f23cf1d8dbd4a8829ee6273e10106aab0287b",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "b0a22529a594845be251d402bbaa0791ff41da1314fb84215d57b1736b1be677"
+    },
+    "MSG-LIST": {
+      "en_sha256": "58262859fb76ccc55c558f0a4333d4250a249af697f580e173710acef822f820",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "279f7f20a82e12246e35f496a7f582c2ef8da1d96e8d68c02a7ddeab779af40c"
+    },
+    "MSG-OUTBOX": {
+      "en_sha256": "3102198be0971aba49e9696e28477ff57b5ef455e4a348e68f9fe8331a874ccd",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "78cf8f7443f1df2a9a4207d078cf02840ea865f159864c31823ab78211093805"
+    },
+    "MSG-PENDING": {
+      "en_sha256": "d92ae769aae6ae7639ebeead2f859ffbf3e0ee210506af2e2d2b69e071665e4a",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "ab443c4a2552d923bbba52cc8131b0c5b88d183eae56cd0fab888e2562ab8756"
+    },
+    "MSG-REPORTS": {
+      "en_sha256": "0935bfad0ae459f628a6733485278f73ed5d73cd50c99997f2e9fa93a922086c",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "327492f66e93430669b7ad676ec38e24d3117122c1240b05b3464694d7529a4e"
+    },
+    "MSG-SEARCH": {
+      "en_sha256": "3d8c97ec30ed725789c61014fb1c6f91cf381df1a96302f8f46a54354679da9e",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "1830829cbcc13a8a4c4a1d0cb87ae93104f9ef2e874996ffaf50936ec1eab276"
+    },
+    "MSG-SENDING": {
+      "en_sha256": "eced0f283557278ad42ff585407a0ba648d7c668b22d5bd4a2d73aed3dc64a39",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "a3ec60fb7b9dadd36075b4a33f196954e116252f23a23d88e6c34a795ab5ac74"
+    },
+    "MSG-VIEW": {
+      "en_sha256": "c97e248e03f7eef505b0c8c243a7cf82ae4c54cc71f9473e8225c79862e1f4af",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "9ea2aa42f1417d230ef5a441f064e6a8c209016f816983d910b515eea5e5301a"
+    },
+    "NET": {
+      "en_sha256": "8be5a6620b5a467b9de1f7da72260a0c59cb7518aed67886a87e65f76bc154b0",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "4ae969f54f66105b7f7e39a92c1bf3dc73f48f34db3128980b33167d44655870"
+    },
+    "NO-DATA": {
+      "en_sha256": "cb94a52a344efc933ea8b01a66526a426fb9a8d056095d3b595b09f758e58782",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "f4ca051901c0ebe4f76ef2c122260e6645673a2a63fc2d0b5fb03453f916db96"
+    },
+    "RADIO": {
+      "en_sha256": "3f3e6d32a29f0b988b226146a47b52ac7ec95aa9a12ef2636751c4c2127d83c8",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "9096f5dd87c8eec31681d333e08c081a32fef049b8b76d2e796b0e05fb7f0b7c"
+    },
+    "RESENDS": {
+      "en_sha256": "58171c44bc3dc5ef0a273b8d027c58563350720acbc940cfda0ddeb1a923fd3e",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host; this reviewer also corrected the card: second reading needed",
+      "ste_sha256": "70c861dc86e4cb43de016e33a20f4eec2f9592912513cdafa3b873790b19765b"
+    },
+    "RX-LOG": {
+      "en_sha256": "00cca64adc911facf1ba8ade55563dc885ea27327cf5fb32d30eab10acf7b4d3",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "78a66d60b82ba4a809e8da9b7f78436e0090b3dbd9af2ce269af6d7a1a29812c"
+    },
+    "SETTINGS": {
+      "en_sha256": "5c9c6ceda54a6d4bbf6f86037aea9a19e07caeb8a7a90618390af0b6ecb13a98",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "130a046e4d5be225776b38ac83d55c1b03059a97ccde5034747e46ba9cea1b6d"
+    },
+    "START": {
+      "en_sha256": "f1e97df616ad9a0de8dc7ff966c919b58684260c11747575f1dedf2e2d88b92c",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "543669871b7c6727012bcaeb6e253fcc0d8667d007402d15f0039b5c9f429517"
+    },
+    "TRAINING": {
+      "en_sha256": "f5d37d1745de65a9da4f19347b590a14b0add393b88523d44b63c86866c9011b",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host; this reviewer also corrected the card: second reading needed",
+      "ste_sha256": "128b09a2bc5ee1712d993ef34a9558a180bfa5439a20044102294c6e56045722"
+    },
+    "TUNER": {
+      "en_sha256": "6bff1b7772b68b10564b89bcccae3eefc1606826d61aca75c04ea013fed63ac9",
+      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host; this reviewer also corrected the card: second reading needed",
+      "ste_sha256": "c8e6cfca3e107f632f3c25a426b7c7b7dd8511841719b9b4b1f4745aa58f7cef"
+    }
+  },
   "lessons": {
     "T01/confirm-call": {
       "en_sha256": "84c41cce13a4b157859821fb9e0f5237fe01e4023e2a8be798dabef6486afa5f",

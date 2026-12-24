@@ -231,9 +231,9 @@
       "ste_sha256": "128b09a2bc5ee1712d993ef34a9558a180bfa5439a20044102294c6e56045722"
     },
     "TUNER": {
-      "en_sha256": "6bff1b7772b68b10564b89bcccae3eefc1606826d61aca75c04ea013fed63ac9",
-      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host; this reviewer also corrected the card: second reading needed",
-      "ste_sha256": "c8e6cfca3e107f632f3c25a426b7c7b7dd8511841719b9b4b1f4745aa58f7cef"
+      "en_sha256": "24acd0315246330b07aeac99605d9fa962d3c2a2635c9ad15feef1f9aedcfa65",
+      "reviewer": "agent review (Claude Opus 5.6, coordinator) against mARScom-station fix/tuner-tx-port; no-answer paragraph written by this reader; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "1d5cbeac518c9658c28b45362baa389d27d55bf1421fe8eea786930731b9ce43"
     }
   },
   "lessons": {

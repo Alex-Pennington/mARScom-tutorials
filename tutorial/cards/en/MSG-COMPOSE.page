@@ -7,7 +7,7 @@ BEGIN_TEXT
 Pick a message type, then fill in its boxes. Each type has its own guide
 page with what goes in each box, and the box checks as you go: format,
 precedence, addresses from the station book, date-time groups.
-? shows this page and the page for the message type you picked.
+F1 shows this page and the page for the message type you picked.
 
 A message is sent only when it has no errors left. Frequencies are never
 sent in the clear: name the channel by its designator.

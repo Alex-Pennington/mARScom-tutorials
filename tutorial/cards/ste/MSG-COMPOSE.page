@@ -1,11 +1,11 @@
-; EN_SHA256 e7ae85d0c2bf6ee19422f035de9a1b2c5a1dbe94848854fa427a01a7fdfb7cd5
+; EN_SHA256 70bafcf642eacafe830f94d74db7bbf4f1526238486d1055cefa108ee733832d
 PAGE MSG-COMPOSE
 TITLE Write a message
 KIND screen
 SCREENS MSG-COMPOSE
 SEE MSG-OUTBOX TRAINING
 BEGIN_TEXT
-Select a message type. Complete the fields. Press ? to see this page and
+Select a message type. Complete the fields. Press F1 to see this page and
 the guide page for the message type you picked. That page gives
 instructions for each field.
 
@@ -16,8 +16,9 @@ only if it has no errors.
 The station never sends frequencies in the clear.
 Use the channel designator.
 
-Below the fields, the station shows rows that it completes for you. These
-standard fields stay in view.
+Below the fields, the station shows rows that it completes for you. The
+station does not ask you for these rows. These standard fields stay in
+view.
   Addressees, precedence, your call sign, From line.
   Originator, classification, date-time group, serial number.
 See AM 6 Net Plan Annex J, J.1.3, Table J-1 and ACP 127(G) para 150.

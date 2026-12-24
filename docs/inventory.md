@@ -12,10 +12,10 @@ Pinned inputs (suite pins at mARScom `47f581d05e16`): mARScom-web `c791693434a0`
 | Guide cards at the Apps pin (`guide/*.page`) | 47 |
 | Cards with at least one KEY line / KEY lines in all / cards with a HELP line | 38 / 174 / 43 |
 | STE cards at the Apps pin | 0 |
-| Card sources in this repository (`tutorial/cards/`) | 47 English (the Apps pin, byte for byte) and 47 STE (the migration branch, byte for byte) |
+| Card sources in this repository (`tutorial/cards/`) | 47 English and 47 STE: the finished set, corrected against the code ([card-corrections.md](card-corrections.md)) |
 | STE cards on the migration branch (marker present on every card) | 47 |
 | Branch STE cards whose marker matches the English at the Apps pin | 4 of 47 (the other 43 were written against the migrated English, which Apps does not have yet) |
-| Report at the committed pins (`verification/verify.sh`) | cards current 45, stale 49, missing 0, fallback 43 of 94 rows; the 2 stale English and the 47 stale STE (43 against changed English, 4 unreviewed) are waived in `verification/known-gaps.json` with their reasons |
+| Report at the committed pins (`verification/verify.sh`) | 46 English cards differ from Web's mirror and 47 STE cards have no recorded review; both are waived in `verification/known-gaps.json` with their reasons |
 | Pinned Web `src/screens`, `sheets`, `lang` against the old screen pin (tag `tutorials/screens-pin`, 84f54fba) | 0 differences in all three folders |
 | Pinned Web walk records `docs/ui-review/walk-tasks.{new,classic}.json` against the old pin | `new`: identical |
 | Pinned Web `src/core/core-guide` mirror against the old pin's copy | 3 files differ: BBS-SETUP, MAIN, RESENDS (Web has taken later card text) |
@@ -51,8 +51,8 @@ step names. That is listed under what remains.
 | same | `tools/harness_targets.json` rows, agent_walk tiers, deploy maps | none | Station | Left out on purpose |
 | greybeard-ale `codex/tutorials-p0-gate` 3cb0348d | step 0 gate check (guide copy compared with the core) | none | Station / Web | Web already has `core-guide:check`. Gate wiring not carried |
 | greybeard-ale tag `tutorials/screens-pin` (84f54fba) | `apps/gale-web/src/screens`, `sheets`, `lang`, `e2e`, `docs/ui-review` | compared with pinned Web | Web | See the comparison above |
-| phoenix_nest_mars `codex/tutorials-core-ste-sync3` 38081e6 | `src/appliance-core/guide/*.page` (47 English, KEY and HELP lines removed, warnings moved into the text, 15 added cards) | Apps `guide/` | Apps | Not carried. Needs reconciling with the Apps pin: 43 of 47 cards differ. The Apps pin English is the English card source here |
-| same | `src/appliance-core/guide/ste/*.page` (47, each with `; EN_SHA256`) | `tutorial/cards/ste/` here, generated into Apps `guide/ste/` | Tutorials | Carried byte for byte as the STE card source. 43 are stale against the Apps pin English (reported, not rewritten) |
+| phoenix_nest_mars `codex/tutorials-core-ste-sync3` 38081e6 | `src/appliance-core/guide/*.page` (47 English, KEY and HELP lines removed, warnings moved into the text, 15 added cards) | Apps `guide/` | Apps | Not carried. The card sources here are the finished set, not these files |
+| same | `src/appliance-core/guide/ste/*.page` (47, each with `; EN_SHA256`) | `tutorial/cards/ste/` here, generated into Apps `guide/ste/` | Tutorials | Replaced by the STE cards of the finished set |
 | same | `src/guide.cpp` (`select_ste`), `src/api_guide.cpp` (the reply members), `tests/test_guide.cpp` | Apps host code | Apps | Not carried. Its behaviour is the contract in `docs/contracts-guide-fields-proposal.md` |
 | greybeard-ale-public `codex/tutorials-port` 3cca2d8 | whole chain ported to the public repository | none | n/a | Source only (351 files changed against its main); superseded by the mARScom repositories |
 | mARScom-web `c791693434a0` | `src/screens`, `sheets/new`, `lang/{en,ste}/new` | read at the pin | Web | Input |
@@ -72,8 +72,7 @@ step names. That is listed under what remains.
   It is a floor, not a full audit. The full correction is the Apps card migration.
 - `?` is treated as the global guide key and is not flagged.
 - The Web mirror and the Apps cards are byte-identical at the pins (no mirror mismatch).
-- The 47 STE cards on the migration branch were written against English that Apps does not hold yet. They are the STE sources in
-  `tutorial/cards/ste/`, and the report marks the 43 whose marker differs as stale. Until Apps takes that English, they are served as fallback.
+- The STE sources in `tutorial/cards/ste/` carry marks that match the English sources here. Until Apps takes the English cards, Apps serves them as fallback.
 
 ## Cards (47)
 

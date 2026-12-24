@@ -4,12 +4,12 @@ One editable file per guide card and language. These are the only files a person
 
 | Folder | Holds | Origin |
 |---|---|---|
-| `en/<ID>.page` | The English card, 47 files | mARScom-apps `guide/` at the Apps pin in `tutorial/sources.json`, byte for byte |
-| `ste/<ID>.page` | The Simplified Technical English card, 47 files. First line `; EN_SHA256 <digest of the English file>` | phoenix_nest_mars branch `codex/tutorials-core-ste-sync3` at 38081e6, `src/appliance-core/guide/ste/`, byte for byte |
+| `en/<ID>.page` | The English card, 47 files | The finished set of greybeard-ale-public branch `saga/codex/tutorials-port`, `apps/gale-web/src/core/core-guide/`, then corrected against the code |
+| `ste/<ID>.page` | The Simplified Technical English card, 47 files. First line `; EN_SHA256 <digest of the English file>` | The same branch, `core-guide/ste/`, then corrected with the English |
 
-The STE files are not rewritten here. 43 of them were written against English that the Apps pin does not have, so their markers differ from `en/`.
-The report lists each one as stale, with the English digest it was written against. Four match the English at the pin and are not yet reviewed.
-A stale card is corrected by a person against the English, then `python3 -I tools/tutorials.py review card <ID> --reviewer NAME` writes the marker
+The corrections and the code that each one follows are in [docs/card-corrections.md](../../docs/card-corrections.md).
+Every STE mark matches its English card. No named reviewer has recorded a review, so the report lists each STE card as stale.
+A reviewer reads the STE card against the English, then `python3 -I tools/tutorials.py review card <ID> --reviewer NAME` writes the marker
 and the review ledger. The check never edits a card.
 
 Apps' `guide/` layout (`guide/<ID>.page`, `guide/ste/<ID>.page`) is generated from these files:

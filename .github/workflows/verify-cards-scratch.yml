@@ -1,0 +1,56 @@
+name: verify-cards-scratch
+on:
+  push:
+    branches: [verify/cards-no-key-lines]
+permissions:
+  contents: read
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I tools/fetch_sources.py
+      - name: verify.sh
+        run: sh verification/verify.sh
+      - name: No KEY or HELP line, 47 of 47 in both languages, markers
+        run: |
+          set -e
+          if grep -n -E '^(KEY|HELP)( |$)' tutorial/cards/en/*.page tutorial/cards/ste/*.page; then exit 1; fi
+          echo "KEY/HELP lines: 0"
+          echo "en $(ls tutorial/cards/en/*.page | wc -l) ste $(ls tutorial/cards/ste/*.page | wc -l)"
+          test "$(ls tutorial/cards/en/*.page | wc -l)" = 47
+          test "$(ls tutorial/cards/ste/*.page | wc -l)" = 47
+          for f in tutorial/cards/en/*.page; do n=$(basename "$f"); test "$(head -1 tutorial/cards/ste/$n)" = "; EN_SHA256 $(sha256sum "$f" | cut -d' ' -f1)"; done
+          echo "markers: 47 match"
+      - name: generate-cards twice
+        run: |
+          set -e
+          mkdir -p .t && cp -r .t/src/mARScom-apps .t/apps-copy
+          python3 -I tools/tutorials.py generate-cards --apps-copy .t/apps-copy | tail -1
+          second=$(python3 -I tools/tutorials.py generate-cards --apps-copy .t/apps-copy | tail -1)
+          echo "$second"
+          case "$second" in *" 0 file(s) written"*) ;; *) exit 1 ;; esac
+      - name: STE sentence lengths (report only)
+        run: |
+          cat > /tmp/len.py <<'PY'
+          import re, pathlib
+          worst = 0
+          for p in sorted(pathlib.Path("tutorial/cards/ste").glob("*.page")):
+              t = p.read_text()
+              for block in re.findall(r"^BEGIN_(?:TEXT|EXAMPLE)\n(.*?)^END$", t, re.M | re.S):
+                  for para in re.split(r"\n\s*\n", block):
+                      if any(l.startswith("  ") for l in para.splitlines()):
+                          units = para.splitlines()
+                      else:
+                          units = [" ".join(para.split())]
+                      for u in units:
+                          for s in re.split(r"(?<=[.?!])\s+", u.strip()):
+                              n = len(s.split())
+                              worst = max(worst, n)
+                              if n > 20:
+                                  print(f"LONG {p.stem} {n}: {s}")
+                              if re.search(r"\b(is|are|was|were|be|been)\s+\w+(ed|en)\b", s):
+                                  print(f"PASSIVE? {p.stem}: {s}")
+          print("longest", worst)
+          PY
+          python3 -I /tmp/len.py

@@ -13,7 +13,7 @@ Use DAILY, WEEKDAYS, WEEKENDS or a list of days with commas between them.
 1SAT means the first Saturday. LSUN means the last Sunday.
 
 Select By itself to open a sitting automatically at the start time. Select
-By hand to open it from Net.
+By hand to open it from Run a net (NET).
 
 The Now column shows upcoming before the start time. It shows due if the
 start time has arrived and the sitting is not open. It shows open during an
@@ -24,8 +24,8 @@ hears on the net channel. It never checks in stations on other channels or
 stations of other services. It does not check in stations after the sitting
 ends.
 
-The schedule shows channel labels only. The private channel plan of the
-station gives the frequency for each label.
+The schedule shows channel labels only. It never shows frequencies. The
+private channel plan of the station records what each label means.
 END
 BEGIN_EXAMPLE
 A net meets each Tuesday at 0100Z for 60 minutes on channel QXA. The roster

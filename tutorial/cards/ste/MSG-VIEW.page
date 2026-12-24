@@ -1,4 +1,4 @@
-; EN_SHA256 b68c363355cfe36a304a34e01aa13cffed850560c20430264c6f4055bc64265e
+; EN_SHA256 98d8aca5b6cae96d06376d1ebe3b262d2171276edae80351af3351c8b6929c08
 PAGE MSG-VIEW
 TITLE Read a message
 KIND screen
@@ -16,20 +16,20 @@ checksum. It never shows the key itself.
 The message heading follows format lines 5 to 7 of AM 6 Net Plan Annex J,
 J.1.3, Table J-1. Precedence and DTG come first, then From, then To. The
 record number, times, state, tag and stations that sent a QSL follow the
-heading.
+heading. A tag is a note that only this station sees.
 
 For a message you sent, Arrived? shows Frame ACK, Delivery and Station
-receipt (QSL). Each comes from a separate message field, as in Waiting to
+receipt (QSL). Each comes from a separate message field, as in Messages to
 send (OUTBOX).
 
-Press r to start a reply. Compose puts the sender in To and keeps the
-original Subject. Write the text. Nothing goes out until you send the reply
-from Compose.
-
-Press t to add your own tag. Only this station sees the note.
+Press r to start a reply. New message (COMPOSE) puts the sender in To and
+keeps the original Subject. Write the text. Nothing goes out until you send
+the reply from there.
 
 CAUTION
-Only the a key can transmit from this screen. The screen shows the route
-and asks for confirmation first. If the route goes over the air, the radio
-keys when you forward the message. While EMCON is on, nothing goes out.
+Send again sends the message on. The screen shows the route and asks for
+confirmation first. The default answer is No. If the station sends over the
+radio, your Yes keys the radio. Only Send again and Got it + receipt can
+transmit from this screen. Each asks for confirmation first. While EMCON is
+on, nothing goes out.
 END

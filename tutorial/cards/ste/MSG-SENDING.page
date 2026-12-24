@@ -4,25 +4,26 @@ TITLE How the station sends a message
 KIND topic
 SEE MSG-OUTBOX EMCON
 BEGIN_TEXT
-A message that you write stays "written" in the Out Box until the station
-controller reports "keyed". Only "keyed" changes the message to "sent".
+A message that you write stays in the state Wait for the key in Messages
+to send (OUTBOX). It stays until the station controller reports "keyed".
+Only "keyed" changes the message to Sent.
 
 When you answer y, the core transfers the message to the controller through
 the station link. The controller selects the channel, claims the radio and
 keys the burst. It returns one of two results.
 
 keyed
-The burst went on the air. The message changes to "sent" and waits for
+The burst went on the air. The message changes to Sent and waits for
 acknowledgement.
 
 refused
-The controller did not key the radio. The message shows as failed with the
+The controller did not key the radio. The message shows as Failed with the
 reason from the controller.
 
 CAUTION
 After you answer y, the controller has the message until it returns a
-result. The screen shows the transfer and tells you to wait. You cannot put
-the message back in the queue during this time. A retry could transmit the
+result. The screen shows the transfer and tells you to wait. Do not use
+Send again during this time. The station rejects it. A retry could transmit the
 same message twice. After a refusal, you can retry the message as usual.
 
 If no result arrives, you can still cancel the message. Cancellation cannot
@@ -39,6 +40,7 @@ controller gives the core this limit when it accepts the connection. The
 limit is not always 2048 bytes. The core never divides a message on this
 link.
 
-While EMCON is on, all messages stay "written". Nothing goes on the air.
+While EMCON is on, all messages stay in Wait for the key. Nothing goes on
+the air.
 Set EMCON to off to release the queue.
 END

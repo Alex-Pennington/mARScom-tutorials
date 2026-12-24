@@ -15,6 +15,6 @@ Some services key the radio with their own calls. Set the calls that this
 station answers for each such service here. Each service keeps its calls in
 a separate file. Services never share calls.
 
-Practice (training) checks the calls you enter. It never changes them. The
-calls belong to the entire unit.
+Practice traffic (TRAINING) checks the calls you enter. It never changes
+them. The calls belong to the entire unit, not to the practice station.
 END

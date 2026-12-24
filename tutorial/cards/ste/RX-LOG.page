@@ -1,4 +1,4 @@
-; EN_SHA256 00cca64adc911facf1ba8ade55563dc885ea27327cf5fb32d30eab10acf7b4d3
+; EN_SHA256 e964ad4895e288a861e311548591339ce6a697d4e80a92c2d1a8b497646736c7
 PAGE RX-LOG
 TITLE Modem receive log
 KIND screen
@@ -10,9 +10,8 @@ first. Check the stream, waveform, quality and result. If a filter hides an
 event, press c. Press g to read the log again.
 
 Select a row. Press Enter to see the full time and reason. Check the
-recording source and channel. If audio is available, press A to play the
-recording. Press t to stop playback. On the classic screen, press S to stop
-playback.
+recording source and channel. You can play the recording only if audio is
+available. To stop playback, press t. On the classic screen, press S.
 
 If the log is unavailable, read the reason on the screen.
 END

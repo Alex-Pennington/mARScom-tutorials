@@ -1,4 +1,4 @@
-; EN_SHA256 69480bd255ab08a0a716bad8b3f2381528415faaaed406cae1ef6b155be5b547
+; EN_SHA256 f2034b13d6c2fad33bd6f9b6db97349fd10c0ed6be654e77f69a6baaec668bc0
 PAGE FKEYS
 TITLE Function keys
 KIND topic
@@ -9,10 +9,8 @@ The key bar shows the function keys for the current layer. Some keys
 operate only in Station setup. To use these keys from Operate, first press
 F8.
 
-In Station setup, F4 opens Pending.
-In Station setup, F6 opens Search.
-In Station setup, F7 opens Activity.
-In Station setup, F9 opens routing rules.
+Needs action (PENDING), Find a message (SEARCH), What happened (ACTIVITY)
+and Pass traffic on (ROUTING) open in Station setup.
 
 You can use F1 and F12 at first start. Function keys have no effect during
 a confirmation question.

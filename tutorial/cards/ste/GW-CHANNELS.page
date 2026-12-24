@@ -22,8 +22,8 @@ If the unit cannot accept a label as a designator, the row stays "not
 loaded".
 
 The line above the list gives the time of the last table read. If the table
-does not show, the line gives the reason. There is no table of record or
-the controller did not answer.
+does not show, the line gives the reason. The reason is that there is no
+table of record, or that the controller does not answer.
 
 Press r to reload. The controller reads the table again. The unit updates
 its labels. If the table gives a different service for a channel, the unit
@@ -33,8 +33,8 @@ from the table but that the table no longer contains.
 The unit rejects a reload if a claim on the radio is active or a send is
 pending. It also rejects a reload if it rejects a table file. In these
 conditions, nothing changes. A reload never keys the radio or sends
-traffic. Training prevents a reload because the table belongs to the real
-station.
+traffic. When Practice traffic is on, the unit rejects a reload. The table
+belongs to the real station.
 
 A channel in the table keeps the service in the table. You cannot remove
 the channel manually. It leaves with the table. You can change its label,

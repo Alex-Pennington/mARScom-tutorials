@@ -25,9 +25,9 @@ later.
 Only you can select your keymaster. The station, a bundle or a handout
 cannot make this selection for you.
 
-For practice, set training to on. The station loads sample traffic into a
-separate practice store. You can try each screen. No training action causes
-a radio transmission. Practice traffic stays separate from real traffic.
+If you are not sure, turn on Practice traffic. The station loads sample
+traffic into a separate practice store. You can try each screen. No action
+in Practice traffic causes a radio transmission. Practice traffic stays separate from real traffic.
 END
 BEGIN_EXAMPLE
 After an outage, a member opens a sealed unit. The unit requests the call

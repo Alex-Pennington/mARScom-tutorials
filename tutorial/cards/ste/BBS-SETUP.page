@@ -1,6 +1,6 @@
 ; EN_SHA256 39a8e3b2aa99a1cc0c69c4a397e34577b0920b09963da5ac42c432ae77a2fe2e
 PAGE BBS-SETUP
-TITLE Machine mode
+TITLE Answer by itself
 KIND screen
 SCREENS BBS-SETUP
 SEE BBS-GUARD BBS-ROUTES EMCON
@@ -11,8 +11,8 @@ acknowledges requests. It lists the traffic it has. It sends traffic on
 request.
 
 Your station keys the radio automatically only for these replies. EMCON
-still applies. The Out Box and Activity show all transmissions from your
-station.
+still applies. Messages to send (OUTBOX) and What happened (ACTIVITY) show
+all transmissions from your station.
 
 Accept commands only on enciphered circuits unless your net gives other
 instructions.

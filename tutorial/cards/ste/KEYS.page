@@ -16,7 +16,7 @@ accept the keymaster. No bundle, handout or message can select a keymaster
 for you.
 
 "In use now" lists the keys that the station uses to send traffic now.
-"Keys held" lists all keys on the station. The station does not send with a
+"Keys held" lists all keys on the station, in use or not. The station does not send with a
 key that appears only in "Keys held".
 
 Press L to load a tape. The station adds the keys to "Keys held". A key
@@ -27,8 +27,8 @@ long tape arrives over the air in numbered parts. The station keeps the
 parts until it has all of them. A PARTS_ASK request identifies missing
 parts by number.
 
-When you issue and send a tape, each sealed copy waits in the Out Box. Each
-part of a long tape also waits there. You must answer y for each copy or
+When you issue and send a tape, each sealed copy waits in Messages to send
+(OUTBOX). Each part of a long tape also waits there. You must answer y for each copy or
 part. Standing machine mode does not key a tape. Nothing goes on the air
 before you answer y.
 END

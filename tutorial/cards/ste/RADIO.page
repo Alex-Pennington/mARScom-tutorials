@@ -10,7 +10,7 @@ ALE call that it receives. The screen shows the current operation. The
 radio can scan, stay on one window, record or get a WWV clock reading.
 
 INCOMING means that the radio received a call to your address in the last
-minute. The Calls screen identifies the caller and channel.
+minute. Calls heard (CALLS) identifies the caller and channel.
 
 For a channel in your channel plan, the screen shows the designator.
 Otherwise, it shows the scan plan label if available. For other channels,

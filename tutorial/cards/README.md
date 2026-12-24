@@ -4,13 +4,12 @@ One editable file per guide card and language. These are the only files a person
 
 | Folder | Holds | Origin |
 |---|---|---|
-| `en/<ID>.page` | The English card, 47 files | mARScom-apps `guide/` at the Apps pin in `tutorial/sources.json`, byte for byte |
-| `ste/<ID>.page` | The Simplified Technical English card, 47 files. First line `; EN_SHA256 <digest of the English file>` | phoenix_nest_mars branch `codex/tutorials-core-ste-sync3` at 38081e6, `src/appliance-core/guide/ste/`, byte for byte |
+| `en/<ID>.page` | The English card, 47 files | mARScom-apps `guide/`, then edited here |
+| `ste/<ID>.page` | The Simplified Technical English card, 47 files. First line `; EN_SHA256 <digest of the English file>` | written against `en/` |
 
-The STE files are not rewritten here. 43 of them were written against English that the Apps pin does not have, so their markers differ from `en/`.
-The report lists each one as stale, with the English digest it was written against. Four match the English at the pin and are not yet reviewed.
-A stale card is corrected by a person against the English, then `python3 -I tools/tutorials.py review card <ID> --reviewer NAME` writes the marker
-and the review ledger. The check never edits a card.
+Cards carry no `KEY` or `HELP` line; the key list comes from Web's sheet. [docs/key-line-moves.md](../../docs/key-line-moves.md) records where the
+extra words of the old lines went. An STE card is stale until a person who did not write it reads it against the English and runs
+`python3 -I tools/tutorials.py review card <ID> --reviewer NAME`, which writes the marker and the review ledger. The check never edits a card.
 
 Apps' `guide/` layout (`guide/<ID>.page`, `guide/ste/<ID>.page`) is generated from these files:
 

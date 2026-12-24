@@ -5,8 +5,9 @@ KIND screen
 SCREENS DETAILS
 SEE HEALTH CALLS HEARD SETTINGS START
 BEGIN_TEXT
-This screen shows the scanner clock, GPS, health, most recent calls and
-stations with the best reception. You cannot make changes here.
+This screen is a summary of the scanner. It shows the clock, GPS, health,
+most recent calls and stations with the best reception. You cannot make
+changes here.
 
 The last table shows what the unit includes and the status of each data
 source. If the core supplies no data for an entry, the row shows this. To

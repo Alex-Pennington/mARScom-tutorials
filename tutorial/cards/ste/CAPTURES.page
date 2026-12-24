@@ -1,4 +1,4 @@
-; EN_SHA256 0b4eb210ac4a2157cb405e92a27bd778aabbd28fe4c300e113ca66f95438a71e
+; EN_SHA256 2118468bb18a5f17756494f7bac2684e4eb84bc89e86675e1a70697bea01ce70
 PAGE CAPTURES
 TITLE Recordings
 KIND screen
@@ -10,11 +10,12 @@ duration, channel and reason for the recording. A call, a data burst, a
 scheduled net or your command can start a recording. The entry shows if a
 modem decoded data.
 
-An open recording is still in progress. The In Box shows UNVERIFIED for
-messages that a modem decoded from recordings. These messages passed the
-modem quality check. No comparison with the original transmission occurred.
+An open recording is still in progress. Messages that a modem decoded from
+recordings go to Received (INBOX). They have the mark UNVERIFIED. These
+messages passed the modem quality check. No comparison with the original
+transmission occurred.
 
-The station keeps recordings in its data store. Select a closed recording.
-If audio is available, press A to play the recording through the kiosk
-audio output.
+The station keeps recordings in its data store. You can play only a closed
+recording. Its audio must also be available. Select a recording. Press A
+to play it through the kiosk audio output.
 END

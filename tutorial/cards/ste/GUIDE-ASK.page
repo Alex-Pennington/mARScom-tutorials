@@ -1,12 +1,12 @@
-; EN_SHA256 75beb67732a9f2f023e2bb350c48fe11bf5335320aa1a3694a76048096d7777a
+; EN_SHA256 3dc15a5d381138e90ea75ed99787a40d7eaa8fdaf06b308e9d739194d42423f7
 PAGE GUIDE-ASK
 TITLE Ask for help
 KIND topic
 SCREENS GUIDE-ASK
 SEE MAIN START TRAINING
 BEGIN_TEXT
-Press ? or F1 on any screen. Press Left to go to the previous topic. From
-the first topic, Left opens Ask, the last topic in GUIDE.
+Press ? or F1 on any screen. From the first topic, press Left. This opens
+Ask, the last topic in GUIDE.
 
 Type your question. Press Enter. The box shows waiting. The answer can take
 some minutes.
@@ -35,12 +35,12 @@ network or the help service is unavailable. Try again later.
 "Help cannot answer this question" means the agent refused the question.
 Use different words to ask the question.
 
-In training, Ask still reads data about the real station. It does not see
-your practice traffic.
+When Practice traffic is on, Ask still reads data about the real station.
+It does not see your practice traffic.
 END
 BEGIN_EXAMPLE
-You want to mark a message as processed in the In Box. Press ?. From the
+You want to mark a message as processed in Received (INBOX). Press ?. From the
 first topic, press Left to open Ask. Type "how do I mark a message
 processed". Press Enter. When you get the answer, press Esc to return to
-the In Box. An outline and a number identify the part in the answer.
+Received (INBOX). An outline and a number identify the part in the answer.
 END

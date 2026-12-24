@@ -12,7 +12,7 @@ keying events that the controller reports.
 
 Received lists recent messages and modem decodes. The line for a decode
 shows "no content check". No comparison with the original transmission
-occurred. Click the button for the decode to read it in Message View.
+occurred. Click the button for the decode to read it in Read a message (MSG-VIEW).
 
 On the new screens, the line also gives the time, waveform (for example
 110A), channel label and size. You can select a Received row with a click
@@ -21,24 +21,24 @@ A double click also opens the details.
 
 The details show the modem, waveform, channel, service, radio and reception
 time. They include the byte count, whether the bytes are text and the
-content check. Press Enter in the details to open Message View. Press Esc
-to close the details. On a message, press Enter to open Message View
-directly.
+content check. Press Enter in the details to open Read a message (MSG-VIEW).
+Press Esc to close the details. On a message, press Enter to open
+Read a message (MSG-VIEW).
 
 On the new screens, only the status strip shows the link. It shows "linked"
 with each connected station call or "no link". The station controller makes
 and answers calls. It supplies the link status.
 
-The Call panel shows the last station, which station called, the channel,
-the service, the end time and the reason the call ended. If there was no
-call, it shows "Last call: none". A new call shows as calling until it
+The Call panel shows the last call. It shows the other station and which
+station started the call. It shows the channel, service, end time and the
+reason the call ended. If there was no call, it shows "Last call: none". A new call shows as calling until it
 connects or fails.
 
 On the new screens, only the main screen has the screen rail. Each other
 screen shows its code before its name in the title bar. Its action bar ends
 with q Start. Press q to return here.
 
-The main menu includes training and forms for setup, cards, keymasters,
+The main menu includes Practice traffic and forms for setup, cards, keymasters,
 channels, schedules, tapes and bundles. Getting started (START) gives the
 first steps in sequence.
 END

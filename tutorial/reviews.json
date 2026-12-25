@@ -86,9 +86,9 @@
       "ste_sha256": "ebba6799879b86acc2d5ef7e67cf5e92ba23c9cd1436950d5332df12dba83b00"
     },
     "GW-CHANNELS": {
-      "en_sha256": "5086d678f38e5c3543b3b7c50c1c908c9ec23f4321e3fb30849d00f8d9b945ac",
-      "reviewer": "agent review (Claude Opus 5.6, coordinator), second reader, wrote neither text; ASD-STE100 from knowledge, no dictionary on host",
-      "ste_sha256": "593667d0d447bdc6b92626ad7cbc505dcb45ad35fc50da49d57827848821a165"
+      "en_sha256": "390075aede775e73d3339e4268404f9be629281011530a6469259826ed9c3d91",
+      "reviewer": "author review only (Claude Sonnet 5.6, ports-from-table change), independent review pending; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "05207b7ee410e65d7f9d61aff55d75ccbb7f56eb68054b7cfc34c38085b1970f"
     },
     "GW-FORM-EDIT": {
       "en_sha256": "e09824e4174cefdc084f23a1ce9a20c85233a4f0e0cc9693f97b67e521dbc675",
@@ -231,9 +231,9 @@
       "ste_sha256": "128b09a2bc5ee1712d993ef34a9558a180bfa5439a20044102294c6e56045722"
     },
     "TUNER": {
-      "en_sha256": "24acd0315246330b07aeac99605d9fa962d3c2a2635c9ad15feef1f9aedcfa65",
-      "reviewer": "agent review (Claude Opus 5.6, coordinator) against mARScom-station fix/tuner-tx-port; no-answer paragraph written by this reader; ASD-STE100 from knowledge, no dictionary on host",
-      "ste_sha256": "1d5cbeac518c9658c28b45362baa389d27d55bf1421fe8eea786930731b9ce43"
+      "en_sha256": "665bb469df33eafe292bd78ad3383e7b6941fdc4a0353a83661517fad9ab27f1",
+      "reviewer": "author review only (Claude Sonnet 5.6, ports-from-table change), independent review pending; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "ccb2f356e0f858f567ec523f945b7e01a71809b096f1e81e29e5cb1fd0ed914d"
     }
   },
   "lessons": {

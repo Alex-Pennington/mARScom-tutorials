@@ -6,8 +6,8 @@ Written by `verification/runtime_sim.sh`. Do not edit by hand.
 
 | Part | Revision | How |
 |---|---|---|
-| Web (gale-web) | 27aa1a0bcb43 | copy, `npm ci`, `npm run build`, Playwright Chromium, node v20.20.2 |
-| Apps core | 1791064e26d9 | copy, `assemble.py` with Network cf9ad4d15701 and Contracts 1e06b732645a, cmake Release, target appliance-core |
+| Web (gale-web) | cf58a29f5381 | copy, `npm ci`, `npm run build`, Playwright Chromium, node v20.20.2 |
+| Apps core | 2d33d1a8bae9 | copy, `assemble.py` with Network cf9ad4d15701 and Contracts 1e06b732645a, cmake Release, target appliance-core |
 
 The core runs as a zero-airtime loopback pair (no link, no radio, no station). The Web client is the production build served
 by the core's own web port and driven by headless Chromium. Each case asks the core on its line API and then presses `?`

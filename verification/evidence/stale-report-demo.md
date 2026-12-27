@@ -6,10 +6,9 @@ Written by `verification/make_evidence.sh`. Every run is on a disposable copy of
 
 ```
 $ tutorials.py check --no-pin-check
-Guide cards: current 93, stale 1, missing 0, fallback 0 (of 94 rows)
+Guide cards: current 94, stale 0, missing 0, fallback 0 (of 94 rows)
   en: current 47, stale 0, missing 0, fallback 0
-  ste: current 46, stale 1, missing 0, fallback 0
-MSG-COMPOSE   ste  stale    no  screen MSG-COMPOSE
+  ste: current 47, stale 0, missing 0, fallback 0
 Lesson blocks: current 69, stale 0, missing 0, fallback 0 (of 69 rows)
   ste: current 69, stale 0, missing 0, fallback 0
 [exit 1]
@@ -21,14 +20,13 @@ Change: the sheet binds radio silence (`fkeys.emcon`) to F3. No card is edited.
 
 ```
 $ tutorials.py check --no-pin-check
-Guide cards: current 87, stale 7, missing 0, fallback 3 (of 94 rows)
+Guide cards: current 88, stale 6, missing 0, fallback 3 (of 94 rows)
   en: current 44, stale 3, missing 0, fallback 0
-  ste: current 43, stale 4, missing 0, fallback 3
+  ste: current 44, stale 3, missing 0, fallback 3
 EMCON         en   stale    no  screen EMCON
 EMCON         ste  stale    yes screen EMCON
 FKEYS         en   stale    no  screen FKEYS
 FKEYS         ste  stale    yes screen FKEYS
-MSG-COMPOSE   ste  stale    no  screen MSG-COMPOSE
 TRAINING      en   stale    no  screen TRAINING
 TRAINING      ste  stale    yes screen TRAINING
 Lesson blocks: current 69, stale 0, missing 0, fallback 0 (of 69 rows)
@@ -72,10 +70,9 @@ The STE cards stay flagged: their English changed, and only a review clears that
 
 ```
 $ tutorials.py check --no-pin-check
-Guide cards: current 93, stale 1, missing 0, fallback 0 (of 94 rows)
+Guide cards: current 94, stale 0, missing 0, fallback 0 (of 94 rows)
   en: current 47, stale 0, missing 0, fallback 0
-  ste: current 46, stale 1, missing 0, fallback 0
-MSG-COMPOSE   ste  stale    no  screen MSG-COMPOSE
+  ste: current 47, stale 0, missing 0, fallback 0
 Lesson blocks: current 69, stale 0, missing 0, fallback 0 (of 69 rows)
   ste: current 69, stale 0, missing 0, fallback 0
 [exit 1]
@@ -87,10 +84,9 @@ Change: one sentence added to the English Tuner card, then generated.
 
 ```
 $ tutorials.py check --no-pin-check
-Guide cards: current 92, stale 2, missing 0, fallback 1 (of 94 rows)
+Guide cards: current 93, stale 1, missing 0, fallback 1 (of 94 rows)
   en: current 47, stale 0, missing 0, fallback 0
-  ste: current 45, stale 2, missing 0, fallback 1
-MSG-COMPOSE   ste  stale    no  screen MSG-COMPOSE
+  ste: current 46, stale 1, missing 0, fallback 1
 TUNER         ste  stale    yes screen TUNER
 Lesson blocks: current 69, stale 0, missing 0, fallback 0 (of 69 rows)
   ste: current 69, stale 0, missing 0, fallback 0
@@ -106,10 +102,9 @@ wrote guide/ste/TUNER.page
 generate-cards Apps: 1 file(s) written, 93 unchanged, 0 extra
 wrote src/core/core-guide/ste/TUNER.page
 generate-cards Web: 1 file(s) written, 93 unchanged, 0 extra
-Guide cards: current 93, stale 1, missing 0, fallback 0 (of 94 rows)
+Guide cards: current 94, stale 0, missing 0, fallback 0 (of 94 rows)
   en: current 47, stale 0, missing 0, fallback 0
-  ste: current 46, stale 1, missing 0, fallback 0
-MSG-COMPOSE   ste  stale    no  screen MSG-COMPOSE
+  ste: current 47, stale 0, missing 0, fallback 0
 Lesson blocks: current 69, stale 0, missing 0, fallback 0 (of 69 rows)
   ste: current 69, stale 0, missing 0, fallback 0
 [exit 1]

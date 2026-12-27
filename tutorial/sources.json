@@ -1,7 +1,7 @@
 {
   "repos": {
-    "web": {"repo": "mARScom-web", "rev": "27aa1a0bcb43af694af77de1443393c6594c7896"},
-    "apps": {"repo": "mARScom-apps", "rev": "1791064e26d9a16b12c24e1665a96a453ff4ddd2"},
+    "web": {"repo": "mARScom-web", "rev": "cf58a29f53817323091c2b107c40988547e44c19"},
+    "apps": {"repo": "mARScom-apps", "rev": "2d33d1a8bae99f77849b3ed7af2b2c3f845bd864"},
     "contracts": {"repo": "mARScom-contracts", "rev": "1e06b732645a6c5c654e0e03ff96c81924e0bf37"}
   },
   "rows": ["new:en", "new:ste"],

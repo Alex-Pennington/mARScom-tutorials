@@ -17,8 +17,8 @@ run() {
   say "## $1"; say; say '```'; shift
   say "\$ $(echo "$*" | sed -e "s#$T#tutorials.py#g" -e "s#$D#<copy>#g")"
   rc=0; sh -c "$*" > "$D/last.txt" 2>&1 || rc=$?
-  grep -E '^(Guide cards|Lesson blocks|  (en|ste):|[A-Z][A-Z0-9-]+ +(en|ste) |generate-cards|wrote guide|wrote src|reviewed )' "$D/last.txt" \
-    | head -30 >> "$OUT" || true
+  grep -E '^(Guide cards|Lesson blocks|  (en|ste):|[A-Z][A-Z0-9-]+ +(en|ste) |generate-cards|wrote guide|wrote src|reviewed |build: |  tutorial/records/)' "$D/last.txt" \
+    | cut -c1-110 | head -34 >> "$OUT" || true
   say "[exit $rc]"; say '```'; say
 }
 : > "$OUT"
@@ -39,6 +39,8 @@ say "Change: the sheet binds radio silence (\`fkeys.emcon\`) to F3. No card is e
 run "2. A changed key flags the cards that name it, and only those" "$T check --no-pin-check"
 run "3. Generation puts the new key into Apps and Web" "$T generate-cards --apps $D/apps --web $D/web"
 run "4. A second generation changes nothing" "$T generate-cards --apps $D/apps --web $D/web"
+say "The lesson records that read the changed sheet file are flagged too. Regeneration rewrites them."; say
+run "4a. Lessons are regenerated" "$T build --no-pin-check"
 say "The STE cards stay flagged: their English changed, and only a review clears that."; say
 for c in EMCON FKEYS SETTINGS TRAINING; do $T review card $c --reviewer "demo reviewer (stands for a person)" >/dev/null; done
 $T generate-cards --apps "$D/apps" --web "$D/web" >/dev/null

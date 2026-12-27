@@ -11,7 +11,7 @@ Guide cards: current 94, stale 0, missing 0, fallback 0 (of 94 rows)
   ste: current 47, stale 0, missing 0, fallback 0
 Lesson blocks: current 69, stale 0, missing 0, fallback 0 (of 69 rows)
   ste: current 69, stale 0, missing 0, fallback 0
-[exit 1]
+[exit 0]
 ```
 
 Change: the sheet binds radio silence (`fkeys.emcon`) to F3. No card is edited.
@@ -31,6 +31,24 @@ TRAINING      en   stale    no  screen TRAINING
 TRAINING      ste  stale    yes screen TRAINING
 Lesson blocks: current 69, stale 0, missing 0, fallback 0 (of 69 rows)
   ste: current 69, stale 0, missing 0, fallback 0
+  tutorial/records/first-start.new-en.json: stale (changed: sheets/new/frame.json (b27b459b -> 5b7b1536)). Fix
+  tutorial/records/first-start.new-ste.json: stale (changed: sheets/new/frame.json (b27b459b -> 5b7b1536)). Fi
+  tutorial/records/training.new-en.json: stale (changed: sheets/new/frame.json (b27b459b -> 5b7b1536)). Fix: p
+  tutorial/records/training.new-ste.json: stale (changed: sheets/new/frame.json (b27b459b -> 5b7b1536)). Fix: 
+  tutorial/records/a.new-en.json: stale (changed: sheets/new/frame.json (b27b459b -> 5b7b1536)). Fix: python3 
+  tutorial/records/a.new-ste.json: stale (changed: sheets/new/frame.json (b27b459b -> 5b7b1536)). Fix: python3
+  tutorial/records/b.new-en.json: stale (changed: sheets/new/frame.json (b27b459b -> 5b7b1536)). Fix: python3 
+  tutorial/records/b.new-ste.json: stale (changed: sheets/new/frame.json (b27b459b -> 5b7b1536)). Fix: python3
+  tutorial/records/c.new-en.json: stale (changed: sheets/new/frame.json (b27b459b -> 5b7b1536)). Fix: python3 
+  tutorial/records/c.new-ste.json: stale (changed: sheets/new/frame.json (b27b459b -> 5b7b1536)). Fix: python3
+  tutorial/records/e.new-en.json: stale (changed: sheets/new/frame.json (b27b459b -> 5b7b1536)). Fix: python3 
+  tutorial/records/e.new-ste.json: stale (changed: sheets/new/frame.json (b27b459b -> 5b7b1536)). Fix: python3
+  tutorial/records/f.new-en.json: stale (changed: sheets/new/frame.json (b27b459b -> 5b7b1536)). Fix: python3 
+  tutorial/records/f.new-ste.json: stale (changed: sheets/new/frame.json (b27b459b -> 5b7b1536)). Fix: python3
+  tutorial/records/g.new-en.json: stale (changed: sheets/new/frame.json (b27b459b -> 5b7b1536)). Fix: python3 
+  tutorial/records/g.new-ste.json: stale (changed: sheets/new/frame.json (b27b459b -> 5b7b1536)). Fix: python3
+  tutorial/records/h.new-en.json: stale (changed: sheets/new/frame.json (b27b459b -> 5b7b1536)). Fix: python3 
+  tutorial/records/h.new-ste.json: stale (changed: sheets/new/frame.json (b27b459b -> 5b7b1536)). Fix: python3
 [exit 1]
 ```
 
@@ -64,6 +82,16 @@ generate-cards Web: 0 file(s) written, 94 unchanged, 0 extra
 [exit 0]
 ```
 
+The lesson records that read the changed sheet file are flagged too. Regeneration rewrites them.
+
+## 4a. Lessons are regenerated
+
+```
+$ tutorials.py build --no-pin-check
+build: 18 file(s) written, 26 unchanged
+[exit 0]
+```
+
 The STE cards stay flagged: their English changed, and only a review clears that.
 
 ## 5. Reviewed corrections clear the card report
@@ -75,7 +103,7 @@ Guide cards: current 94, stale 0, missing 0, fallback 0 (of 94 rows)
   ste: current 47, stale 0, missing 0, fallback 0
 Lesson blocks: current 69, stale 0, missing 0, fallback 0 (of 69 rows)
   ste: current 69, stale 0, missing 0, fallback 0
-[exit 1]
+[exit 0]
 ```
 
 Change: one sentence added to the English Tuner card, then generated.
@@ -107,6 +135,6 @@ Guide cards: current 94, stale 0, missing 0, fallback 0 (of 94 rows)
   ste: current 47, stale 0, missing 0, fallback 0
 Lesson blocks: current 69, stale 0, missing 0, fallback 0 (of 69 rows)
   ste: current 69, stale 0, missing 0, fallback 0
-[exit 1]
+[exit 0]
 ```
 

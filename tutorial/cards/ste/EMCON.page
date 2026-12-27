@@ -11,13 +11,13 @@ Reception continues as usual.
 
 While EMCON is on, messages wait in the queue. The station rejects calls,
 tunes and immediate resends. It also rejects the ALE answer step and each
-station step that keys the radio. After you set EMCON to off, answer y for
+station step that keys the radio. After you set EMCON to off, answer {key:confirm.yes} for
 each message. Give each automatic permission again.
 
-F11 sets EMCON to on immediately. F11 asks for confirmation before it sets
+{key:fkeys.emcon} sets EMCON to on immediately. {key:fkeys.emcon} asks for confirmation before it sets
 EMCON to off.
 
 CAUTION
-In training, EMCON and F11 apply only to the practice copy. They do not
+In training, EMCON and {key:fkeys.emcon} apply only to the practice copy. They do not
 stop transmissions from the real station. Set training to off first.
 END

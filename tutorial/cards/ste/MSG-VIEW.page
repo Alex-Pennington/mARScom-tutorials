@@ -22,16 +22,16 @@ For a message you sent, Arrived? shows Frame ACK, Delivery and Station
 receipt (QSL). Each comes from a separate message field, as in Waiting to
 send (OUTBOX).
 
-Press r to start a reply. Compose puts the sender in To and keeps the
+Press {key:msg-view.reply} to start a reply. Compose puts the sender in To and keeps the
 original Subject. Write the text. Nothing goes out until you send the reply
 from Compose.
 
-Press t to add your own tag. Only this station sees the note.
+Press {key:msg-view.tag} to add your own tag. Only this station sees the note.
 
 CAUTION
-Only the a key and the K key can transmit from this screen. For each, the
+Only the {key:msg-view.sendAgain} key and the {key:msg-view.gotItReceipt} key can transmit from this screen. For each, the
 screen shows the route and asks for confirmation first. The default answer
-is No. The a key forwards the message. The K key marks a received message as
+is No. The {key:msg-view.sendAgain} key forwards the message. The {key:msg-view.gotItReceipt} key marks a received message as
 QSL and puts the receipt to the sender in the queue. If the route goes over
 the air, the radio keys when the station sends. While EMCON is on, nothing
 goes out.

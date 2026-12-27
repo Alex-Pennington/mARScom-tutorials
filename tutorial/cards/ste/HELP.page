@@ -5,7 +5,7 @@ KIND screen
 SCREENS HELP
 SEE FKEYS GUIDE MAIN
 BEGIN_TEXT
-Press Shift+F1 to find a key. Look below the screen name. The list shows
+Press {key:radio-HELP-frame.help} to find a key. Look below the screen name. The list shows
 the actions available on that screen when you opened the list.
 
 Other tables show common keys, function keys for this layer and letters for

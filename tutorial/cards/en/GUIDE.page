@@ -4,14 +4,14 @@ KIND screen
 SCREENS GUIDE
 SEE GUIDE-ASK CISA-FOG START HELP
 BEGIN_TEXT
-Press F1 or ? for help with the current screen. At first start,
+Press {key:fkeys.guide} or {key:main.guide} for help with the current screen. At first start,
 the guide shows the first steps.
 
 Select All pages to find a screen, topic, form or message type.
-Use Up and Down to select a row. Press Enter. Use Page Up and
-Page Down to read a long page.
+Use {key:guide.up} and {key:guide.down} to select a row. Press {key:guide.open}. Use {key:guide.page-up} and
+{key:guide.page-down} to read a long page.
 
-In Station setup, press E to edit a page that permits changes.
-Press Ctrl+Enter to review the change or Esc to close the editor.
-On the page, R asks you to restore the built-in text.
+In Station setup, press {key:guide.edit} to edit a page that permits changes.
+Press {key:guide.save-page} to review the change or {key:guide.close-editor} to close the editor.
+On the page, {key:guide.put-back} asks you to restore the built-in text.
 END

@@ -15,11 +15,11 @@ seconds it has left. No screen shows a frequency or a call.
 
 Each step is two acts. Open the step: the station controller checks every
 gate it has and asks its question. Then type the answer it asks for and
-press y. Nothing is keyed or written until both acts are made, on the same
+press {key:confirm.yes}. Nothing is keyed or written until both acts are made, on the same
 screen, within the question's life (at most 120 s).
 
   Dummy load    type DUMMY LOAD   the radio feeds a dummy load, now
-  Bench         type y            keys a 5 s tone into the dummy load
+  Bench         type {key:confirm.yes}            keys a 5 s tone into the dummy load
   PTT line      type IT KEYED     the bench key went to transmit and back
   First on air  type ON AIR       keys the radio on air, the first time
   ALE answer    type ALE ANSWER   lets the station answer ALE calls

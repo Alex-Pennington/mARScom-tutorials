@@ -6,9 +6,9 @@ SCREENS MSG-LIST
 SEE MSG-INBOX MSG-OUTBOX MSG-PENDING MSG-SEARCH
 BEGIN_TEXT
 Find the highlighted row in the active list. If no row has a highlight,
-press Down to select the first row. Check the row before you take action on
+press {press:Down} to select the first row. Check the row before you take action on
 the message.
 
-If the list includes Undo, press u once to reverse the change. The screen
+If the list includes Undo, press {key:msg-list.undo} once to reverse the change. The screen
 tells you if there is no change to reverse.
 END

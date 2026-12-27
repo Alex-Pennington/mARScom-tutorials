@@ -15,11 +15,11 @@ read it in Message View.
 
 The new screens go further. A decode's line gives the time, the waveform
 that decoded it (110A, for one), the channel label it was heard on and its
-size. Click a Received row, or press Up and Down, to pick it. Enter (or a
+size. Click a Received row, or press {key:main.received-up} and {press:Down}, to pick it. {key:main.received-open} (or a
 double click) on a decode opens its details: modem and waveform, channel,
 service and radio, when it was heard, how many bytes and whether they are
-text, and the content check. Enter in the details opens it in Message View.
-Esc closes them. Enter on a message opens it in Message View.
+text, and the content check. {key:main.decode-view} in the details opens it in Message View.
+{key:main.decode-close} closes them. {key:main.received-open} on a message opens it in Message View.
 
 The new screens keep the link in one place, the status strip: "linked"
 and the call of each station you are linked to, or "no link". The strip
@@ -30,7 +30,7 @@ station), the channel and service, when it ended and why, or "Last call:
 none". A call being placed shows as calling until it links or fails.
 
 The new screens draw the rail of screens on this screen only. Every other
-screen's action bar ends in q Start, which comes back here, and its title
+screen's action bar ends in {key:bar-end.main} Start, which comes back here, and its title
 bar gives the screen's code first, then its plain name.
 
 Forms (setup, cards, keymasters, channels, schedules, tapes and bundles)

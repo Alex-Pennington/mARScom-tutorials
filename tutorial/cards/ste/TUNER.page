@@ -40,7 +40,7 @@ applies if you disconnect the tuner while its program runs. It applies to
 channels that use one port for both functions. The result of the send gives
 the reason.
 
-If the station has no tuner, the rail has no TUNER screen. Press l to open the
+If the station has no tuner, the rail has no TUNER screen. Press {key:screens.TUNER} to open the
 screen. It shows "no tuner is fitted" and has no action keys. This is
 normal for this configuration.
 END

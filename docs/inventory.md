@@ -57,7 +57,7 @@ step names. That is listed under what remains.
 | greybeard-ale-public `codex/tutorials-port` 3cca2d8 | whole chain ported to the public repository | none | n/a | Source only (351 files changed against its main); superseded by the mARScom repositories |
 | mARScom-web `c791693434a0` | `src/screens`, `sheets/new`, `lang/{en,ste}/new` | read at the pin | Web | Input |
 | same | `docs/ui-review/walk-tasks.new.json` | input of `import-walk` | Web | Input |
-| same | `operator/tests/guide_features.txt`, `guide_pending.json` | input: screen to key tables | Web | Input. `guide_pending.json` is empty |
+| same | `src/guide-features.json`, `operator/tests/guide_pending.json` | input: screen to key tables | Web | Input. `guide_pending.json` is empty |
 | same | `src/core/core-guide/*.page` (47) | compared with Apps | Web | Input |
 | same | `operator/tools/tutorial_check.py`, `tutorial_walks.py`, `kiosk_screenshots.sh`; `operator/tutorial/captures/15-guide.png` | none | Web | Old starting point, left alone |
 | mARScom-apps `e352b6995d94` | `guide/*.page` (47) | read at the pin | Apps | Input |

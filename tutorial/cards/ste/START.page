@@ -8,7 +8,7 @@ SCREENS START
 SEE MAIN TRAINING KEYS
 BEGIN_TEXT
 You can send and receive traffic without a shell or a settings file. Use
-forms to enter all data. Press F1 on any screen to see its guide page.
+forms to enter all data. Press {key:fkeys.guide} on any screen to see its guide page.
 
 These seven steps take a new station to its first message. The station
 marks each step when it detects completion. You can stop and continue

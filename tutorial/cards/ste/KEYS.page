@@ -20,7 +20,7 @@ for you.
 not send with a
 key that appears only in "Keys held".
 
-Press L to load a tape. The station adds the keys to "Keys held". A key
+Press {key:keys.load} to load a tape. The station adds the keys to "Keys held". A key
 that is current today appears in "In use now" immediately.
 
 The keymaster seals a tape to your card. Only your station can open it. A
@@ -29,7 +29,7 @@ parts until it has all of them. A PARTS_ASK request identifies missing
 parts by number.
 
 When you issue and send a tape, each sealed copy waits in the Out Box. Each
-part of a long tape also waits there. You must answer y for each copy or
+part of a long tape also waits there. You must answer {key:confirm.yes} for each copy or
 part. Standing machine mode does not key a tape. Nothing goes on the air
-before you answer y.
+before you answer {key:confirm.yes}.
 END

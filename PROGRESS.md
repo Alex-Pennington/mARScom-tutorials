@@ -1,5 +1,12 @@
 # Progress
 
+## 2026-12-27 — the framework for the tutorials (ROADMAP step 2 item 7)
+
+- Cards take their keys from Web's sheets; the check refuses a typed or wrong key. The rendered cards equal Apps and Web byte for byte.
+- `verify.sh main` reports against the heads of Web, Apps and Contracts. The GitHub workflow is removed.
+- MSG-COMPOSE tells the operator not to write a frequency; an agent reviewed its STE text. The pins are the heads of the Apps and Web pull requests that carry it.
+- No person has reviewed an STE card or lesson block.
+
 ## 2026-12-19 — tyr-ale-public-demo-1219-1054
 
 Took mARScom-tutorials#1 and #2 from the handoff of tyr-ale-public-demo-1219-1032.

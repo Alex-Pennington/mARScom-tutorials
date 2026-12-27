@@ -15,7 +15,7 @@ Path map. `<web>` is mARScom-web, `<apps>` is mARScom-apps. Both are read at the
 | the core's `guide/*.page`, `docs/guide.md`, `src/` | `<apps>/guide/*.page`, `<apps>/appliance/docs/guide.md`, `<apps>/appliance/src/` |
 | `tutorial/lessons`, `records`, `build`, `captures` | the same folders in this repository (records and builds are generated) |
 | `tools/tutorial_render.py`, `tutorial_check.py` | `tools/tutorials.py` and `tools/tutlib.py`, `tools/cardlib.py` |
-| harness tiers T0, T1, the station step, `harness_targets.json` | not carried over (move-plan section 5). The one local command `verification/verify.sh` runs the checks that T0 held, and CI runs the same command. Live runs stay with the station lead. |
+| harness tiers T0, T1, the station step, `harness_targets.json` | not carried over (move-plan section 5). The one local command `verification/verify.sh` runs the checks that T0 held. No GitHub job runs it. Live runs stay with the station lead. |
 
 What the first hand-off built of this design:
 
@@ -123,7 +123,7 @@ A lot of the system is already built. The design extends it and does not replace
 | Kiosk relay | `<web>/kiosk/`, `e2e-roundtrip/relay.ts` (`RelayUI`) | Drives the station's own kiosk screen by keys and reads its text. |
 | Guide pages | `<web>/src/core/core-guide/*.page` (47 files) | Copies of the core's `guide/*.page`. The core serves them; gale-web draws the lines. |
 | Guide copy check | `<web>/scripts/core-guide.mjs` | `check` compares the copies with a core checkout. `sync` replaces them. |
-| Guide coverage | `<web>/operator/tests/test_guide_coverage.py`, `<web>/operator/tests/guide_features.txt` | T0: every screen and feature has a page, or a tracked pending entry. |
+| Guide coverage | `<web>/operator/tests/test_guide_coverage.py`, `<web>/src/guide-features.json` | T0: every screen and feature has a page, or a tracked pending entry. |
 | Generated key map | `tools/ui_audit/keymap.py`, `docs/ui-review/keymap.{md,json}` | Every key of every screen, read from the source. Checked in T0. |
 | STE check | `tools/ste_check.py`, `tools/ste/` | The operator words against ASD-STE100 writing rules. Warnings only. |
 | Storyboard | `tutorial/storyboards/ground-zero.json` | A hand-written storyboard. Its notes say the screen layouts are sketches. |
@@ -441,9 +441,8 @@ language, with no file to regenerate. The core already does this for two kinds o
 `FORM-` and `TYPE-` pages "are made from what they explain" (the core's `docs/guide.md`). This
 extends that rule to the key list.
 
-GUIDE needs to know which key tables belong to a screen. That map is in `<web>/operator/tests/guide_features.txt`
-today, as test data. It moves into the source beside `screens.ts`, and the coverage test reads it
-from there.
+GUIDE needs to know which key tables belong to a screen. That map is `<web>/src/guide-features.json`,
+in the source, and the coverage test reads it from there.
 
 The pages' own `KEY` and `HELP` lines then show nowhere in gale-web. Alex ruled that they come
 out of the core's page files (section 7.2, part 1).

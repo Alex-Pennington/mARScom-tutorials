@@ -15,7 +15,7 @@ in training goes on the air.
 
 CAUTION
 The real station continues to operate. It can still transmit with
-permissions that you gave. In training, EMCON and F11 apply only to the
+permissions that you gave. In training, EMCON and {key:fkeys.emcon} apply only to the
 practice copy. To stop transmissions from the real station, set training to off first.
 
 Training does not change your real traffic. The real station continues to

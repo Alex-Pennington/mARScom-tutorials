@@ -11,6 +11,6 @@ The radio cannot write recordings, decodes or log entries to the
 drive. Data on the radio screens can differ from the stored data.
 Messages still work.
 
-Press Enter to continue. This closes the notice. It does not
+Press {key:radio-NO-DATA.go-on} to continue. This closes the notice. It does not
 restore the drive.
 END

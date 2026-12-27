@@ -13,6 +13,6 @@ these recordings go to the In Box, marked no content check: the modem's
 quality check passed, but nothing has compared them with what was sent.
 
 Recordings are kept on the box's data store. Select a recording and
-press A to play it through the kiosk's audio output.
-A plays the selected closed recording when its audio is available.
+press {key:radio-CAPTURES.play} to play it through the kiosk's audio output.
+{key:radio-CAPTURES.play} plays the selected closed recording when its audio is available.
 END

@@ -18,5 +18,5 @@ the next net slot. Repeat requests can go with the rest of the queue.
 END
 BEGIN_EXAMPLE
 Twenty members ask for parts of last night's tape and bundle. The rows
-pool into 7 sends. Press A: "7 sends. Send? y".
+pool into 7 sends. Press {key:resends.send-all}: "7 sends. Send? {key:confirm.yes}".
 END

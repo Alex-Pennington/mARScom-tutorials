@@ -5,10 +5,10 @@ SCREENS CONFIRM
 SEE HELP MSG-SENDING
 BEGIN_TEXT
 Read the question. Check the details before you answer. If the panel
-asks you to type text, copy it exactly with the keyboard. Press Enter
+asks you to type text, copy it exactly with the keyboard. Press {press:Enter}
 to check the text. Then read the question again.
 
-The default answer is No. At the yes or no question, Enter means No.
-To answer Yes, press y once on the keyboard. A click on Yes shows a
+The default answer is No. At the yes or no question, {press:Enter} means No.
+To answer Yes, press {key:confirm.yes} once on the keyboard. A click on Yes shows a
 reminder. A paste or a key that you hold down cannot answer Yes.
 END

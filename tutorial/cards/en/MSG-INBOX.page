@@ -23,7 +23,7 @@ past its time shows in the status strip.
 END
 BEGIN_EXAMPLE
 A PRIORITY message from NCS-A arrives at 1412Z. It shows at the top as
-NEW. Enter opens it; k marks it QSL and sends nothing; K sends the
-receipt, after your y. When you have done what it asks, x marks it
-processed and it leaves the default view (P shows it again).
+NEW. {key:msg-inbox.read} opens it; {key:msg-inbox.gotItQsl} marks it QSL and sends nothing; {key:msg-inbox.gotItReceipt} sends the
+receipt, after your {key:confirm.yes}. When you have done what it asks, {key:msg-inbox.doneProcessed} marks it
+processed and it leaves the default view ({key:msg-inbox.showDone} shows it again).
 END

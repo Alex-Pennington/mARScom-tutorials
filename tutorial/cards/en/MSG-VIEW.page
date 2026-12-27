@@ -19,14 +19,14 @@ A message you sent also shows Arrived?: Frame ACK, Delivery and Station
 receipt (QSL), the same three marks as in Waiting to send (OUTBOX), each from
 its own field of the message.
 
-r starts a reply. Compose opens with the sender as To and the original
+{key:msg-view.reply} starts a reply. Compose opens with the sender as To and the original
 Subject; you write the text. Nothing goes out until you send it there.
 
-t adds your own tag to it, a note only this station sees.
+{key:msg-view.tag} adds your own tag to it, a note only this station sees.
 
-a and K are the only keys on this screen that transmit. Each names the
-route and asks first; the default answer is No. a sends the message on.
-K marks a received message QSL and queues the receipt to its sender. If
+{key:msg-view.sendAgain} and {key:msg-view.gotItReceipt} are the only keys on this screen that transmit. Each names the
+route and asks first; the default answer is No. {key:msg-view.sendAgain} sends the message on.
+{key:msg-view.gotItReceipt} marks a received message QSL and queues the receipt to its sender. If
 the route is over the air, sending keys the radio. While EMCON is on,
 nothing goes out.
 END

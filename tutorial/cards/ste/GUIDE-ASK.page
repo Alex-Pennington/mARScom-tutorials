@@ -5,10 +5,10 @@ KIND topic
 SCREENS GUIDE-ASK
 SEE MAIN START TRAINING
 BEGIN_TEXT
-Press ? or F1 on any screen. Press Left to go to the previous topic. From
-the first topic, Left opens Ask, the last topic in GUIDE.
+Press {key:main.guide} or {key:fkeys.guide} on any screen. Press {key:guide.topic-prev} to go to the previous topic. From
+the first topic, {key:guide.topic-prev} opens Ask, the last topic in GUIDE.
 
-Type your question. Press Enter. The box shows waiting. The answer can take
+Type your question. Press {key:guide.ask-send}. The box shows waiting. The answer can take
 some minutes.
 
 A help agent reads the station program code and the guide pages to answer
@@ -23,14 +23,14 @@ recordings, frequencies or calls from the screen. Do not type this data in
 a question.
 
 If your question is unclear, the answer gives numbered options. Press a
-number from 1 to 9 to select an option. You can also type a new question.
+number from {press:1} to {press:9} to select an option. You can also type a new question.
 
-Outside the box, press Enter to return to the box in the same conversation.
-Press N to start a new conversation. When you exit GUIDE, the station does
+Outside the box, press {key:guide.ask-next} to return to the box in the same conversation.
+Press {key:guide.new-conversation} to start a new conversation. When you exit GUIDE, the station does
 not keep the conversation.
 
-If the answer identifies parts of the previous screen, press Esc to return
-to that screen. Outlines and numbers identify those parts. Press Esc again
+If the answer identifies parts of the previous screen, press {key:guide.back} to return
+to that screen. Outlines and numbers identify those parts. Press {key:guide.back} again
 to remove the outlines and numbers.
 
 "Help cannot be reached from this station now" means the station has no
@@ -43,8 +43,8 @@ In training, Ask still reads data about the real station. It does not see
 your practice traffic.
 END
 BEGIN_EXAMPLE
-You want to mark a message as processed in the In Box. Press ?. From the
-first topic, press Left to open Ask. Type "how do I mark a message
-processed". Press Enter. When you get the answer, press Esc to return to
+You want to mark a message as processed in the In Box. Press {key:main.guide}. From the
+first topic, press {key:guide.topic-prev} to open Ask. Type "how do I mark a message
+processed". Press {key:guide.ask-send}. When you get the answer, press {key:guide.back} to return to
 the In Box. An outline and a number identify the part in the answer.
 END

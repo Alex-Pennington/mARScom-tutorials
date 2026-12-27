@@ -1,0 +1,10 @@
+{
+  "CONFIRM": {"Enter": "src/confirm/protected.ts"},
+  "FIRST-RUN": {"Enter": "src/screens/Setup.tsx", "Esc": "src/confirm/protected.ts"},
+  "FORMS": {"Down": "sheets/new/msg.json", "Up": "sheets/new/msg.json"},
+  "GUIDE-ASK": {"1": "sheets/new/bbs.json", "9": "sheets/new/bbs.json"},
+  "MAIN": {"Down": "sheets/new/msg.json"},
+  "MSG-LIST": {"Down": "sheets/new/msg.json"},
+  "NET": {"Down": "sheets/new/compose.json", "Up": "sheets/new/compose.json", "j": "sheets/new/compose.json"},
+  "SETTINGS": {"Enter": "src/keys.ts", "Esc": "src/keys.ts"}
+}

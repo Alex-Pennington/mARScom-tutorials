@@ -8,11 +8,11 @@
   "sources": {
     "mARScom-web": {
       "files": {
-        "lang/ste/new/frame.json": "5c42e4be5af2902abdf55ea22711bb7779ff5f626f6ede69e9e5d02a652e6b67",
-        "sheets/new/bbs.json": "4a80af29f84b466cc95cbb946ceb41fac3a2dc54b0dc275f8b07fe51ccf89ee3",
-        "sheets/new/compose.json": "e11ed8abe8c2a1e284d6b0efcf36673716772f735b348135062945c9dbebdef7"
+        "lang/ste/new/frame.json": "e9689c33e2b09fa2da0ade1a1348298e8213e6822989df2b4672b9e5fe8a18aa",
+        "sheets/new/bbs.json": "15d7c9b2b0281030ec572d208a9dfcd2fb9085c4fa8ad44a3de8b2e3ce81ff88",
+        "sheets/new/compose.json": "26b2bbc7d32556ab9058336d4dc89a864c3700840376ca62a85384d787ad8ee9"
       },
-      "rev": "c791693434a04320957c19cc3e083bd161b7c56a"
+      "rev": "27aa1a0bcb43af694af77de1443393c6594c7896"
     }
   },
   "steps": [

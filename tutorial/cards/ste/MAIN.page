@@ -16,13 +16,13 @@ occurred. Click the button for the decode to read it in Message View.
 
 On the new screens, the line also gives the time, waveform (for example
 110A), channel label and size. You can select a Received row with a click
-or with Up and Down. To open the details of a decode, press Enter.
+or with {key:main.received-up} and {press:Down}. To open the details of a decode, press {key:main.received-open}.
 A double click also opens the details.
 
 The details show the modem, waveform, channel, service, radio and reception
 time. They include the byte count, whether the bytes are text and the
-content check. Press Enter in the details to open Message View. Press Esc
-to close the details. On a message, press Enter to open Message View
+content check. Press {key:main.decode-view} in the details to open Message View. Press {key:main.decode-close}
+to close the details. On a message, press {key:main.received-open} to open Message View
 directly.
 
 On the new screens, only the status strip shows the link. It shows "linked"
@@ -36,7 +36,7 @@ connects or fails.
 
 On the new screens, only the main screen has the screen rail. Each other
 screen shows its code before its name in the title bar. Its action bar ends
-with q Start. Press q to return here.
+with {key:bar-end.main} Start. Press {key:bar-end.main} to return here.
 
 The main menu includes training and forms for setup, cards, keymasters,
 channels, schedules, tapes and bundles. Getting started (START) gives the

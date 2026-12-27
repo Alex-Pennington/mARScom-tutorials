@@ -7,8 +7,8 @@ BEGIN_TEXT
 Pick the first and last day (UTC), then the report. A summary opens in
 Compose as a draft: check it, then send it like any message.
 
-1 opens the station log for the dates you picked.
-3 gives COMTRAFICSUM: a period summary, opened as a draft to send.
+{key:msg-reports.station_log} opens the station log for the dates you picked.
+{key:msg-reports.comtrafsum} gives COMTRAFICSUM: a period summary, opened as a draft to send.
 
 COMTRAFSTAT lists outgoing traffic not yet delivered, with messages written
 to the outbox that still wait for the key (WRITTEN). It does not list

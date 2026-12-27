@@ -7,9 +7,9 @@ SEE MSG-COMPOSE
 BEGIN_TEXT
 Select the first and last day in UTC. Then select the report.
 
-Press 1 to open the station log for the dates you picked.
+Press {key:msg-reports.station_log} to open the station log for the dates you picked.
 
-Press 3 for COMTRAFICSUM. This summary for the period opens as a draft in
+Press {key:msg-reports.comtrafsum} for COMTRAFICSUM. This summary for the period opens as a draft in
 Compose. Check the draft. Then send it as usual.
 
 COMTRAFSTAT lists outgoing traffic that has not reached its destination.

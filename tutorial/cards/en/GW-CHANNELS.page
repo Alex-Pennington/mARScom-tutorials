@@ -20,7 +20,7 @@ whose label is not a designator this box takes stays not loaded. The
 line above the list says when the table was read, or why it isn't
 shown (no table of record, or the controller not answering).
 
-r reloads: the station controller reads its table of record again, and
+{key:channels.reload} reloads: the station controller reads its table of record again, and
 this box's labels follow it. A channel the table holds in another
 service moves to the table's service. A channel loaded from the table
 and no longer in it is kept, and named. The reload is refused while the

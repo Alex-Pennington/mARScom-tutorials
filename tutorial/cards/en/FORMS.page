@@ -4,10 +4,10 @@ KIND screen
 SCREENS FORMS
 SEE GW-FORM-EDIT KEYS FIRST-RUN
 BEGIN_TEXT
-In Station setup, use Up and Down to select a form. Press Enter
+In Station setup, use {press:Up} and {press:Down} to select a form. Press {key:forms.fill}
 to fill it in. First start has its own screen.
 
-To change the template itself, press E. Edit the text. Press
-Ctrl+Enter to review the change or Esc to close the editor.
-Read the question. Press y only if you want the change.
+To change the template itself, press {key:forms.edit}. Edit the text. Press
+{key:forms.keep} to review the change or {key:forms.close} to close the editor.
+Read the question. Press {key:confirm.yes} only if you want the change.
 END

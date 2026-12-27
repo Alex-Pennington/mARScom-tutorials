@@ -21,6 +21,6 @@ items in the queue.
 END
 BEGIN_EXAMPLE
 Twenty members request parts of the tape and bundle from last night. The
-station combines the requests into 7 sends. Press A. The screen shows "7
-sends. Send? y".
+station combines the requests into 7 sends. Press {key:resends.send-all}. The screen shows "7
+sends. Send? {key:confirm.yes}".
 END

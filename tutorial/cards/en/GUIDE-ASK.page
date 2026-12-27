@@ -4,12 +4,12 @@ KIND topic
 SCREENS GUIDE-ASK
 SEE MAIN START TRAINING
 BEGIN_TEXT
-Ask is the last topic in GUIDE. Press ? or F1 on any screen, then Left
+Ask is the last topic in GUIDE. Press {key:main.guide} or {key:fkeys.guide} on any screen, then {key:guide.topic-prev}
 from the first topic.
 
-Left goes to the topic before. From the first topic it lands on Ask.
+{key:guide.topic-prev} goes to the topic before. From the first topic it lands on Ask.
 
-Type your question and press Enter. The box shows waiting. An answer can
+Type your question and press {key:guide.ask-send}. The box shows waiting. An answer can
 take some minutes.
 
 The answer comes from a help agent. It reads the station's program code and
@@ -22,13 +22,13 @@ faults; the screen's interface text (titles, labels, key hints) and the
 ids of its parts. It takes no message text, keys, recordings, frequencies
 or calls from the screen. Do not type them in a question.
 
-If your question is unclear, the answer offers numbered choices. Press 1 to
-9 to pick one. Or type a new question. Enter, outside the box, goes back to
-the box to ask more in the same conversation. N starts a new conversation.
+If your question is unclear, the answer offers numbered choices. Press {press:1} to
+{press:9} to pick one. Or type a new question. {key:guide.ask-next}, outside the box, goes back to
+the box to ask more in the same conversation. {key:guide.new-conversation} starts a new conversation.
 Leaving GUIDE starts fresh: the conversation is not kept.
 
-When the answer points at parts of the screen you came from, Esc goes back
-to that screen with them outlined and numbered. Esc again clears them.
+When the answer points at parts of the screen you came from, {key:guide.back} goes back
+to that screen with them outlined and numbered. {key:guide.back} again clears them.
 
 "Help cannot be reached from this station now" means the station has no
 network or the help is down. Try again later. "Help cannot answer this
@@ -39,7 +39,7 @@ traffic is not what it sees.
 END
 BEGIN_EXAMPLE
 You are on the In Box and cannot find how to mark a message processed.
-Press ?, then Left from the first topic to reach Ask. Type "how do I mark a
-message processed" and press Enter. When the answer comes, Esc goes back to
+Press {key:main.guide}, then {key:guide.topic-prev} from the first topic to reach Ask. Type "how do I mark a
+message processed" and press {key:guide.ask-send}. When the answer comes, {key:guide.back} goes back to
 the In Box with the part it names outlined and numbered.
 END

@@ -34,7 +34,7 @@ Where the fields appear: the reply of `guide_get`, `guide_help`, `guide_page_get
 Contracts decides the exact member layout. Apps and Web keep their generated types in step (`core-api:check`).
 
 What the fields cannot say: whether a person has reviewed the STE card. A matching marker only shows the card was written from the
-current English. The review record lives in Tutorials (`tutorial/reviews.json`) and is checked in CI, not at runtime. A card that is
+current English. The review record lives in Tutorials (`tutorial/reviews.json`) and is checked by the local command `verification/verify.sh`, not at runtime. A card that is
 unreviewed but whose marker matches is served as STE and reported `stale` by the Tutorials check.
 
 The STE set needs its own digest list beside `v1/guide.sha256`: `v1/guide-ste.sha256`, one line per STE card, produced the same way,

@@ -15,6 +15,6 @@ for messages that a modem decoded from recordings. These messages passed the
 modem quality check. No comparison with the original transmission occurred.
 
 The station keeps recordings in its data store. Select a closed recording.
-If audio is available, press A to play the recording through the kiosk
+If audio is available, press {key:radio-CAPTURES.play} to play the recording through the kiosk
 audio output.
 END

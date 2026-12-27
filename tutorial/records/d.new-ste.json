@@ -7,10 +7,10 @@
   "sources": {
     "mARScom-web": {
       "files": {
-        "lang/ste/new/compose.json": "9ea0eaf51e3b5fe4171ad82c7979d5b93edb50cfc1b413b1be77744fc7ca490c",
-        "lang/ste/new/frame.json": "5c42e4be5af2902abdf55ea22711bb7779ff5f626f6ede69e9e5d02a652e6b67"
+        "lang/ste/new/compose.json": "f49064d7f59339ed8e34eae1c0bd946ca3930c39e9fe41a36890564bd8fa5fe0",
+        "lang/ste/new/frame.json": "e9689c33e2b09fa2da0ade1a1348298e8213e6822989df2b4672b9e5fe8a18aa"
       },
-      "rev": "c791693434a04320957c19cc3e083bd161b7c56a"
+      "rev": "27aa1a0bcb43af694af77de1443393c6594c7896"
     }
   },
   "steps": [

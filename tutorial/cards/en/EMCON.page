@@ -9,11 +9,11 @@ held ones stay held; nothing is lost. Receiving goes on as normal.
 
 While EMCON is on, messages wait in the outbox. Calls, tunes, station
 steps that key the radio, the ALE answer step and send-now resends are
-refused. After you turn it off, each message still needs your y, and you
+refused. After you turn it off, each message still needs your {key:confirm.yes}, and you
 must turn automatic modes on again.
 
-F11 turns radio silence on at once. It asks before it turns it off.
+{key:fkeys.emcon} turns radio silence on at once. It asks before it turns it off.
 
-In training, EMCON and F11 act on the practice copy only. They do not
+In training, EMCON and {key:fkeys.emcon} act on the practice copy only. They do not
 silence the real station. Turn training off first.
 END

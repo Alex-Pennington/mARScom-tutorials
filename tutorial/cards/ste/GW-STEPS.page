@@ -15,13 +15,13 @@ For a step on hold, it shows the service, channel and time left in seconds.
 No screen shows a frequency or a call.
 
 Open the step. The controller checks all its conditions and asks a
-question. Type the specified answer. Then press y. Complete both parts on
+question. Type the specified answer. Then press {key:confirm.yes}. Complete both parts on
 the same screen before the question expires (120 s maximum). Until then,
 the controller does not key the radio or write data.
 
 1. Dummy load. Type DUMMY LOAD to confirm that the radio now feeds a dummy
 load.
-2. Bench. Type y. The radio transmits a tone into the dummy load for 5 s.
+2. Bench. Type {key:confirm.yes}. The radio transmits a tone into the dummy load for 5 s.
 3. PTT line. Type IT KEYED to confirm that the bench test switched the
 radio to transmit and back.
 4. First on air. Type ON AIR. The radio transmits on air for the first

@@ -8,9 +8,9 @@ BEGIN_TEXT
 Check the name of the operator on duty and the start time of the shift. If
 there is a turnover note, read the last note. The log uses UTC.
 
-If no operator is on duty, press o. Enter the operator name. At the end of
-your shift, press f to leave a note for the next operator.
+If no operator is on duty, press {key:duty.on}. Enter the operator name. At the end of
+your shift, press {key:duty.off} to leave a note for the next operator.
 
-To add a log entry, press a. Select the entry type. Type the text. Press
-Ctrl+Enter to check the entry. Press Esc to close the box.
+To add a log entry, press {key:duty.entry}. Select the entry type. Type the text. Press
+{key:duty.save} to check the entry. Press {key:duty.close} to close the box.
 END

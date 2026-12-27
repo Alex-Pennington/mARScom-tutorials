@@ -25,7 +25,7 @@ The line above the list gives the time of the last table read. If the table
 does not show, the line gives the reason. For example, there is no table of
 record, or the controller does not answer.
 
-Press r to reload. The controller reads the table again. The unit updates
+Press {key:channels.reload} to reload. The controller reads the table again. The unit updates
 its labels. If the table gives a different service for a channel, the unit
 uses that service. The unit keeps and identifies channels that it loaded
 from the table but that the table no longer contains.

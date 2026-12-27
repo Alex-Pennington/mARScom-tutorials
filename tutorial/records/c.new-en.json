@@ -9,12 +9,12 @@
   "sources": {
     "mARScom-web": {
       "files": {
-        "lang/en/new/frame.json": "5ba5351dd052725f1d548ea6ec1ae43319b21e54c042d0a322c5d2f3fb52c799",
-        "lang/en/new/msg.json": "fd973a6cfdf962bdb10d968624dc4f2b65830e4326c7214714fdd3670cc57ec8",
-        "sheets/new/frame.json": "a9277e78298294b093aa755d316f98b41e9b04c1ff7b98197f305a7970e57376",
-        "sheets/new/msg.json": "2945e430cd469adccdcebc77cb18e475dbd836d73f6b474831196e766ae0224c"
+        "lang/en/new/frame.json": "52339267b5eee6fa8374d2d6c18f6aa8e09da4ab392604faeb28c636cfcc7f8c",
+        "lang/en/new/msg.json": "58889d04bda72cccc6f642463cc598cd1c2866cb6db58ba95adae8fcae3d3dc4",
+        "sheets/new/frame.json": "b27b459b66d17d308018840b054e66bca95b60ffd3b48fd374820d7577058ce8",
+        "sheets/new/msg.json": "54592780487ef22ea0540a0c6403be4f0b53b8ab7c0d1a3ecc1d3f3e07f587d2"
       },
-      "rev": "c791693434a04320957c19cc3e083bd161b7c56a"
+      "rev": "27aa1a0bcb43af694af77de1443393c6594c7896"
     }
   },
   "steps": [

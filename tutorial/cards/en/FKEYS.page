@@ -5,15 +5,15 @@ SCREENS FKEYS
 SEE HELP GUIDE EMCON
 BEGIN_TEXT
 Read the function keys for the current layer on the key bar.
-If a key is only in Station setup, press F8 from Operate first.
+If a key is only in Station setup, press {key:fkeys.layer-station} from Operate first.
 
-F4 opens Pending in Station setup.
-F6 opens Search in Station setup.
-F7 opens Activity in Station setup.
-F9 opens routing rules in Station setup.
+{key:fkeys.pending} opens Pending in Station setup.
+{key:fkeys.search} opens Search in Station setup.
+{key:fkeys.activity} opens Activity in Station setup.
+{key:fkeys.routes} opens routing rules in Station setup.
 
-F11 turns radio silence on at once. It asks before it turns it off.
+{key:fkeys.emcon} turns radio silence on at once. It asks before it turns it off.
 
-At first start you can use F1 and F12. While you answer a
+At first start you can use {key:fkeys.guide} and {key:fkeys.theme}. While you answer a
 confirmation question, the function keys have no effect.
 END

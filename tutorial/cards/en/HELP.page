@@ -4,7 +4,7 @@ KIND screen
 SCREENS HELP
 SEE FKEYS GUIDE MAIN
 BEGIN_TEXT
-Press Shift+F1 when you need a key. Look under the name of the
+Press {key:radio-HELP-frame.help} when you need a key. Look under the name of the
 screen for the actions it offered when you opened this list.
 
 The other tables show common keys, the function keys for this

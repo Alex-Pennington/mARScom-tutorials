@@ -30,9 +30,9 @@ past this limit.
 END
 BEGIN_EXAMPLE
 A PRIORITY message from NCS-A arrives at 1412Z. It appears at the top as
-NEW. Press Enter to open it. Press k to mark it as QSL. This sends nothing.
-To send the receipt, press K, then y.
+NEW. Press {key:msg-inbox.read} to open it. Press {key:msg-inbox.gotItQsl} to mark it as QSL. This sends nothing.
+To send the receipt, press {key:msg-inbox.gotItReceipt}, then {key:confirm.yes}.
 
-Complete the requested action. Press x to mark the message as processed.
-The default view no longer shows it. Press P to see it again.
+Complete the requested action. Press {key:msg-inbox.doneProcessed} to mark the message as processed.
+The default view no longer shows it. Press {key:msg-inbox.showDone} to see it again.
 END

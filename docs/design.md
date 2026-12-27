@@ -15,7 +15,7 @@ Path map. `<web>` is mARScom-web, `<apps>` is mARScom-apps. Both are read at the
 | the core's `guide/*.page`, `docs/guide.md`, `src/` | `<apps>/guide/*.page`, `<apps>/appliance/docs/guide.md`, `<apps>/appliance/src/` |
 | `tutorial/lessons`, `records`, `build`, `captures` | the same folders in this repository (records and builds are generated) |
 | `tools/tutorial_render.py`, `tutorial_check.py` | `tools/tutorials.py` and `tools/tutlib.py`, `tools/cardlib.py` |
-| harness tiers T0, T1, the station step, `harness_targets.json` | not carried over (move-plan section 5). The one local command `verification/verify.sh` runs the checks that T0 held, and CI runs the same command. Live runs stay with the station lead. |
+| harness tiers T0, T1, the station step, `harness_targets.json` | not carried over (move-plan section 5). The one local command `verification/verify.sh` runs the checks that T0 held. No GitHub job runs it. Live runs stay with the station lead. |
 
 What the first hand-off built of this design:
 

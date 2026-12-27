@@ -5,17 +5,17 @@ KIND screen
 SCREENS NET
 SEE GW-SCHEDULE DUTY CONFIRM
 BEGIN_TEXT
-To use the schedule, press s. Select a slot with Up or Down. Press Enter to
+To use the schedule, press {key:net.schedule}. Select a slot with {press:Up} or {press:Down}. Press {key:net.open-slot} to
 check the net.
 
-To open a net manually, press a in the net list. Enter the name. Enter the
-roster with commas between stations. Press Ctrl+Enter.
+To open a net manually, press {key:net.open-by-hand} in the net list. Enter the name. Enter the
+roster with commas between stations. Press {key:net.save}.
 
-Use Up and Down to select an open net. Press i. Enter the station and its
-traffic count. Press Ctrl+Enter to check the check-in. Use j and k to
+Use {press:Up} and {press:Down} to select an open net. Press {key:net.check-in}. Enter the station and its
+traffic count. Press {key:net.save} to check the check-in. Use {press:j} and {key:net.pick-station-prev} to
 select a station for check-out.
 
 A call-up requires a service. Check the question before you send. Both
-call-ups go to all stations. The lower-case c requests check-in only from
+call-ups go to all stations. The lower-case {key:net.call-missing} requests check-in only from
 the missing stations.
 END

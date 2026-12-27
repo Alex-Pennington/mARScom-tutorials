@@ -8,12 +8,12 @@
   "sources": {
     "mARScom-web": {
       "files": {
-        "lang/en/new/frame.json": "5ba5351dd052725f1d548ea6ec1ae43319b21e54c042d0a322c5d2f3fb52c799",
-        "lang/en/new/settings.json": "c645cd436572f02bd14d9a97f7ff949f01bb8f2b465c80464e155c4bd7cd9728",
-        "sheets/new/frame.json": "a9277e78298294b093aa755d316f98b41e9b04c1ff7b98197f305a7970e57376",
-        "sheets/new/settings.json": "35d5297bd3f76cf13c5133dfd1b289533ee6db09d69c272a75c9e2c0cf663185"
+        "lang/en/new/frame.json": "52339267b5eee6fa8374d2d6c18f6aa8e09da4ab392604faeb28c636cfcc7f8c",
+        "lang/en/new/settings.json": "ebaf74118fc908f8138736930c36716f37be78f9cdfcc94854a6f5aa7d30a87d",
+        "sheets/new/frame.json": "b27b459b66d17d308018840b054e66bca95b60ffd3b48fd374820d7577058ce8",
+        "sheets/new/settings.json": "d2baf6899c618b0e0918fcbe487d571bc163b855efd2e3a4bd75dc4d119783d3"
       },
-      "rev": "c791693434a04320957c19cc3e083bd161b7c56a"
+      "rev": "27aa1a0bcb43af694af77de1443393c6594c7896"
     }
   },
   "steps": [
@@ -52,7 +52,7 @@
       "n": 3,
       "reads": [
         {
-          "expected": "Practice traffic: a practice store of made-up traffic where nothing goes on the air. Turn it on or off, or start the practice over.",
+          "expected": "Practice traffic: turn it on or off, or start the practice over. Nothing that you do in practice goes on the air. If the real station is not in radio silence (EMCON), it can still transmit by itself.",
           "tags": [
             "screen-TRAINING.help"
           ],
@@ -105,7 +105,7 @@
       "note": "the title bar shows the badge on every screen while it is on",
       "reads": [
         {
-          "expected": "ON: the practice store answers; nothing is sent",
+          "expected": "ON: the practice store answers. Nothing that you do in practice goes on the air. If the real station is not in radio silence (EMCON), it can still transmit by itself.",
           "tags": [
             "training-on.on"
           ],

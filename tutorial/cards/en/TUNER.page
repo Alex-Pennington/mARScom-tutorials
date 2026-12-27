@@ -32,6 +32,6 @@ box does not key the radio. The send says why. This is so with one port
 for both too.
 
 A station with no tuner fitted has no TUNER screen on the rail. Opened
-with l, it says "no tuner is fitted" and offers no keys. That is how the
+with {key:screens.TUNER}, it says "no tuner is fitted" and offers no keys. That is how the
 station is built, not a fault.
 END

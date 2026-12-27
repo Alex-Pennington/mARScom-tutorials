@@ -1,9 +1,8 @@
 {
-  "suite": {"repo": "mARScom", "path": "station-pins.txt", "rev": "47f581d05e1688bb217b8c4689cea706f2ae1b0e"},
   "repos": {
-    "web": {"repo": "mARScom-web", "rev": "c791693434a04320957c19cc3e083bd161b7c56a"},
-    "apps": {"repo": "mARScom-apps", "rev": "e352b6995d94202ca7fcdd01e126e88cf8f154b2"},
-    "contracts": {"repo": "mARScom-contracts", "rev": "498c5256d43d988aa976c94b81f7e1b0a1f2ba42"}
+    "web": {"repo": "mARScom-web", "rev": "27aa1a0bcb43af694af77de1443393c6594c7896"},
+    "apps": {"repo": "mARScom-apps", "rev": "1791064e26d9a16b12c24e1665a96a453ff4ddd2"},
+    "contracts": {"repo": "mARScom-contracts", "rev": "1e06b732645a6c5c654e0e03ff96c81924e0bf37"}
   },
   "rows": ["new:en", "new:ste"],
   "card_sources": {
@@ -15,5 +14,5 @@
     "ste": "{apps}/guide/ste",
     "mirror": "{web}/src/core/core-guide"
   },
-  "features": "{web}/operator/tests/guide_features.txt"
+  "features": "{web}/src/guide-features.json"
 }

@@ -9,8 +9,8 @@ Use Chat to send one line to one station. You must have a plain link to
 that station. Enter the destination. Check for the plain link notice.
 
 If the list shows more than one service, select a service. Type one line of
-printable ASCII text. Press Ctrl+Enter. Check the destination and the text.
-Then press y.
+printable ASCII text. Press {key:chat.send}. Check the destination and the text.
+Then press {key:confirm.yes}.
 
 The list shows recent messages that you sent and received. Each line gives
 the station, service and text.

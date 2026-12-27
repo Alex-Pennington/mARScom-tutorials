@@ -8,7 +8,7 @@ Leave the month field empty for the current month. To read a
 different month, type the year and month in the form YYYY-MM.
 Use four digits for the year and two for the month.
 
-Press Enter in the field. Read the report below it. If the screen
-shows an input error, check the digits and the dash. Press Enter
+Press {key:msg-monthly.read-field} in the field. Read the report below it. If the screen
+shows an input error, check the digits and the dash. Press {key:msg-monthly.read-field}
 again after you correct the month.
 END

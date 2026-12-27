@@ -6,13 +6,13 @@ SCREENS GW-FORM-EDIT FORM-EDIT
 SEE FORMS CONFIRM MSG-OUTBOX
 BEGIN_TEXT
 Complete each required field. Enter a block of text in the box on the form.
-When you exit a field, check for errors beside it. Press F1 for help
+When you exit a field, check for errors beside it. Press {key:fkeys.guide} for help
 with the form.
 
 If the form queues traffic, check the service below the fields. If the form
 requests a service, select one.
 
-Press Ctrl+Enter. Read the question before you press y. Check the result
+Press {key:form-edit.queue}. Read the question before you press {key:confirm.yes}. Check the result
 below the form. If a list of next forms shows, press the number of the
 necessary form.
 END

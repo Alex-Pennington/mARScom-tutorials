@@ -5,9 +5,9 @@ KIND topic
 SCREENS CISA-FOG
 SEE GUIDE HELP
 BEGIN_TEXT
-Press F1 to open the guide. Press f or a to read a PDF on this station. The
+Press {key:fkeys.guide} to open the guide. Press {key:guide.nifog} or {key:guide.auxfog} to read a PDF on this station. The
 guide opens the document.
 
-If you are in the Ask box, press Esc to exit the box. Press Left to change
+If you are in the Ask box, press {key:guide.ask-leave} to exit the box. Press {key:guide.topic-prev} to change
 the topic. Then select the document.
 END

@@ -5,8 +5,8 @@ Commands
   check          The one verification command: pins, lint, records, lessons, pictures, stale-card report.
   build          Write the walk records and the rendered lessons. `build --check` writes nothing.
   cards          The stale-card report alone.
-  generate-cards Write Apps' guide/ layout from tutorial/cards/ into a disposable copy of Apps under .t/.
-                 `--check` writes nothing and fails on a difference.
+  generate-cards Write the cards, keys filled from Web's sheets, into an Apps tree (`--apps DIR`) and Web's mirror
+                 (`--web DIR`). `--check` writes nothing and fails on a difference.
   review         `review card ID --reviewer NAME` or `review lesson ID [--step S] --reviewer NAME`.
   sidecar        Write the provenance file of a picture: `sidecar T07.settings.new-en.png`.
   import-walk    One-time import of a Web walk record into tutorial/walks/ (names the steps).
@@ -117,26 +117,31 @@ def cmd_build(a, root, cfg):
 
 
 def cmd_cards(a, root, cfg, web, lesson_rows):
-    rows, _, _ = cardlib.build_rows(cfg, root, web)
+    rows = cardlib.build_rows(cfg, root, web)
     unused = cardlib.apply_gaps(rows, [] if a.strict else cardlib.known_gaps(root))
     return rows, unused
 
 
 def cmd_generate_cards(a, root):
     cfg = config(root)
-    dest = Path(a.apps_copy).resolve()
-    allowed = (Path(root).resolve() / ".t").resolve()
-    if allowed != dest and allowed not in dest.parents:
-        raise Fail(f"{a.apps_copy}: the target must be a disposable copy of Apps under {allowed}; Apps itself is only read", 2)
-    if not dest.is_dir():
-        raise Fail(f"{a.apps_copy}: no such folder. Copy Apps there first, for example `cp -r <apps checkout> {allowed}/apps-copy`", 2)
-    written, same, extra = cardlib.generate(cfg, root, dest, check=a.check)
-    for rel in written:
-        print(("would write " if a.check else "wrote ") + rel)
-    for rel in extra:
-        print(f"extra (no source generates it; left alone): {rel}")
-    print(f"generate-cards: {len(written)} file(s) {'that differ' if a.check else 'written'}, {same} unchanged, {len(extra)} extra")
-    return 1 if a.check and (written or extra) else 0
+    web = Web(cfg, root)
+    if not (a.apps or a.web):
+        raise Fail("generate-cards: name --apps DIR, --web DIR or both", 2)
+    rc = 0
+    for label, target, key, mark in (("Apps", a.apps, "en", "guide"), ("Web", a.web, "mirror", "src/core")):
+        if not target:
+            continue
+        dest = Path(target).resolve()
+        if not (dest / mark).is_dir():
+            raise Fail(f"{target}: not a {label} tree (no {mark}/ folder)", 2)
+        written, same, extra = cardlib.generate(cfg, root, dest, web, check=a.check, key=key)
+        for rel in written:
+            print(("would write " if a.check else "wrote ") + rel)
+        for rel in extra:
+            print(f"extra (no source generates it; left alone): {rel}")
+        print(f"generate-cards {label}: {len(written)} file(s) {'that differ' if a.check else 'written'}, {same} unchanged, {len(extra)} extra")
+        rc = 1 if a.check and (written or extra) else rc
+    return rc
 
 
 def report(rows, lrows, cap, unused, strict):
@@ -174,9 +179,13 @@ def cmd_check(a, root):
     out, records, lrows = compute(root, cfg, web)
     cap = check_captures(root, records)
     rows, unused = cmd_cards(a, root, cfg, web, lrows)
-    miss, diff, extra = cardlib.apps_drift(cfg, root, repo_dir(cfg, "apps", root))
-    lines.append(f"Apps guide/ against tutorial/cards/ (informational; Apps adopts the sources in its card migration): "
-                 f"{len(miss)} missing, {len(diff)} differ, {len(extra)} extra. Run `generate-cards` on a copy to see the files.")
+    ste = [r for r in rows if r["lang"] == "ste" and r["status"] == "current"]
+    ledles = cardlib.ledger(root)["lessons"]
+    les = [r for r in lrows if r["status"] == "current"]
+    persons = sum(r["reviewedBy"] == "person" for r in ste) + sum(
+        cardlib.reviewer_kind(ledles[r["card"]]["reviewer"]) == "person" for r in les if r["card"] in ledles)
+    lines.append(f"STE reviews that are current: {persons} by a person, {len(ste) + len(les) - persons} by an agent only "
+                 f"(of {len(ste)} cards and {len(les)} lesson blocks)")
     txt = "\n".join(lines) + "\n\n" + report(rows, lrows, cap, unused, a.strict)
     if a.report:
         Path(a.report).parent.mkdir(parents=True, exist_ok=True)
@@ -205,7 +214,7 @@ def cmd_check(a, root):
 def cmd_review(a, root):
     cfg = config(root)
     if a.what == "card":
-        print(cardlib.review_card(root, cfg, a.id, a.reviewer))
+        print(cardlib.review_card(root, cfg, Web(cfg, root), a.id, a.reviewer))
         return 0
     base = Path(root) / "tutorial" / "lessons"
     _, en_blocks, _ = parse_lesson(base / f"{a.id}.en.md")
@@ -336,7 +345,8 @@ def main(argv=None):
         if n == "build":
             p.add_argument("--check", action="store_true", help="write nothing; fail if a generated file differs")
     p = sub.add_parser("generate-cards")
-    p.add_argument("--apps-copy", required=True, help="a disposable copy of Apps under .t/ (never the Apps checkout itself)")
+    p.add_argument("--apps", help="an Apps tree to write guide/ into (a worktree or a copy, not the pinned checkout)")
+    p.add_argument("--web", help="a Web tree to write src/core/core-guide/ into")
     p.add_argument("--check", action="store_true", help="write nothing; exit 1 if a file would change")
     p = sub.add_parser("review")
     p.add_argument("what", choices=["card", "lesson"])

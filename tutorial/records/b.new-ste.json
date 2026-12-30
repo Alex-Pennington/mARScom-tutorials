@@ -8,12 +8,13 @@
   "sources": {
     "mARScom-web": {
       "files": {
-        "lang/ste/new/compose.json": "f49064d7f59339ed8e34eae1c0bd946ca3930c39e9fe41a36890564bd8fa5fe0",
-        "lang/ste/new/frame.json": "e9689c33e2b09fa2da0ade1a1348298e8213e6822989df2b4672b9e5fe8a18aa",
+        "lang/ste/new/compose.json": "196503961cee7464e2feb65722a3d1fa3ebb7caf87e7a005b9bd48b7eb53ad74",
+        "lang/ste/new/frame.json": "64525bea089de985b1c517fa473dce0d38f2dc24e184a38ff533d8b1ae7e8917",
+        "lang/ste/new/msg.json": "f558cba4aba842659b3ed605dd95f7dca8f9e385e55adc07a616ed9cafc27ea0",
         "sheets/new/compose.json": "26b2bbc7d32556ab9058336d4dc89a864c3700840376ca62a85384d787ad8ee9",
         "sheets/new/frame.json": "b27b459b66d17d308018840b054e66bca95b60ffd3b48fd374820d7577058ce8"
       },
-      "rev": "cf58a29f53817323091c2b107c40988547e44c19"
+      "rev": "1d57279652bccc9238154a3d7931a184404af44c"
     }
   },
   "steps": [
@@ -112,9 +113,9 @@
       "n": 8,
       "reads": [
         {
-          "expected": "Queue it in the outbox of the station as audio (WAV). The core does not key the radio.",
+          "expected": "Send it?",
           "tags": [
-            "gate.wav-queued"
+            "send-question"
           ],
           "where": "confirm"
         }
@@ -148,7 +149,7 @@
   ],
   "task": "send a routine message to one station",
   "walk": "b",
-  "walkSha256": "ea98c85674b795cf7ca7f5f643f6f4c0d1a568930d955876ae750985c4176e91",
+  "walkSha256": "bf722761ae1a8179224c8be7bcba3b4fb82bd21983dc873f8c357f8dc4f27c25",
   "walkSource": {
     "path": "docs/ui-review/walk-tasks.new.json",
     "repo": "mARScom-web",

@@ -1,6 +1,7 @@
 {
   "notes": [
-    "The send is queued as audio for the outbox; the stub keys nothing. Whether it went is task c."
+    "The message is written to the outbox before the question; the yes is the order to key it. The stub keys nothing. Whether it went is task c.",
+    "The line above the question depends on the route the core reports (gate.ts keyingLine), so the lesson quotes the question, not that line."
   ],
   "source": {
     "path": "docs/ui-review/walk-tasks.new.json",
@@ -78,7 +79,7 @@
       "reads": [
         {
           "tags": [
-            "gate.wav-queued"
+            "send-question"
           ],
           "where": "confirm"
         }

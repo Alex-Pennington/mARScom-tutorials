@@ -1,8 +1,8 @@
 {
   "repos": {
-    "web": {"repo": "mARScom-web", "rev": "cf58a29f53817323091c2b107c40988547e44c19"},
-    "apps": {"repo": "mARScom-apps", "rev": "2d33d1a8bae99f77849b3ed7af2b2c3f845bd864"},
-    "contracts": {"repo": "mARScom-contracts", "rev": "1e06b732645a6c5c654e0e03ff96c81924e0bf37"}
+    "web": {"repo": "mARScom-web", "rev": "1d57279652bccc9238154a3d7931a184404af44c"},
+    "apps": {"repo": "mARScom-apps", "rev": "4564117e4df3a717af143104c62b5e2bc09445cc"},
+    "contracts": {"repo": "mARScom-contracts", "rev": "6bd62231d663e5a65cce01ebe3c49784175f3593"}
   },
   "rows": ["new:en", "new:ste"],
   "card_sources": {

@@ -8,13 +8,13 @@
   "sources": {
     "mARScom-web": {
       "files": {
-        "lang/en/new/frame.json": "52339267b5eee6fa8374d2d6c18f6aa8e09da4ab392604faeb28c636cfcc7f8c",
-        "lang/en/new/radio.json": "84c52ae11a14ab948f8c267c0d494b41b575126ac258ad46ec3507db0fe895a5",
-        "lang/en/new/settings.json": "ebaf74118fc908f8138736930c36716f37be78f9cdfcc94854a6f5aa7d30a87d",
+        "lang/en/new/frame.json": "4b8889c810f9ae55df71cbd55a336962b70f249708b1f98fb02741813d79dfe2",
+        "lang/en/new/radio.json": "90fa600b87dd8e7842bd0ab313039af6a292f7d1133b3170b6a75aeccc0dc4b2",
+        "lang/en/new/settings.json": "19b14f2c7f3b8fdddf865d65376e18ff871da5d42cb1a8ee660f097a016ae04a",
         "sheets/new/frame.json": "b27b459b66d17d308018840b054e66bca95b60ffd3b48fd374820d7577058ce8",
         "sheets/new/radio.json": "624ee8039c997c72dddb4a20801c825cb22c9415e15f11da3226b2b1f2313e2c"
       },
-      "rev": "cf58a29f53817323091c2b107c40988547e44c19"
+      "rev": "d42e1249584e9a24458b4fb62387e1777d5b4a50"
     }
   },
   "steps": [

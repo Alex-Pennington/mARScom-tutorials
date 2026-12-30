@@ -9,12 +9,12 @@
   "sources": {
     "mARScom-web": {
       "files": {
-        "lang/en/new/frame.json": "4b8889c810f9ae55df71cbd55a336962b70f249708b1f98fb02741813d79dfe2",
+        "lang/en/new/frame.json": "2b3a86dcda9cd9540b08c313a7aa0dca57593b80b77f02b5392dccb5efd4d97a",
         "lang/en/new/msg.json": "84308bbab2f747f4a7c5e532ad5428906a89d8e8f60199c7c12ea1156140c7ad",
         "sheets/new/frame.json": "b27b459b66d17d308018840b054e66bca95b60ffd3b48fd374820d7577058ce8",
         "sheets/new/msg.json": "54592780487ef22ea0540a0c6403be4f0b53b8ab7c0d1a3ecc1d3f3e07f587d2"
       },
-      "rev": "d42e1249584e9a24458b4fb62387e1777d5b4a50"
+      "rev": "1d57279652bccc9238154a3d7931a184404af44c"
     }
   },
   "steps": [

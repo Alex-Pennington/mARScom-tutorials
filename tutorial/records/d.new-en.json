@@ -8,9 +8,9 @@
     "mARScom-web": {
       "files": {
         "lang/en/new/compose.json": "0dc8be0131bf474c6a6efe3ff927e9e4db2ef8ae1787d2d6710c7f12656b580f",
-        "lang/en/new/frame.json": "4b8889c810f9ae55df71cbd55a336962b70f249708b1f98fb02741813d79dfe2"
+        "lang/en/new/frame.json": "2b3a86dcda9cd9540b08c313a7aa0dca57593b80b77f02b5392dccb5efd4d97a"
       },
-      "rev": "d42e1249584e9a24458b4fb62387e1777d5b4a50"
+      "rev": "1d57279652bccc9238154a3d7931a184404af44c"
     }
   },
   "steps": [

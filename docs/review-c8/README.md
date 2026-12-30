@@ -129,3 +129,31 @@ Exit 0 at the candidate 8 pins: 38 tests pass; cards 80 of 94 current and 14 sta
 - No lesson is walked on a station ("walked: not yet" in each lesson).
 - The missing instructions above are listed, not written.
 - The findings in the four files that were not changed here were not checked a second time.
+
+## Update: sources moved to candidate 10 (2026-12-30)
+
+The Apps cards from this review merged into Apps (mARScom-apps pull request 61). Candidate 10 then changed three
+of them again. This branch now pins candidate 10, index `707c1f3e380c0bee7644570ba0eeef6ce66990b3`:
+
+| Source | Revision |
+|---|---|
+| Web | `1d57279652bccc9238154a3d7931a184404af44c` |
+| Apps | `4564117e4df3a717af143104c62b5e2bc09445cc` (merge of mARScom-apps pull request 65) |
+| Contracts | `6bd62231d663e5a65cce01ebe3c49784175f3593` |
+
+What changed here:
+
+- START, GW-STEPS and TRAINING, English and STE, take the candidate 10 text from Apps. The Apps lead wrote it.
+  TRAINING now tells a station with ARS only what it gets: three practice messages and a key tape.
+- `verification/known-gaps.json` holds no waiver. All 94 card rows are current, and `check --strict` exits 0.
+- The lessons render the same operator text at candidate 10 as at candidate 8. Only the revision line changed.
+
+Limits of this update:
+
+- The lessons were reviewed against the candidate 8 sources. They were not reviewed again against the Web
+  changes of candidate 10 (38 files). The check proves only that the screen words they quote did not change.
+- Alex approved the earlier text of GW-STEPS and TRAINING. He did not see the candidate 10 text of START,
+  GW-STEPS and TRAINING. The ledger records an agent review for these three STE cards.
+- The title of T02, "Practice with sample traffic", is not changed. A station with ARS only gets practice
+  messages, not sample traffic. The lesson steps do not name sample traffic.
+- When this update was made, candidate 10 had passed T0 and T1 only. Its result was not final.

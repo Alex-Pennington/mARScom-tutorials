@@ -106,9 +106,9 @@
       "ste_sha256": "9b13469084764ff0ddfc2c71d01ca85231129db14b3da4ddb346d264bf0be018"
     },
     "GW-STEPS": {
-      "en_sha256": "a20403f4250d0a4abc70cd4a10bae6879079d85b4fdcc4f855b63ab85eeae9cc",
-      "reviewer": "Alex Pennington approved the changed passages on the approval page 2026-12-30; the rest of the card has an agent review only",
-      "ste_sha256": "5335abb1280c5024afae1080a0952a42daa06aa421308ef5392d01cf9fb5de54"
+      "en_sha256": "c51a80aa198db7dcf6d2de47c7709b6a96384368b227e16c65f8f805313eb497",
+      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) took the candidate 10 text from Apps 4564117 as the Apps lead wrote it and read the STE against the English; Alex approved the earlier text on 2026-12-30, not this candidate 10 change; no independent review",
+      "ste_sha256": "c6d027dd15f0d95fe74f0b6ae3962e581a95cfca2f39e6373b052ad5360d8cd9"
     },
     "HEALTH": {
       "en_sha256": "7c535630a57c8ec56afe26212064ba638fdeeef76f6a7106972bc87bef75c0ab",
@@ -221,14 +221,14 @@
       "ste_sha256": "130a046e4d5be225776b38ac83d55c1b03059a97ccde5034747e46ba9cea1b6d"
     },
     "START": {
-      "en_sha256": "ddbfb8b4e8ba38a3746e04e12589bc57fd6679f8f1c53ec2589e45348a2bf4d7",
-      "reviewer": "Alex Pennington approved the changed passages on the approval page 2026-12-30; the rest of the card has an agent review only",
-      "ste_sha256": "f38b66e1d632f073b4835cb90f54fc832fc5424faee9b71e7924573d6948ba21"
+      "en_sha256": "57648821b7b75d81a3cfd5fd4d297d3655e4eb90cbeea6c233954c9a9d7bf29f",
+      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) took the candidate 10 text from Apps 4564117 as the Apps lead wrote it and read the STE against the English; Alex approved the earlier text on 2026-12-30, not this candidate 10 change; no independent review",
+      "ste_sha256": "518b1f5216254977ab814919571f345ac4be0b0c0ea5c87db644b5ce22427fbc"
     },
     "TRAINING": {
-      "en_sha256": "3916c62952ca0566692a288f08629c11c6c9c808a8520b5da56c24ecb85d9b96",
-      "reviewer": "Alex Pennington approved the changed passages on the approval page 2026-12-30; the rest of the card has an agent review only",
-      "ste_sha256": "6bb7dd33447f883bfa48448f0c912bda185f6ebc96409fcb19ddceb9b1cb62c9"
+      "en_sha256": "f4811473c2b8916804492f6983ab90ef117ec5448bf3f7ed5a047cf65a86d742",
+      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) took the candidate 10 text from Apps 4564117 as the Apps lead wrote it and read the STE against the English; Alex approved the earlier text on 2026-12-30, not this candidate 10 change; no independent review",
+      "ste_sha256": "fe33c39fd1ff5244731a3e250d2e2f6f17831247ae8e8dfd3b2a7c143d227d70"
     },
     "TUNER": {
       "en_sha256": "665bb469df33eafe292bd78ad3383e7b6941fdc4a0353a83661517fad9ab27f1",

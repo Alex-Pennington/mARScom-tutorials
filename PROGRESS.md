@@ -7,6 +7,7 @@
 - All eleven lessons and six cards are corrected against the candidate 8 code, in English and STE.
 - The findings, the owners' discrepancies and the instructions that are still missing: `docs/review-c8/README.md`.
 - `sh verification/verify.sh` exits 0 with 14 card rows waived by name.
+- 2026-12-30: sources moved to candidate 10 (Web `1d57279`, Apps `4564117`, Contracts `6bd6223`). START, GW-STEPS and TRAINING take the Apps text. No waiver is left; `check --strict` exits 0. The lessons are not reviewed again against candidate 10.
 - Alex approved the 42 changed items on 2026-12-30. The check now counts 32 STE lesson blocks as reviewed by a person.
 - Source-only. No lesson is walked on a station.
 

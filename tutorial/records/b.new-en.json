@@ -10,6 +10,7 @@
       "files": {
         "lang/en/new/compose.json": "0dc8be0131bf474c6a6efe3ff927e9e4db2ef8ae1787d2d6710c7f12656b580f",
         "lang/en/new/frame.json": "4b8889c810f9ae55df71cbd55a336962b70f249708b1f98fb02741813d79dfe2",
+        "lang/en/new/msg.json": "84308bbab2f747f4a7c5e532ad5428906a89d8e8f60199c7c12ea1156140c7ad",
         "sheets/new/compose.json": "26b2bbc7d32556ab9058336d4dc89a864c3700840376ca62a85384d787ad8ee9",
         "sheets/new/frame.json": "b27b459b66d17d308018840b054e66bca95b60ffd3b48fd374820d7577058ce8"
       },
@@ -112,9 +113,9 @@
       "n": 8,
       "reads": [
         {
-          "expected": "Queue on the station's outbox as audio (WAV); the radio is not keyed.",
+          "expected": "Send it?",
           "tags": [
-            "gate.wav-queued"
+            "send-question"
           ],
           "where": "confirm"
         }
@@ -148,7 +149,7 @@
   ],
   "task": "send a routine message to one station",
   "walk": "b",
-  "walkSha256": "ea98c85674b795cf7ca7f5f643f6f4c0d1a568930d955876ae750985c4176e91",
+  "walkSha256": "bf722761ae1a8179224c8be7bcba3b4fb82bd21983dc873f8c357f8dc4f27c25",
   "walkSource": {
     "path": "docs/ui-review/walk-tasks.new.json",
     "repo": "mARScom-web",

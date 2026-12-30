@@ -116,7 +116,7 @@ The ones an operator will meet first:
     python3 -I tools/fetch_sources.py
     sh verification/verify.sh
 
-Exit 0 at the candidate 8 pins: 38 tests pass; cards 94 of 94 current with 14 rows waived by name
+Exit 0 at the candidate 8 pins: 38 tests pass; cards 80 of 94 current and 14 stale rows waived by name
 (EMCON for the typed key; six corrected cards; each in English and STE); lesson blocks 69 of 69 current.
 `check --strict` ignores the waivers and exits 1, as it is made to.
 `verification/runtime_sim.sh` and `make_evidence.sh` were not run.

@@ -24,8 +24,10 @@ Everything is read from source: screens, key sheets, language files, the confirm
 Four agent reviewers read the texts against the code. The session then read the code again for each
 statement it changed. Findings that were not changed were not checked a second time.
 
-No person reviewed any text. The STE text changed here was written and checked by the same agent.
-`tutorial/reviews.json` says so in each entry.
+Alex Pennington approved the 42 changed items on 2026-12-30: 32 lesson blocks, and the changed passages of
+10 cards. He read the English beside the STE on an approval page and left no note. `tutorial/reviews.json`
+records him for the 32 lesson blocks. For the 10 cards it records his approval of the changed passages only;
+the rest of each card still has an agent review only. No ASD-STE100 dictionary check was made.
 
 ## What changed
 
@@ -123,7 +125,7 @@ Exit 0 at the candidate 8 pins: 38 tests pass; cards 80 of 94 current and 14 sta
 
 ## Not done
 
-- No person read the changed English or STE text.
+- No ASD-STE100 dictionary check of the STE text. The unchanged STE text still has an agent review only.
 - No lesson is walked on a station ("walked: not yet" in each lesson).
 - The missing instructions above are listed, not written.
 - The findings in the four files that were not changed here were not checked a second time.

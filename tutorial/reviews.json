@@ -7,7 +7,7 @@
     },
     "BBS-ROUTES": {
       "en_sha256": "e263ba9e5e2fbdc6fcd24bfde21262f2790dad412e51821bc294fb16a3f19181",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote the changed STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington approved the changed passages on the approval page 2026-12-30; the rest of the card has an agent review only",
       "ste_sha256": "acd0df4e05bf0222b174db7ef4104e4b9db449b390f2c078f8a6bea2c6cddffa"
     },
     "BBS-SETUP": {
@@ -52,7 +52,7 @@
     },
     "EMCON": {
       "en_sha256": "a1c189a26f1defafacefc2c50befe1766e056cd84169e2ee95eb0aea09ccea8f",
-      "reviewer": "agent review (code-mARScom-tutorials-1230-0837-cloud), not the author of the text; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington approved the changed passages on the approval page 2026-12-30; the rest of the card has an agent review only",
       "ste_sha256": "013e6a878feeb7b740b8a7b3ee2a7fc31727a9bbb42e951799579caa16cd12b0"
     },
     "FIRST-RUN": {
@@ -107,7 +107,7 @@
     },
     "GW-STEPS": {
       "en_sha256": "a20403f4250d0a4abc70cd4a10bae6879079d85b4fdcc4f855b63ab85eeae9cc",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote the changed STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington approved the changed passages on the approval page 2026-12-30; the rest of the card has an agent review only",
       "ste_sha256": "5335abb1280c5024afae1080a0952a42daa06aa421308ef5392d01cf9fb5de54"
     },
     "HEALTH": {
@@ -127,12 +127,12 @@
     },
     "KEYS": {
       "en_sha256": "3b3225c2d713881a283c037f5cf4cb0009cba447ece6702d40fc3bae8a79910f",
-      "reviewer": "agent review (code-mARScom-tutorials-1230-0837-cloud), not the author of the text; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington approved the changed passages on the approval page 2026-12-30; the rest of the card has an agent review only",
       "ste_sha256": "ab92bf50224cc51a5baca6db89e4db5f3d22686b03d392fe7944eaa0137cd9a6"
     },
     "MAIN": {
       "en_sha256": "f97ecd0d3a98c2ddea530a1659de07dff838285b8a36e904a80d8e3bc25cbe57",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote the changed STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington approved the changed passages on the approval page 2026-12-30; the rest of the card has an agent review only",
       "ste_sha256": "1660d62c7b9fc900267f085278ea6fb840eaf9df8ba6d0dd215b551aa097b8be"
     },
     "MONTHLY": {
@@ -142,7 +142,7 @@
     },
     "MSG-ACTIVITY": {
       "en_sha256": "12bdc685cf9a9e14ed8464f08cef0eed1e8933d023ea114f1380f2ab4357511a",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote the changed STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington approved the changed passages on the approval page 2026-12-30; the rest of the card has an agent review only",
       "ste_sha256": "0627aa6e2a95dfb9dfc0dbf8bec7b797114f88cb00007c2aa290a3e6e6657fe3"
     },
     "MSG-COMPOSE": {
@@ -152,7 +152,7 @@
     },
     "MSG-INBOX": {
       "en_sha256": "4793c35ecb5296ac101a7c8c29c6a8d6c3a5991c385acf13ff71e5c975f4153a",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote the changed STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington approved the changed passages on the approval page 2026-12-30; the rest of the card has an agent review only",
       "ste_sha256": "2f973fb2c701e8c0715f44ab7877cfd78aab81ce1a773c77e04970928c0d222f"
     },
     "MSG-LIST": {
@@ -187,7 +187,7 @@
     },
     "MSG-VIEW": {
       "en_sha256": "4515aba279280aeed74c5ba8b2824fa03f57b8d420961e4c41cab4160133f6e3",
-      "reviewer": "agent review (code-mARScom-tutorials-1230-0837-cloud), not the author of the text; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington approved the changed passages on the approval page 2026-12-30; the rest of the card has an agent review only",
       "ste_sha256": "550907b648acbb03f52e7127625d862d39b2eb7a029bc561b37f4c197a89cd8a"
     },
     "NET": {
@@ -222,12 +222,12 @@
     },
     "START": {
       "en_sha256": "ddbfb8b4e8ba38a3746e04e12589bc57fd6679f8f1c53ec2589e45348a2bf4d7",
-      "reviewer": "agent review (code-mARScom-tutorials-1230-0837-cloud), not the author of the text; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington approved the changed passages on the approval page 2026-12-30; the rest of the card has an agent review only",
       "ste_sha256": "f38b66e1d632f073b4835cb90f54fc832fc5424faee9b71e7924573d6948ba21"
     },
     "TRAINING": {
       "en_sha256": "3916c62952ca0566692a288f08629c11c6c9c808a8520b5da56c24ecb85d9b96",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote the changed STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington approved the changed passages on the approval page 2026-12-30; the rest of the card has an agent review only",
       "ste_sha256": "6bb7dd33447f883bfa48448f0c912bda185f6ebc96409fcb19ddceb9b1cb62c9"
     },
     "TUNER": {
@@ -239,17 +239,17 @@
   "lessons": {
     "T01/confirm-call": {
       "en_sha256": "bfdfc69f47564b5388e906f0585c9266fb10f51490132bbba73d007ac6a00290",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "c3cf57a32ef4bb510e4bad4c146c25fd17e75305e38d3b3667fd339dff1d3684"
     },
     "T01/done": {
       "en_sha256": "d1049718e3eef0f55786f27812c8a6bd2ddd29b4104abb2e837e12663d90b429",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "8892107759c367858df19a403340d1ef6748cbc92f6fe9174ce90b16f03ad109"
     },
     "T01/set-call": {
       "en_sha256": "57e35e94fd94974367999ce9edd7a07cd83ce1d3c3dd68dd3cc768d8ba97a1dc",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "b71018883eaee1e545377e61ac9b37762e658978e9180798153842817de1c249"
     },
     "T01/start": {
@@ -269,7 +269,7 @@
     },
     "T02/confirm-on": {
       "en_sha256": "1f0f16e530fbb812a35fdfb6542074cb65571e0bb0591bd7307890f27191044f",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "aa68492cee95cd328273e45a8adf2a08b5fe73ba33bbf998c1886a5fc6afdbd4"
     },
     "T02/open-training": {
@@ -294,7 +294,7 @@
     },
     "T02/turn-on": {
       "en_sha256": "5c47cc3fe9c5ecb86efa989846e5a93aa31d6a3150fa7b523b5e9ad83cd5dfe3",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "30aff63597fb549ffd65f328f93a83e82b6e52c267e54b84b4825ff16a34b5f2"
     },
     "T03/open-inbox": {
@@ -309,22 +309,22 @@
     },
     "T03/pick-row": {
       "en_sha256": "c7731ad10a60d90a4fbba58396cd59808ff34aaa837474120ed890b5b2a8812b",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "9acc02b3e9bd80fc0dd8bc138761244af4f2f966a2aa5b4fb1bda3be88c8e629"
     },
     "T03/start": {
       "en_sha256": "39a99795c65ed4072c5f893307e3919868de494d40439ef5286b0213846fa146",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "4cada95d5e14a6d6c89fe71669c8b62f161c0de826d0fcddb7c7a4d52d0301f2"
     },
     "T04/confirm-send": {
       "en_sha256": "94802529a5e9d8d93cf5dfa4d976311615c8607bbea4c9b51c54594a338cd1ef",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "67d61cfb9c3839d08bf3b66f66c220099d5f11ae71edbf8ff644abcb8faf1cdb"
     },
     "T04/go-subject": {
       "en_sha256": "51cb278681acf853b4f26582a1147e232592c26a92eee99c70487ef33cd861cd",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "1f4b25bc86c9032b20e2f0674d232c4b6749e19f181307061a02ec37533aeb78"
     },
     "T04/go-text": {
@@ -339,12 +339,12 @@
     },
     "T04/send": {
       "en_sha256": "815a892c778ca7d24e8c10029611fb103b3e148bc20c939ce9cf3b97fe9b2400",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "64a29fdcd2758c6de98d3f3b99da3334353bd2637d313713957ff08faba0d4a3"
     },
     "T04/start": {
       "en_sha256": "4e33df20e098cde93422550e1714518ba2994c89844b0560ddda6528d76e76ea",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "efb4808f57492df99599b9bc319577a743587ce7650099d88531016f6135d17b"
     },
     "T04/type-subject": {
@@ -354,7 +354,7 @@
     },
     "T04/type-text": {
       "en_sha256": "e32d9d67a495d1ccf44f122795a2eefec5e3d11098b01b6565b7da52dad6dc8d",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "cacc97464d4c8e5e5b484976bf20e946dd09ffb05f73e424bb77aa0781844b90"
     },
     "T04/type-to": {
@@ -369,7 +369,7 @@
     },
     "T05/open-outbox": {
       "en_sha256": "aa3993d0fa2b648197be5a6e04ced96cb6cd2a6bc8d99f8cfd5fd7c395f824c6",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "2c698426e2d604a8f524c8349b3e6a5812bfe5d0803ef465eb4f5345cbbb4a77"
     },
     "T05/pick-row": {
@@ -379,27 +379,27 @@
     },
     "T05/start": {
       "en_sha256": "b8e23cbf2e2837aebd36ab665d299116865c1d5b798fad482277a5ea8e717910",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "9c2d52bf1a948a671a20dcb72104f782d5239e2dca3e115bee1486a2e36b4a8c"
     },
     "T06/look-last-call": {
       "en_sha256": "f1d5d0cdc9acb0e9372f066c6c76e7022fd8029278b0d86882e6905f7b448e6a",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "65eb21cbdfbe17a4ccac38729f0aaa6c8232d824b1efbcd4504c5a4e4d1a54a6"
     },
     "T06/look-strip": {
       "en_sha256": "645f595c1bc707a5432fbaf88700e14a07a278a776b9da1be223c1e98a40c8fb",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "03bd8c751e1077901ba360a11984e85a033466731f89fd332a2bf612883c1253"
     },
     "T07/confirm-emcon": {
       "en_sha256": "5908b69cd3937a5b94474b98a4f3895df0f364d4fcb75d77b983af266758cb94",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "ece01d486395170550ffeda844d536b610920547bebf393a19c89eff1da0e7f7"
     },
     "T07/emcon-on": {
       "en_sha256": "bf551e45159f2c230a31b47bff10a2867c3d92c655eacda41a5606ce88d9ac87",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "f111ba5626133e079dd9bebbfbef7ac4d61e8466daafa8c3ec6e95a36dfe6971"
     },
     "T07/settings": {
@@ -409,7 +409,7 @@
     },
     "T07/start": {
       "en_sha256": "cab1839e6dae56134ad3d64b24d6ad2540da973dd9fd0ce70cfa44715543b956",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "49ce6b61289abdb531a9cee749d2692a13f26704f7b317efabf96a42c1023277"
     },
     "T07/station-setup": {
@@ -419,7 +419,7 @@
     },
     "T08/open-heard": {
       "en_sha256": "67307bbc8cd2e1d3bfbf1280b52446ccf8b408b18e2a5bafecfc89c9f9106f78",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "8f7d29167227b2c505fe43469745dd8a99d6609751ac2e0450ef35ae90eadc67"
     },
     "T08/start": {
@@ -434,7 +434,7 @@
     },
     "T09/confirm-load": {
       "en_sha256": "bc3d2dbf32f1262747a3e2f7448778c3dcfee9d7d8759aae07df3df47e1572ae",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "e2a8ef71044c284206443f643dc8eb80265ad2fc3f57054ac4ec9c0ed3b473d3"
     },
     "T09/go-on": {
@@ -449,7 +449,7 @@
     },
     "T09/open-keys": {
       "en_sha256": "acb6f32e46ef2bde7c841c8f37b431fda20e15127d21e2b76e7569d211ff03d7",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "828e64584c242573074d959af8f6acc2fc7329af9e02979d018776c237f04d04"
     },
     "T09/paste-tape": {
@@ -459,7 +459,7 @@
     },
     "T09/start": {
       "en_sha256": "b43eb8e00a9ae56863dfd66d7e27894c988bea07d875ab72c38e426aa5e0b114",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "c6d4af34e8c560c0485ae310f353b0dea7f5c3e59b1169c10696c6bdd6d6b4db"
     },
     "T09/station-setup": {
@@ -484,17 +484,17 @@
     },
     "T10/clear-value": {
       "en_sha256": "15cc4319d08cd8f25e78596ab20521c4dbe56f55b3decaa8669a6c2e1fdf6885",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "9c6108fa8d5e27bcfa0ad2db10e152c228da878833d271a6c3c645819dc9b815"
     },
     "T10/confirm-set": {
       "en_sha256": "131479c0ddbde1ba48dc21356e5e98fa86114399fa307be1b9c81c1c8c27ef5e",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "c41e996b8db73cb57d66eb6ca1dfdf2f10926170ee8aee87f6c32db797536ed5"
     },
     "T10/find": {
       "en_sha256": "c074b8095b1c863e113490a87d85ef8c178b17d92d1f23015b669cfb91037fdd",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "1bdc560b766db40d6e37032e93620973c6c25e9e757c77357a1e67a144ca3ce8"
     },
     "T10/leave-find": {
@@ -514,12 +514,12 @@
     },
     "T10/set": {
       "en_sha256": "9c8be0b7c1b8d82fca033023c938753b97b89dedd66e5b20928f8f719ba0e066",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "ba02396a9933297f4990bdc74ef68b619000b1b5950e8c073f60d101f90b5020"
     },
     "T10/start": {
       "en_sha256": "1d866258a3d027ae6ab9a8eb20fdfc83e3a0f3888cdea017e2d4c89110764090",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "1d866258a3d027ae6ab9a8eb20fdfc83e3a0f3888cdea017e2d4c89110764090"
     },
     "T10/station-setup": {
@@ -539,12 +539,12 @@
     },
     "T11/back-to-screen": {
       "en_sha256": "125de43a1e33fcb064a3d7b4dd79aac09d4f2c2ffb3e3f863cd28f4e31b600e2",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "08f7066dd866b5943b63041808a984d604ff8c534974fd660fa4ac2434c9fed4"
     },
     "T11/clear-marks": {
       "en_sha256": "007239a1a5a8c1857452730c5617fc815d1a8c4c0f70320a2a9eadf9dcbc671c",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "3ed2ebd0b73c689c8e79fac537a18713b5669edbf2ef714c3ecd25216fa7d3bf"
     },
     "T11/go-ask": {
@@ -569,12 +569,12 @@
     },
     "T11/send-question": {
       "en_sha256": "48ccb5d4289b57b068a5aeca38ce2989737b41e9005d0aa93ba8f1a6fc64572c",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "e6e5fdd8f9e1bfb00aaae3e54c9fb41e1ff214b2d563b3db16077cae75d061a5"
     },
     "T11/start": {
       "en_sha256": "c7919561e00d8c447defba77ed8328b21e5a680e208e418f97a9e77cf83bcae3",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
       "ste_sha256": "92d8455cc99e9de35dc67b2adf4cc6fbe7edd776495175a2cdc7fba68df7f6ff"
     },
     "T11/type-question": {

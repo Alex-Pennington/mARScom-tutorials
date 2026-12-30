@@ -7,7 +7,8 @@
 - All eleven lessons and six cards are corrected against the candidate 8 code, in English and STE.
 - The findings, the owners' discrepancies and the instructions that are still missing: `docs/review-c8/README.md`.
 - `sh verification/verify.sh` exits 0 with 14 card rows waived by name.
-- Source-only. No person reviewed the text. No lesson is walked on a station.
+- Alex approved the 42 changed items on 2026-12-30. The check now counts 32 STE lesson blocks as reviewed by a person.
+- Source-only. No lesson is walked on a station.
 
 ## 2026-12-27 — the framework for the tutorials (ROADMAP step 2 item 7)
 

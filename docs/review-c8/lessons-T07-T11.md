@@ -2,8 +2,8 @@
 
 Code of record (read only):
 
-- `W:` = `/home/user/marscom-tutorials/.t/c8/mARScom-web` (rev d42e1249)
-- `A:` = `/home/user/marscom-tutorials/.t/c8/mARScom-apps` (rev 798c1df3)
+- `W:` = `.t/c8/mARScom-web` (rev d42e1249)
+- `A:` = `.t/c8/mARScom-apps` (rev 798c1df3)
 
 Lesson sources: `tutorial/lessons/T07..T11.en.md`, walks `e f g h ask`, rendered text `tutorial/build/new-en/T07..T11.md`
 (built from Web cf58a29f).

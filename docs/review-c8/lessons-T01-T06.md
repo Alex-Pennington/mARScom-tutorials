@@ -1,6 +1,6 @@
 # Accuracy review: lessons T01 to T06 (English) against Candidate 8
 
-Code of record: `/home/user/marscom-tutorials/.t/c8/mARScom-web` (d42e124) and `/home/user/marscom-tutorials/.t/c8/mARScom-apps` (798c1df).
+Code of record: `.t/c8/mARScom-web` (d42e124) and `.t/c8/mARScom-apps` (798c1df).
 All paths below are relative to those two checkouts: `web/` = `.t/c8/mARScom-web/`, `apps/` = `.t/c8/mARScom-apps/`.
 Read-only review. Nothing under `/home/user/marscom-tutorials` was changed.
 

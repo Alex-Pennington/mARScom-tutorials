@@ -16,6 +16,32 @@
                 "EMCON"
             ],
             "reason": "Apps at candidate 8 (798c1df3) types the No key of the EMCON release question by hand as 'n'. Web's sheet (frame.json, confirm.no) and the question on the screen give 'N'. The STE card has the same fault and its EN_SHA256 line follows the English. The source here takes the key from the sheet. Owner: Apps. Clear with generate-cards into Apps, then remove this entry."
+        },
+        {
+            "lang": "en",
+            "status": "stale",
+            "cards": [
+                "BBS-ROUTES",
+                "GW-STEPS",
+                "MAIN",
+                "MSG-ACTIVITY",
+                "MSG-INBOX",
+                "TRAINING"
+            ],
+            "reason": "The card in Apps at candidate 8 (798c1df3) states something that the candidate 8 code does not do. The source here is corrected; see docs/review-c8/README.md. Owner: Apps. Clear with generate-cards into Apps after integration review, then remove this entry."
+        },
+        {
+            "lang": "ste",
+            "status": "stale",
+            "cards": [
+                "BBS-ROUTES",
+                "GW-STEPS",
+                "MAIN",
+                "MSG-ACTIVITY",
+                "MSG-INBOX",
+                "TRAINING"
+            ],
+            "reason": "The card in Apps at candidate 8 (798c1df3) states something that the candidate 8 code does not do. The source here is corrected; see docs/review-c8/README.md. Owner: Apps. Clear with generate-cards into Apps after integration review, then remove this entry."
         }
     ]
 }

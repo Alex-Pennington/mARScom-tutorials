@@ -6,9 +6,9 @@
       "ste_sha256": "73ebd7e7e24ade316d4bdf6ddef27d2aed2031a952ec4915afb2903cd676f463"
     },
     "BBS-ROUTES": {
-      "en_sha256": "d8c780a7cbe5f05af43eae6724c365ad669632e3760b4ef6639b591ca6ad21f1",
-      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
-      "ste_sha256": "e2e0f5f569f5dad39f90aed63a9fd388f51e4a8a5551109390cabc7c0ba4a5cc"
+      "en_sha256": "e263ba9e5e2fbdc6fcd24bfde21262f2790dad412e51821bc294fb16a3f19181",
+      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote the changed STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "acd0df4e05bf0222b174db7ef4104e4b9db449b390f2c078f8a6bea2c6cddffa"
     },
     "BBS-SETUP": {
       "en_sha256": "186b8cd2d1d9931dd5d401d9b7d746dd51446209627f97ac14c14ccdb9ea15b8",
@@ -106,9 +106,9 @@
       "ste_sha256": "9b13469084764ff0ddfc2c71d01ca85231129db14b3da4ddb346d264bf0be018"
     },
     "GW-STEPS": {
-      "en_sha256": "c99f76b231375dbe7c63a37ee0042d0f014c05df16686f4e1759ccc987669c61",
-      "reviewer": "agent review (Claude Opus 5.6, coordinator), second reader, wrote neither text; ASD-STE100 from knowledge, no dictionary on host",
-      "ste_sha256": "d0e7892aed972ab8eb99b9c0e656f86ec84e1b09cca7fb25330b4088841c9137"
+      "en_sha256": "a20403f4250d0a4abc70cd4a10bae6879079d85b4fdcc4f855b63ab85eeae9cc",
+      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote the changed STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "5335abb1280c5024afae1080a0952a42daa06aa421308ef5392d01cf9fb5de54"
     },
     "HEALTH": {
       "en_sha256": "7c535630a57c8ec56afe26212064ba638fdeeef76f6a7106972bc87bef75c0ab",
@@ -131,9 +131,9 @@
       "ste_sha256": "ab92bf50224cc51a5baca6db89e4db5f3d22686b03d392fe7944eaa0137cd9a6"
     },
     "MAIN": {
-      "en_sha256": "d955e3c29b4fff41c30af32274b6a7abd8fd21c38bb61d79dfdea12428de8ec8",
-      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
-      "ste_sha256": "608dc7d30cc6cd8305f6dc786f50c60974556e749071b8d49419f5394452c4a9"
+      "en_sha256": "f97ecd0d3a98c2ddea530a1659de07dff838285b8a36e904a80d8e3bc25cbe57",
+      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote the changed STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "1660d62c7b9fc900267f085278ea6fb840eaf9df8ba6d0dd215b551aa097b8be"
     },
     "MONTHLY": {
       "en_sha256": "b66427dc24796a52bd4ebb394b5567901b6bc9b0a5d8d78eec8d514558ee80e9",
@@ -141,9 +141,9 @@
       "ste_sha256": "6fe5ffa487e732759410039d18a2d10f406293537c80dd351fb0a30acc2016d1"
     },
     "MSG-ACTIVITY": {
-      "en_sha256": "24b10bbc2ac0597d11ad01ce3979a50da8b50baf971ce0fa07b670b24ed62adb",
-      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
-      "ste_sha256": "66f7312a656c5de63187a40f1def7885288f985d0d237dbb5ef737bde9f3bde6"
+      "en_sha256": "12bdc685cf9a9e14ed8464f08cef0eed1e8933d023ea114f1380f2ab4357511a",
+      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote the changed STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "0627aa6e2a95dfb9dfc0dbf8bec7b797114f88cb00007c2aa290a3e6e6657fe3"
     },
     "MSG-COMPOSE": {
       "en_sha256": "06e81b9f570f5ced88d5b14880038a378d0b5556f537625b82d3d07eef2c762a",
@@ -151,9 +151,9 @@
       "ste_sha256": "c44c6318838648d5b5335a94718e7670bf81ec2737ef9b1359e3b269aca52740"
     },
     "MSG-INBOX": {
-      "en_sha256": "b4ee0330df6f89e7aa0b2abb883f23cf1d8dbd4a8829ee6273e10106aab0287b",
-      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
-      "ste_sha256": "b0a22529a594845be251d402bbaa0791ff41da1314fb84215d57b1736b1be677"
+      "en_sha256": "4793c35ecb5296ac101a7c8c29c6a8d6c3a5991c385acf13ff71e5c975f4153a",
+      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote the changed STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "2f973fb2c701e8c0715f44ab7877cfd78aab81ce1a773c77e04970928c0d222f"
     },
     "MSG-LIST": {
       "en_sha256": "58262859fb76ccc55c558f0a4333d4250a249af697f580e173710acef822f820",
@@ -226,9 +226,9 @@
       "ste_sha256": "f38b66e1d632f073b4835cb90f54fc832fc5424faee9b71e7924573d6948ba21"
     },
     "TRAINING": {
-      "en_sha256": "f5d37d1745de65a9da4f19347b590a14b0add393b88523d44b63c86866c9011b",
-      "reviewer": "agent review (Claude Opus 5.6, coordinator), second reader, wrote neither text; ASD-STE100 from knowledge, no dictionary on host",
-      "ste_sha256": "128b09a2bc5ee1712d993ef34a9558a180bfa5439a20044102294c6e56045722"
+      "en_sha256": "3916c62952ca0566692a288f08629c11c6c9c808a8520b5da56c24ecb85d9b96",
+      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote the changed STE text and checked it against the English; no independent review; ASD-STE100 from knowledge, no dictionary on host",
+      "ste_sha256": "6bb7dd33447f883bfa48448f0c912bda185f6ebc96409fcb19ddceb9b1cb62c9"
     },
     "TUNER": {
       "en_sha256": "665bb469df33eafe292bd78ad3383e7b6941fdc4a0353a83661517fad9ab27f1",

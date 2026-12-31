@@ -50,8 +50,32 @@ These come from `docs/review-c8/lessons-T01-T06.md`. Each finding there names th
 | T03, open-message | "Pick a message first". | T03-4 |
 | T04, type-text | The key of the service is published: the message is not secret. | T04-10 |
 
-Not written yet: the findings for T05 to T11, and the findings for the guide cards. A card change needs the same
-text in Apps, so each card batch also needs a pull request there.
+## Missing instructions written, second batch (lessons T05 to T11)
 
-Two of these blocks (T01 confirm-call, T04 type-text) held text that Alex approved on 2026-12-30. They changed,
-so the check counts 30 STE lesson blocks by a person, down from 32, until he reads the new text.
+From `docs/review-c8/lessons-T01-T06.md` and `lessons-T07-T11.md`.
+
+| Lesson, step | Instruction added | Finding |
+|---|---|---|
+| T05, start | The lesson starts on the start screen; the screen letters work only there. | T05-4 |
+| T05, open-outbox | Radio silence is on: messages wait and no receipt can come. | T05-4 |
+| T05, open-message | "None yet", a message with no answer, and that sending again transmits. | T05-3 |
+| T07, station-setup | The layer name, and that a second press goes back. | T07-6 |
+| T08, open-heard | Favourites only, no station heard, and a list that cannot be read. | T08-2 |
+| T09, type-word | The word is typed; a paste types nothing. | T09-4 |
+| T09, go-on | "Not what is asked for". | T09-4 |
+| T10, type-find | The words match at any place; an empty list. | T10-10 |
+| T10, change | A locked setting, and "pick a setting first". | T10-9 |
+| T11, open-guide | The key is typed when the cursor is in a text box. | T11-6 |
+
+The lessons cannot name a key that is not the key of the step. Where a finding proposed a second key, the text
+names what to do and not the key.
+
+Five of the new lines were checked again in the candidate 10 Web source (`src/keys.ts`, `lang/en/new/msg.json`,
+`radio.json`, `frame.json`, `src/screens/radio/Heard.tsx`). The others rest on the lines that the findings cite.
+
+Not written yet: the findings for the guide cards. A card change needs the same text in Apps, so each card
+batch also needs a pull request there.
+
+Five blocks in the two batches held text that Alex approved on 2026-12-30 (T01 confirm-call, T04 type-text, T05
+open-outbox, T07 station-setup, T08 open-heard). They changed, so the check counts 27 STE lesson blocks by a
+person, down from 32, until he reads the new text.

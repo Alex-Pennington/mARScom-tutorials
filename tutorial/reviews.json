@@ -363,14 +363,14 @@
       "ste_sha256": "5f36272a5a78b528da6b4f022b3845f9cc16a99c14bade6942b3eccd04da029d"
     },
     "T05/open-message": {
-      "en_sha256": "7ddca6ade04ab5ff910cfa2f38cea4635340d7adcddab70e58dded0697872fe9",
-      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings none)",
-      "ste_sha256": "ed3cd75af904d5d5afac5cd32bef0bd8883fc7f6cc89534a103a71c375857542"
+      "en_sha256": "e6a4385642e75b47deb7389b7eb8e10d4f1cfbe3d709ca6ee65608e3f619b34c",
+      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review",
+      "ste_sha256": "826c12d24c4b5f913c014f790e0f4c3be8041a2d82a52d4c94f43fee2ab72704"
     },
     "T05/open-outbox": {
-      "en_sha256": "aa3993d0fa2b648197be5a6e04ced96cb6cd2a6bc8d99f8cfd5fd7c395f824c6",
-      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
-      "ste_sha256": "2c698426e2d604a8f524c8349b3e6a5812bfe5d0803ef465eb4f5345cbbb4a77"
+      "en_sha256": "88b410b66a2a1b7ffdcf4a8ef3eddb536c790219acfb242d4f2f9a4c49aaf2a6",
+      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review",
+      "ste_sha256": "5af90dab1174fe05cfe268ac74c599492c7f7007464f6cdbfbfde2cedd0bd7e2"
     },
     "T05/pick-row": {
       "en_sha256": "8350494ebf04cae91c2485b3655bd0e917164d2dc7af1727d57070a42506412d",
@@ -378,9 +378,9 @@
       "ste_sha256": "8350494ebf04cae91c2485b3655bd0e917164d2dc7af1727d57070a42506412d"
     },
     "T05/start": {
-      "en_sha256": "b8e23cbf2e2837aebd36ab665d299116865c1d5b798fad482277a5ea8e717910",
-      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
-      "ste_sha256": "9c2d52bf1a948a671a20dcb72104f782d5239e2dca3e115bee1486a2e36b4a8c"
+      "en_sha256": "362bf49c1a83582af065213475d510d7b95027f00f5d620f4efcc1d131b298f2",
+      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review",
+      "ste_sha256": "ad0e8650e24b6d5ee0177ea650b60cfe902f1bd57b0e3e7e666dc51f16d79170"
     },
     "T06/look-last-call": {
       "en_sha256": "f1d5d0cdc9acb0e9372f066c6c76e7022fd8029278b0d86882e6905f7b448e6a",
@@ -413,14 +413,14 @@
       "ste_sha256": "49ce6b61289abdb531a9cee749d2692a13f26704f7b317efabf96a42c1023277"
     },
     "T07/station-setup": {
-      "en_sha256": "69910049d8b89689ac80561aad14f2cd88babcd66f7b48f61f056d98c4e6d197",
-      "reviewer": "ste-review worker (independent of T07 author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T07-ste-review.md findings 4,5,6)",
-      "ste_sha256": "69910049d8b89689ac80561aad14f2cd88babcd66f7b48f61f056d98c4e6d197"
+      "en_sha256": "d2abd44d3150451fa7535b8864b768f6468e0c533dff54d423f8905213ee47db",
+      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review",
+      "ste_sha256": "de39182b16f07c79e2b4688a0b0a273f902d2fa05b4c9272014b627eef5a41b2"
     },
     "T08/open-heard": {
-      "en_sha256": "67307bbc8cd2e1d3bfbf1280b52446ccf8b408b18e2a5bafecfc89c9f9106f78",
-      "reviewer": "Alex Pennington, approved on the approval page 2026-12-30",
-      "ste_sha256": "8f7d29167227b2c505fe43469745dd8a99d6609751ac2e0450ef35ae90eadc67"
+      "en_sha256": "643721764c5b63197c85391315ab90b19c7f5299032f4fd700ee107ff41cb7c6",
+      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review",
+      "ste_sha256": "2220f9cbd5884c55145000d979e0f086d266227eae7f55e18c072107696769eb"
     },
     "T08/start": {
       "en_sha256": "04f5ceecf13e9cefd4471efb6eca38399bc2f78b8d9bb3efa897b56aa8638d42",
@@ -438,9 +438,9 @@
       "ste_sha256": "e2a8ef71044c284206443f643dc8eb80265ad2fc3f57054ac4ec9c0ed3b473d3"
     },
     "T09/go-on": {
-      "en_sha256": "4f20221384fa1767e2cf15d16483a528ef7ebcc34fabbaac673c592f39f36e94",
-      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T09-3)",
-      "ste_sha256": "4f20221384fa1767e2cf15d16483a528ef7ebcc34fabbaac673c592f39f36e94"
+      "en_sha256": "28bb8600f1414f240a6d5f223dea77eb39a8688057cdb3c16ac68c05095521dc",
+      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review",
+      "ste_sha256": "96ba08e1b1733ac5839441bb28f346c583b20febb9869c095ea07239a8b81f3b"
     },
     "T09/load-tape": {
       "en_sha256": "a26094bdf4f86c854bed5756b21327394db5f79ef88d070132d9f73b3469dc23",
@@ -473,14 +473,14 @@
       "ste_sha256": "c28200cdf292dd916670f83cd25bb967dff68d6c5e6a4c5a96a4c0d042aa5e33"
     },
     "T09/type-word": {
-      "en_sha256": "72e4a6339bcc9abb59a95cd1c1b67be9a7a49b4ce21bf1b11a01a3171c314d10",
-      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T09-3)",
-      "ste_sha256": "72e4a6339bcc9abb59a95cd1c1b67be9a7a49b4ce21bf1b11a01a3171c314d10"
+      "en_sha256": "d42ff729bf72b16ddad4efe4a92d0eefbdc6b1aad0a380eec7ff6866df25873e",
+      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review",
+      "ste_sha256": "fb57ab82df1876712510b3e85ed729a26ebfbe38255f26f61a93db89d8328eda"
     },
     "T10/change": {
-      "en_sha256": "5e6cb13c84832615371ff9b0ad8e71c1209498234d8e1e3b59958f3152c71f67",
-      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T10-3,T10-4)",
-      "ste_sha256": "b9529cef4c16a3cfaa0b06634ddde73ee07c71c83ff73c705ec7197cb9390081"
+      "en_sha256": "2dc41af97669403014e7749829fb49ba6662d7178d2ce3eab616a71678719736",
+      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review",
+      "ste_sha256": "07705ba89693ccaa64d2eacae40c54657ee47a084d14163d0ea6d8e502eb65a2"
     },
     "T10/clear-value": {
       "en_sha256": "15cc4319d08cd8f25e78596ab20521c4dbe56f55b3decaa8669a6c2e1fdf6885",
@@ -528,9 +528,9 @@
       "ste_sha256": "88cf6015d1726dbaa43fba194b9be2e648c0a0dcb770609dc7971d1f7f4be3e4"
     },
     "T10/type-find": {
-      "en_sha256": "72e4a6339bcc9abb59a95cd1c1b67be9a7a49b4ce21bf1b11a01a3171c314d10",
-      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T10-3,T10-4)",
-      "ste_sha256": "72e4a6339bcc9abb59a95cd1c1b67be9a7a49b4ce21bf1b11a01a3171c314d10"
+      "en_sha256": "28718f14a90595723c6ea7034745536b01c84ec0bac6b85518be66c347f0c859",
+      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review",
+      "ste_sha256": "957b90ff63b85d8a171d3178af26d1b7bfb484a166cf388a9b77402ad347b53b"
     },
     "T10/type-value": {
       "en_sha256": "72e4a6339bcc9abb59a95cd1c1b67be9a7a49b4ce21bf1b11a01a3171c314d10",
@@ -558,9 +558,9 @@
       "ste_sha256": "f7a18de86539f5b0398d2c456b7d80b29a73cb9d4ac505c435c5f90609158f9a"
     },
     "T11/open-guide": {
-      "en_sha256": "1aff861a31177d7dfe7209b83a066a2ca5e3338f2f1cff51da3b8cea59e27ebb",
-      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T11-2,T11-3 (note))",
-      "ste_sha256": "1aff861a31177d7dfe7209b83a066a2ca5e3338f2f1cff51da3b8cea59e27ebb"
+      "en_sha256": "4d6691792f2d22e1906da0ef7ffdf49b85c621a90a64e20bd0721daccf00ea3e",
+      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review",
+      "ste_sha256": "081275682397a4e523a7bfb228f7ea759b4080954956a092795c80d731ee3c6f"
     },
     "T11/read-answer": {
       "en_sha256": "227fac020da7dd1c175dcc15ce328f347f23d6847cdfbe7fd0de46e676a4bbb7",

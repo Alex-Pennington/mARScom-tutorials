@@ -1,0 +1,38 @@
+;FFMETADATA1
+title=Meet mARScom
+comment=Independent technical preview. Candidate 11. Internal review only. No radio connected.
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=4750
+title=First look
+[CHAPTER]
+TIMEBASE=1/1000
+START=4750
+END=15850
+title=The station
+[CHAPTER]
+TIMEBASE=1/1000
+START=15850
+END=29900
+title=No radio
+[CHAPTER]
+TIMEBASE=1/1000
+START=29900
+END=50400
+title=Practice copy
+[CHAPTER]
+TIMEBASE=1/1000
+START=50400
+END=57700
+title=New message
+[CHAPTER]
+TIMEBASE=1/1000
+START=57700
+END=71650
+title=Local check
+[CHAPTER]
+TIMEBASE=1/1000
+START=71650
+END=81000
+title=Your report

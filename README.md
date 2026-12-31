@@ -122,6 +122,8 @@ Open any file in `tutorial/build/new-en/` or `tutorial/build/new-ste/` in a Mark
 The [T02 animated prototype](prototypes/T02/) includes an offline interactive player and a captioned video.
 It uses the English training walk and runs independently of a station.
 
+The [independent technical preview videos](prototypes/ghostnet/) show candidate 11 in a no-radio exercise for internal review.
+
 ## Add a lesson
 
 1. Import or write the walk: `python3 -I tools/tutorials.py import-walk <task> --ids <names>` (names one step each; `--hint N=table.action` settles a key bound twice).

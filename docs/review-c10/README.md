@@ -1,0 +1,37 @@
+# Lessons against candidate 10
+
+Reference: candidate 10, index `707c1f3e380c0bee7644570ba0eeef6ce66990b3`. Web `1d57279652bccc9238154a3d7931a184404af44c`,
+Apps `4564117e4df3a717af143104c62b5e2bc09445cc`, Contracts `6bd62231d663e5a65cce01ebe3c49784175f3593`.
+
+Method: source reading only. The Web changes from candidate 8 (`d42e1249`) to candidate 10 were read, 38 files, and
+each was compared with lessons T01 to T11. Nothing was run on a station. No person reviewed this text.
+
+## What candidate 10 changed in Web
+
+| Change | Where | Lesson that it touches |
+|---|---|---|
+| A new call sign has 3 to 12 characters, with a letter, and no hyphen first or last. The field takes 12, not 16. | `src/screens/Setup.tsx`, `src/core/stub-optable.ts`, `lang/*/new/settings.json` (`setup-call-only.help`) | T01 |
+| The STEPS words speak to the operator. They name Station Setup, not an engineering kiosk or an agent. | `lang/*/new/frame.json`, `lang/*/new/settings.json` (`steps-hint`) | none: no lesson walks STEPS |
+| The guide pages of the core follow the Apps cards. | `src/core/core-guide/` | none: the cards are checked by `generate-cards` |
+| Tests, text reports and the stub follow the above. | `e2e-real/`, `operator/docs/ui-review/`, `src/core/stub.ts` | none |
+
+## What changed in the lessons
+
+- **T01, step 2.** The lesson now gives the rule for a call sign. A call sign that breaks the rule is the common
+  error at this step.
+- **T02, title.** "Practice with sample traffic" is now "Use practice traffic". A station with ARS only gets
+  practice messages and no sample traffic.
+
+## What was compared and needs no change
+
+- **T02 and practice mode.** The lesson says that the box refuses every send while practice traffic is on. Web says
+  "every send is refused" (`training-ask.on.l2`), and the Apps practice messages say that the screen checks a reply
+  and does not send it. These agree.
+- **T03 to T11.** No screen word that these lessons quote changed. The rebuilt lessons differ from candidate 8 in
+  the revision line only.
+
+## Limits
+
+- The Apps and Contracts changes of candidate 10 were not read line by line for behaviour. Only the Web changes and
+  the Apps guide cards and practice text were read.
+- The STE text of T01 step 2 has an agent review only.

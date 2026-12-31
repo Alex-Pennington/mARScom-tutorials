@@ -258,9 +258,9 @@
       "ste_sha256": "134228657e072c8a160f31b26f75a62d21539867a5d2adc0cd9f6066b5074b86"
     },
     "T01/type-call": {
-      "en_sha256": "55d7ff62ddbfff11a40714792a3f9d1f0a0de8bddc8e768d941b4f0343167062",
-      "reviewer": "ste-review worker 2 (independent of the lessons author; ASD-STE100 from knowledge, no dictionary on host; open: tutorial/reviews/T01-T11-ste-review.md findings T01-3)",
-      "ste_sha256": "c59baab112338ee89d45be289cebe62c336a1d2024fbaafbd299049e00621df7"
+      "en_sha256": "6b9c744acce6db443f397ae4724a5c133a3ec4d0004aa7d87b4422407a7162a9",
+      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote this STE text and checked it against the English; no independent review",
+      "ste_sha256": "5e91991adabe31fbf4d504b6c13262bbe05853931436c776f4ccebd5e6fc5958"
     },
     "T02/confirm-off": {
       "en_sha256": "898bde3b6059cfe13ddebfdec1f8e434a32d887aa2419621e5695572a2926de3",

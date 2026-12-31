@@ -122,3 +122,9 @@ All 37 changed cards differ from Apps until Apps takes the text, so their rows a
 Five blocks in the two batches held text that Alex approved on 2026-12-30 (T01 confirm-call, T04 type-text, T05
 open-outbox, T07 station-setup, T08 open-heard). They changed, so the check counts 27 STE lesson blocks by a
 person, down from 32, until he reads the new text.
+
+## Approval state, 12-31
+
+Alex has not read the 55 rows of the approval page (37 card rows, 18 lesson rows). He said on 12-31 to record
+them as not read yet and to go on. No decision is saved for any of them. The ledger (`tutorial/reviews.json`)
+keeps these rows as agent reviews only. The work does not wait for the page; a merge is still his decision.

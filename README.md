@@ -118,7 +118,9 @@ Web can take the same files from Apps with `npm run core-guide:sync`. The comman
 ## Preview
 
 Open any file in `tutorial/build/new-en/` or `tutorial/build/new-ste/` in a Markdown viewer. These are the texts an operator reads.
-The player is not here; where it lives is Alex's decision.
+
+The [T02 animated prototype](prototypes/T02/) includes an offline interactive player and a captioned video.
+It uses the English training walk and runs independently of a station.
 
 ## Add a lesson
 

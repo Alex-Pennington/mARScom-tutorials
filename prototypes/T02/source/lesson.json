@@ -1,0 +1,553 @@
+{
+  "web": "1d57279652bccc9238154a3d7931a184404af44c",
+  "tutorials": "bbea594e42cd0301621478c5e33ae781aa4199ee",
+  "row": "new:en",
+  "card": "PAGE TRAINING\nTITLE Training mode\nKIND topic\nSCREENS TRAINING\nSEE START MSG-INBOX MSG-COMPOSE\nBEGIN_TEXT\nTraining is a practice copy of the box. It has its own store, filled with\nmessages to your call from TRAIN-NCS, a practice net control. A station\nwith MARS also gets sample traffic: real-shaped ACP messages with made-up\ncalls and routing indicators. You can read them and write messages.\nIn Practice traffic, this screen refuses every send and resend.\n\nWhile training is on:\n - TRAINING shows in the title bar of every screen, with a band under it.\n - Nothing you do in training goes on the air.\n - Your real station still works, and it can still transmit under\n   grants you gave. EMCON and F11 here act on the practice copy only.\n   To silence the real station, turn training off first.\n - Your real traffic is kept apart: nothing you do here touches it, and\n   your real station keeps receiving underneath. Its scanner is the one\n   shown, and the training screen counts its traffic still waiting,\n   with messages written for the key.\n - Keys are practice keys, made for training. Your real tapes and cards\n   are never used.\n - If another screen on this box turns training on or off while you\n   work, your next action is not done. The screen tells you which store\n   is in force now; look, then do it again.\n\nTurn training off to go back. The practice store stays until you reload\nit, so you can pick up where you left off.\nEND\nBEGIN_EXAMPLE\nTurn training on. The In Box shows the parts of a practice key tape and\nthree messages from TRAIN-NCS: a welcome, a check-in request and a third.\nWith MARS, the third is enciphered in a practice key that the box already\nholds, and about eighty sample messages come too, a few overheard or\ngarbled as on a real net. With ARS only, the third is enciphered with the\npublished key and hides nothing. With encryption off, it says that there is\nno enciphered message. Write the check-in answer to TRAIN-NCS. The screen\nrefuses to send it. No radio was keyed.\nEND\n",
+  "frames": [
+    {
+      "id": "start",
+      "n": 1,
+      "screen": "MAIN",
+      "key": null,
+      "show": null,
+      "text": "Start on the start screen. Practice traffic is a practice copy of the box. It keeps its own store of made-up traffic.",
+      "boxes": {
+        "rail-MAIN": [
+          0,
+          67,
+          325,
+          26
+        ],
+        "title-bar": [
+          0,
+          0,
+          1280,
+          30
+        ],
+        "screen-label": [
+          58,
+          3,
+          48,
+          22
+        ],
+        "screen-id": [
+          10,
+          3,
+          38,
+          22
+        ],
+        "layer": [
+          115,
+          2,
+          79,
+          24
+        ],
+        "st-emcon": [
+          382,
+          617,
+          424,
+          24
+        ],
+        "fkey-F8": [
+          565,
+          696,
+          165,
+          21
+        ],
+        "help-line": [
+          10,
+          590,
+          576,
+          20
+        ]
+      },
+      "sha256": "3a2a85b83076e873e5723c7ee248b7a0f32c965f8f14ff25b1c3f273ae852668"
+    },
+    {
+      "id": "station-setup",
+      "n": 2,
+      "screen": "MAIN",
+      "key": "F8",
+      "show": "F8",
+      "text": "Press F8 for Station setup. You turn practice traffic on and off in this layer only. The layer shows **Station setup**.",
+      "boxes": {
+        "rail-MAIN": [
+          0,
+          67,
+          325,
+          26
+        ],
+        "title-bar": [
+          0,
+          0,
+          1280,
+          30
+        ],
+        "screen-label": [
+          58,
+          3,
+          48,
+          22
+        ],
+        "screen-id": [
+          10,
+          3,
+          38,
+          22
+        ],
+        "layer": [
+          115,
+          2,
+          136,
+          24
+        ],
+        "st-emcon": [
+          382,
+          596,
+          424,
+          24
+        ],
+        "fkey-F8": [
+          1075,
+          675,
+          184,
+          21
+        ],
+        "action-t": [
+          572,
+          521,
+          184,
+          21
+        ],
+        "help-line": [
+          10,
+          569,
+          576,
+          20
+        ]
+      },
+      "sha256": "76652e651ea2bc30db2fedf4247ffc78704126a351668b3934ab3cce7545e113"
+    },
+    {
+      "id": "open-training",
+      "n": 3,
+      "screen": "TRAINING",
+      "key": "t",
+      "show": "t",
+      "text": "Press t for Practice traffic (TRAINING). The screen says: **Practice traffic: turn it on or off, or start the practice over. Nothing that you do in practice goes on the air. If the real station is not in radio silence (EMCON), it can still transmit by itself.** The row reads **OFF: the station's own store**",
+      "boxes": {
+        "title-bar": [
+          0,
+          0,
+          1280,
+          30
+        ],
+        "screen-label": [
+          96,
+          3,
+          154,
+          22
+        ],
+        "screen-id": [
+          10,
+          3,
+          77,
+          22
+        ],
+        "layer": [
+          259,
+          2,
+          136,
+          24
+        ],
+        "st-emcon": [
+          382,
+          596,
+          424,
+          24
+        ],
+        "fkey-F8": [
+          1075,
+          675,
+          184,
+          21
+        ],
+        "action-t": [
+          10,
+          520,
+          242,
+          21
+        ],
+        "training-on": [
+          239,
+          82,
+          269,
+          20
+        ],
+        "help-line": [
+          10,
+          547,
+          1200,
+          42
+        ],
+        "training-title": [
+          19,
+          38,
+          1242,
+          25
+        ],
+        "training-samples": [
+          229,
+          132,
+          1031,
+          27
+        ]
+      },
+      "sha256": "132893a4b813f08bbc82a9d0617f093627162995976924ded79d1716c62802a0"
+    },
+    {
+      "id": "turn-on",
+      "n": 4,
+      "screen": "TRAINING",
+      "key": "t",
+      "show": "t",
+      "text": "Press t to turn it on. The box asks: **Enter Practice traffic?** The title of the question is **Enter Practice traffic (TRAINING)** Read the question before you answer. If you answer no, the box changes nothing.",
+      "boxes": {
+        "title-bar": [
+          0,
+          0,
+          1280,
+          30
+        ],
+        "screen-label": [
+          96,
+          3,
+          154,
+          22
+        ],
+        "screen-id": [
+          10,
+          3,
+          77,
+          22
+        ],
+        "layer": [
+          259,
+          2,
+          136,
+          24
+        ],
+        "st-emcon": [
+          382,
+          596,
+          424,
+          24
+        ],
+        "fkey-F8": [
+          1075,
+          675,
+          184,
+          21
+        ],
+        "training-on": [
+          239,
+          82,
+          269,
+          20
+        ],
+        "confirm-question": [
+          10,
+          565,
+          221,
+          22
+        ],
+        "confirm-yes": [
+          424,
+          564,
+          213,
+          24
+        ],
+        "confirm": [
+          0,
+          442,
+          1280,
+          151
+        ],
+        "training-title": [
+          19,
+          38,
+          1242,
+          25
+        ],
+        "training-samples": [
+          229,
+          132,
+          1031,
+          27
+        ]
+      },
+      "sha256": "e0b52ffab8763bd357cab52ea2a1caf12e21d91b8013f46abc5547483e2eb46f"
+    },
+    {
+      "id": "confirm-on",
+      "n": 5,
+      "screen": "TRAINING",
+      "key": "y",
+      "show": "y",
+      "text": "Press y. The row now reads **ON: the practice store answers. Nothing that you do in practice goes on the air. If the real station is not in radio silence (EMCON), it can still transmit by itself.** The title bar shows **TRAINING** on every screen while practice traffic is on. While it is on, the box refuses every send. The radio silence words on the status strip are then for the practice copy only. They do not silence your station. If the title bar does not show **TRAINING**, practice traffic is off, and the help line says why.",
+      "boxes": {
+        "title-bar": [
+          0,
+          0,
+          1280,
+          30
+        ],
+        "screen-label": [
+          96,
+          3,
+          154,
+          22
+        ],
+        "screen-id": [
+          10,
+          3,
+          77,
+          22
+        ],
+        "layer": [
+          259,
+          2,
+          136,
+          24
+        ],
+        "st-emcon": [
+          382,
+          596,
+          328,
+          24
+        ],
+        "fkey-F8": [
+          1075,
+          675,
+          184,
+          21
+        ],
+        "action-t": [
+          10,
+          520,
+          242,
+          21
+        ],
+        "training-on": [
+          220,
+          105,
+          1027,
+          42
+        ],
+        "help-line": [
+          10,
+          547,
+          1248,
+          42
+        ],
+        "training": [
+          1011,
+          3,
+          96,
+          22
+        ],
+        "training-band": [
+          0,
+          30,
+          1280,
+          22
+        ],
+        "training-title": [
+          19,
+          61,
+          1242,
+          25
+        ],
+        "training-samples": [
+          210,
+          177,
+          1050,
+          27
+        ]
+      },
+      "sha256": "07e78b98c9213f9a987647c47342126017f1a792bb02580ca464626485415340"
+    },
+    {
+      "id": "turn-off",
+      "n": 6,
+      "screen": "TRAINING",
+      "key": "t",
+      "show": "t",
+      "text": "To go back to your own traffic, press t. The box asks: **Leave Practice traffic?** The title of the question is **Leave Practice traffic (TRAINING)**",
+      "boxes": {
+        "title-bar": [
+          0,
+          0,
+          1280,
+          30
+        ],
+        "screen-label": [
+          96,
+          3,
+          154,
+          22
+        ],
+        "screen-id": [
+          10,
+          3,
+          77,
+          22
+        ],
+        "layer": [
+          259,
+          2,
+          136,
+          24
+        ],
+        "st-emcon": [
+          382,
+          596,
+          184,
+          24
+        ],
+        "fkey-F8": [
+          1075,
+          675,
+          184,
+          21
+        ],
+        "training-on": [
+          220,
+          105,
+          1027,
+          42
+        ],
+        "confirm-question": [
+          10,
+          565,
+          221,
+          22
+        ],
+        "confirm-yes": [
+          424,
+          564,
+          213,
+          24
+        ],
+        "confirm": [
+          0,
+          442,
+          1280,
+          151
+        ],
+        "training": [
+          1011,
+          3,
+          96,
+          22
+        ],
+        "training-band": [
+          0,
+          30,
+          1280,
+          22
+        ],
+        "training-title": [
+          19,
+          61,
+          1242,
+          25
+        ],
+        "training-samples": [
+          210,
+          177,
+          1050,
+          27
+        ]
+      },
+      "sha256": "255750c130e8910c17c6a8e7a9f56f65757b7e2dc8960aa42c8a37986dc54344"
+    },
+    {
+      "id": "confirm-off",
+      "n": 7,
+      "screen": "TRAINING",
+      "key": "y",
+      "show": "y",
+      "text": "Press y. The line reads **Practice traffic off: the station's own store**",
+      "boxes": {
+        "title-bar": [
+          0,
+          0,
+          1280,
+          30
+        ],
+        "screen-label": [
+          96,
+          3,
+          154,
+          22
+        ],
+        "screen-id": [
+          10,
+          3,
+          77,
+          22
+        ],
+        "layer": [
+          259,
+          2,
+          136,
+          24
+        ],
+        "st-emcon": [
+          382,
+          596,
+          424,
+          24
+        ],
+        "fkey-F8": [
+          1075,
+          675,
+          184,
+          21
+        ],
+        "action-t": [
+          10,
+          542,
+          242,
+          21
+        ],
+        "training-on": [
+          239,
+          82,
+          269,
+          20
+        ],
+        "help-line": [
+          10,
+          569,
+          432,
+          20
+        ],
+        "training-title": [
+          19,
+          38,
+          1242,
+          25
+        ],
+        "training-samples": [
+          229,
+          132,
+          1031,
+          27
+        ]
+      },
+      "sha256": "d101a97848a04a1e433b12dcf74e8ef2084489ce4e64efa2f6eece6085773e02"
+    }
+  ]
+}

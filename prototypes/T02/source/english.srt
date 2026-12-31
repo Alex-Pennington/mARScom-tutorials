@@ -1,0 +1,89 @@
+1
+00:00:00,400 --> 00:00:02,850
+Let's start on the main screen.
+
+2
+00:00:03,000 --> 00:00:07,700
+Practice traffic lets you work with
+sample messages, separate from your own.
+
+3
+00:00:08,500 --> 00:00:11,300
+Press F8 for Station setup.
+
+4
+00:00:12,950 --> 00:00:15,000
+Check the label at the top left.
+
+5
+00:00:16,200 --> 00:00:18,900
+Now press T for Practice traffic.
+
+6
+00:00:19,350 --> 00:00:21,350
+The first row says off.
+
+7
+00:00:21,500 --> 00:00:24,300
+You're still looking at
+your station's own store.
+
+8
+00:00:25,350 --> 00:00:26,900
+Press T again.
+
+9
+00:00:27,850 --> 00:00:29,150
+Read the question.
+
+10
+00:00:29,250 --> 00:00:32,600
+It should ask if you want
+to enter practice traffic.
+
+11
+00:00:33,450 --> 00:00:35,300
+Press Y on the keyboard.
+
+12
+00:00:35,500 --> 00:00:37,150
+See the training badge?
+
+13
+00:00:37,350 --> 00:00:39,850
+Nothing you do in practice
+goes on the air.
+
+14
+00:00:40,200 --> 00:00:43,350
+Remember, the radio silence setting here
+
+15
+00:00:43,350 --> 00:00:46,050
+applies only to the practice copy.
+
+16
+00:00:46,250 --> 00:00:48,550
+Your real station can still transmit.
+
+17
+00:00:49,300 --> 00:00:51,500
+Ready to go back? Press T.
+
+18
+00:00:52,400 --> 00:00:56,400
+This time, the question asks if you
+want to leave practice traffic.
+
+19
+00:00:57,150 --> 00:00:58,850
+Press Y to confirm.
+
+20
+00:00:59,150 --> 00:01:01,150
+The training badge disappears,
+
+21
+00:01:01,200 --> 00:01:04,350
+and the help line says
+practice traffic is off.

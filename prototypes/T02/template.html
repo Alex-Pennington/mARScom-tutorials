@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101719">
+<title>T02 · Practice traffic — mARScom</title>
+<link rel="icon" href="data:,">
+<style>/*FONTS*//*NOTICES*//*STYLE*/</style>
+</head>
+<body>
+<svg id="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="mast" viewBox="0 0 40 40">
+ <circle cx="20" cy="15" r="3.5" fill="currentColor" stroke="none"/>
+ <path d="m17 20-5 17m11-17 5 17M14 31h12l-9-7h6l-9 7M12 7a11 11 0 0 0 0 16M28 7a11 11 0 0 1 0 16M7 2a18 18 0 0 0 0 26M33 2a18 18 0 0 1 0 26" stroke-width="2.6"/>
+</symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 4v15q6-1 10 1 4-2 10-1V4q-6 0-10 2Zm0 0v14"/></symbol>
+<symbol id="keyboard" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5 9h.1M8.5 9h.1M12 9h.1M15.5 9h.1M19 9h.1M5 12h.1M8.5 12h.1M12 12h.1M15.5 12h.1M19 12h.1M8.5 15h7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q22.5 12 21 13L8 21Q6 22 6 20Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor" stroke-width="1"/></symbol>
+<symbol id="previous" viewBox="0 0 24 24"><path d="M5 5v14M19 5 8 12l11 7Z" stroke-width="2.4" fill="currentColor"/></symbol>
+<symbol id="nextIcon" viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7Z" stroke-width="2.4" fill="currentColor"/></symbol>
+<symbol id="restart" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 .7 6"/></symbol>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></symbol>
+<symbol id="lens" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M8 10.5h5M10.5 8v5"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="2.8"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+<symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4-4v4M6 8l2 2-2 2m5 0h4"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+</svg>
+<header><div class="wrap masthead">
+ <div class="branding"><svg><use href="#mast"/></svg><strong>mARScom</strong><span>Operator tutorials</span></div>
+ <div class="utilities">
+ <button id="help" aria-label="Keyboard shortcuts" title="Keyboard shortcuts"><svg><use href="#keyboard"/></svg></button>
+ <button id="guide" class="line"><svg><use href="#book"/></svg>Guide card</button></div>
+ <span class="filmOnly">NO RADIO CONNECTED</span>
+</div></header>
+<main class="wrap">
+ <div class="heading">
+   <h1><span>T02</span><b>Practice <em>with sample </em>traffic</b></h1>
+   <div class="modes" role="group" aria-label="Lesson mode">
+    <button id="watch" aria-pressed="true"><svg><use href="#play"/></svg>Watch</button>
+    <button id="try" aria-pressed="false"><svg><use href="#keyboard"/></svg>Try it</button>
+   </div>
+
+ </div>
+ <div id="stage">
+   <section class="monitor" aria-label="Station display">
+    <div class="strip">
+     <span><i></i>Web simulator</span><div class="vent" aria-hidden="true"></div>
+     <button id="inspect" title="View full station screen"><svg><use href="#lens"/></svg>Enlarge</button>
+    </div>
+    <div id="view">
+     <div id="camera">
+       <div id="screens"></div><div id="spot"></div>
+     </div>
+     <div id="tap" aria-hidden="true"><span></span></div>
+    </div>
+   </section>
+   <aside class="paper" aria-label="Technician instructions">
+    <div class="illustration">
+     <div class="stamp" id="count"></div>
+     <div class="sound" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+     <div id="portrait">
+      <img id="point" src="@POINT@" alt="The technician pointing to a terminal">
+      <img id="done" src="@DONE@" alt="The technician giving a thumbs-up" hidden>
+     </div>
+    </div>
+    <div class="lessonCopy" aria-live="polite" aria-atomic="true"><h2 id="stepTitle"></h2><p id="text"></p></div>
+    <button id="practiceKey" hidden></button>
+   </aside>
+ </div>
+ <section class="transport" aria-label="Playback">
+  <div class="chapters">
+    <div id="steps" aria-label="Lesson steps"></div>
+    <div id="seekline"><input id="seek" type="range" min="0" max="7" step=".001" value="0" aria-label="Seek through the lesson"></div>
+  </div>
+  <div id="controls">
+   <div class="audio">
+     <button id="mute" aria-label="Mute narration" title="Mute narration"><svg><use href="#volume"/></svg></button>
+     <span id="clock">0:00</span><span class="duration"> / 1:05</span>
+     <span id="progressText" hidden></span>
+   </div>
+   <div class="center">
+    <button id="prev" aria-label="Previous step" title="Previous step"><svg><use href="#previous"/></svg></button>
+    <button id="toggle" class="primary"><svg><use href="#play"/></svg><span>Play lesson</span></button>
+    <button id="next" aria-label="Next step" title="Next step"><svg><use href="#nextIcon"/></svg></button>
+   </div>
+   <div class="options">
+    <button id="speed" title="Change playback speed" aria-label="Playback speed, 1 times">1×</button>
+    <button id="zoom" aria-pressed="true" title="Toggle automatic zoom"><span class="switch"></span>Auto zoom</button>
+    <button id="fullBtn" aria-label="Full screen" title="Full screen"><svg><use href="#full"/></svg></button>
+   </div>
+  </div>
+ </section>
+ <footer><span>Web simulator <b>·</b> No radio connected</span>
+ <button id="read"><svg><use href="#list"/></svg>Lesson text</button></footer>
+</main>
+<dialog id="modal">
+ <div class="dialogTop"><h2 id="modalTitle"></h2><button id="close" aria-label="Close"><svg><use href="#x"/></svg></button></div>
+ <div id="body"></div>
+</dialog>
+<audio id="voice" preload="auto" src="@VOICE@"></audio>
+<script>const lesson=/*LESSON*/;
+/*SCRIPT*/</script></body></html>

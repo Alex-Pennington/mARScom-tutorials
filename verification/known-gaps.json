@@ -9,7 +9,7 @@
                 "GW-BOOK",
                 "GW-STEPS"
             ],
-            "reason": "The source here adds missing instructions from the candidate 8 review (docs/review-c10/README.md). Apps at candidate 10 (4564117) does not hold them yet; mARScom-apps pull request 66 carries them. Owner: Apps. Remove this entry when the Apps pin holds that text."
+            "reason": "The source here adds missing instructions from the candidate 8 review (docs/review-c10/README.md). Apps at candidate 10 (4564117) does not hold them yet; mARScom-apps pull request 67 carries them. Owner: Apps. Remove this entry when the Apps pin holds that text."
         },
         {
             "lang": "ste",
@@ -19,7 +19,7 @@
                 "GW-BOOK",
                 "GW-STEPS"
             ],
-            "reason": "The source here adds missing instructions from the candidate 8 review (docs/review-c10/README.md). Apps at candidate 10 (4564117) does not hold them yet; mARScom-apps pull request 66 carries them. Owner: Apps. Remove this entry when the Apps pin holds that text."
+            "reason": "The source here adds missing instructions from the candidate 8 review (docs/review-c10/README.md). Apps at candidate 10 (4564117) does not hold them yet; mARScom-apps pull request 67 carries them. Owner: Apps. Remove this entry when the Apps pin holds that text."
         }
     ]
 }

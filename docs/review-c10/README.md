@@ -73,8 +73,22 @@ names what to do and not the key.
 Five of the new lines were checked again in the candidate 10 Web source (`src/keys.ts`, `lang/en/new/msg.json`,
 `radio.json`, `frame.json`, `src/screens/radio/Heard.tsx`). The others rest on the lines that the findings cite.
 
-Not written yet: the findings for the guide cards. A card change needs the same text in Apps, so each card
-batch also needs a pull request there.
+## Missing instructions written, first card batch
+
+From `docs/review-c8/cards-BBS-GUARD-to-HEALTH.md`. English and STE. Each was read again in the candidate 10
+source.
+
+| Card | Instruction added | Finding | Read again in |
+|---|---|---|---|
+| BBS-SETUP | Machine mode off takes effect at once; on asks first; machine mode and automatic QSL go on in two saves. | S1, S3 | Web `src/screens/bbs/BbsSetup.tsx:81-84` |
+| BBS-SETUP | Purge: what it deletes, that it counts and asks, that it cannot be undone. | S2 | Web `lang/en/new/bbs.json:55-64`, sheet `bbs-setup.purge` |
+| GW-BOOK | The screen places ALE calls and ends links; both key the radio; not under EMCON or in training. | B1 | Web sheet `book.ale-call`, `book.end-link`; Apps `src/api_ale.cpp:185`, `src/api_ale.h:55` |
+| GW-STEPS | The round-trip test: one question, keys both radios into dummy loads, needs the dummy load confirmed. | W2 | Web `lang/en/new/settings.json:427-432`, sheet `steps.run-test` |
+
+These three cards differ from Apps until Apps takes the text, so six rows are waived by name in
+`verification/known-gaps.json`, and `check --strict` exits 1 until then.
+
+Not written yet: the other card findings (about 45 missing instructions and 30 incomplete statements in 40 cards).
 
 Five blocks in the two batches held text that Alex approved on 2026-12-30 (T01 confirm-call, T04 type-text, T05
 open-outbox, T07 station-setup, T08 open-heard). They changed, so the check counts 27 STE lesson blocks by a

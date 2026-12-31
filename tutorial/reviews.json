@@ -11,9 +11,9 @@
       "ste_sha256": "acd0df4e05bf0222b174db7ef4104e4b9db449b390f2c078f8a6bea2c6cddffa"
     },
     "BBS-SETUP": {
-      "en_sha256": "186b8cd2d1d9931dd5d401d9b7d746dd51446209627f97ac14c14ccdb9ea15b8",
-      "reviewer": "agent review (Claude Opus 5.6, coordinator), second reader, wrote neither text; ASD-STE100 from knowledge, no dictionary on host",
-      "ste_sha256": "ef42ab02de01ffbd6c17c11f00dda4cef1e1e5b1988b0bc2a759079453d69404"
+      "en_sha256": "fc3ef397b008ae747f31226ad8d34d57dd57210d4a821b6b4a915f13dd0d7da5",
+      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote the added STE text and checked it against the English; no independent review",
+      "ste_sha256": "dad080f47545174c496f53b4e66da0154c6c4773019d29158abfc647b4e2ab5a"
     },
     "CALLS": {
       "en_sha256": "74758c991fe98634bc8b7d98482e8f070321af4f27bef71eeed85e54c48d68e4",
@@ -81,9 +81,9 @@
       "ste_sha256": "e6a7f2474fcd67a586263f1c0a761573af6be2e0da2c973b06018e31922f8649"
     },
     "GW-BOOK": {
-      "en_sha256": "d8e8150a2aeb055efb138aad89116419a52f24f5f42717641fc5f975d8ea3bcb",
-      "reviewer": "agent review (Claude Sonnet 5.6), independent of the card author; ASD-STE100 from knowledge, no dictionary on host",
-      "ste_sha256": "ebba6799879b86acc2d5ef7e67cf5e92ba23c9cd1436950d5332df12dba83b00"
+      "en_sha256": "3c78cf63e810459a0ea8aff14a6ae3215d8fafa3962f0a034f7b9651f35f35b8",
+      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote the added STE text and checked it against the English; no independent review",
+      "ste_sha256": "756444f09fe890851ce738a00fdc74db09988a0e018d3c0f9e51f211405d3247"
     },
     "GW-CHANNELS": {
       "en_sha256": "390075aede775e73d3339e4268404f9be629281011530a6469259826ed9c3d91",
@@ -106,9 +106,9 @@
       "ste_sha256": "9b13469084764ff0ddfc2c71d01ca85231129db14b3da4ddb346d264bf0be018"
     },
     "GW-STEPS": {
-      "en_sha256": "c51a80aa198db7dcf6d2de47c7709b6a96384368b227e16c65f8f805313eb497",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) took the candidate 10 text from Apps 4564117 as the Apps lead wrote it and read the STE against the English; Alex approved the earlier text on 2026-12-30, not this candidate 10 change; no independent review",
-      "ste_sha256": "c6d027dd15f0d95fe74f0b6ae3962e581a95cfca2f39e6373b052ad5360d8cd9"
+      "en_sha256": "831ed28e5919d21bbe4c220accc3f85de432676dac252deca1f1a0fde6703e0f",
+      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote the added STE text and checked it against the English; no independent review",
+      "ste_sha256": "b5731fa3862c51e702830feae459c9e668ada38b025faa369a3a09e689d58147"
     },
     "HEALTH": {
       "en_sha256": "7c535630a57c8ec56afe26212064ba638fdeeef76f6a7106972bc87bef75c0ab",

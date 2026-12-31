@@ -88,7 +88,36 @@ source.
 These three cards differ from Apps until Apps takes the text, so six rows are waived by name in
 `verification/known-gaps.json`, and `check --strict` exits 1 until then.
 
-Not written yet: the other card findings (about 45 missing instructions and 30 incomplete statements in 40 cards).
+## Missing instructions written, second card batch (34 cards)
+
+Two reviewer agents of this session took the remaining cards. Each finding was read again in the candidate 10
+source before text was written. The tables, with the file and line for each, are in `cards-batch-A.md` (15 cards,
+24 findings applied) and `cards-batch-B.md` (17 cards, 31 findings applied). Findings that rest on
+`docs/api.md` only, minor findings, and findings that the review marked as not determinable were not applied;
+the two files list them.
+
+### A correction that can matter on the air: EMCON and MSG-SENDING
+
+Both cards said: "After you turn it off, each message still needs your y." The question that Web shows before
+radio silence goes off says otherwise (`lang/en/new/settings.json`, `act.emcon.off.l1`, `.answers`, `.timed`,
+`.waiting`): what waits in the outbox goes, "each as it was asked"; ACKs and orderwire answers that wait are
+counted; held messages go by themselves at their net time; and messages "written and not sent yet" are counted
+apart. So a message that had its y before radio silence goes out at release with no new y. The cards now say
+so and tell the operator to read the question. The screen does ask first and lists what waits. The network code
+that does the release is not in these checkouts, so this rests on the Web words.
+
+### Left for the owner
+
+- **RESENDS.** "Repeat requests can go with the rest of the queue" is unchanged. A new paragraph beside it says
+  that send-all leaves a FLAGGED request. The two read as a contradiction until the owner settles the old sentence.
+- **TUNER.** The card says that this screen refuses each tune. Web at candidate 10 asks "Start a ... tune?" and
+  sends it after a y, unless TX is locked, no tuner is there or practice traffic is on
+  (`src/screens/tuner/acts.ts:59-75`). `docs/card-corrections.md` records the card words as a Station decision.
+  Not changed.
+- **MSG-SENDING.** "Nothing is lost" is unchanged.
+
+All 37 changed cards differ from Apps until Apps takes the text, so their rows are waived by name, and
+`check --strict` exits 1 until then.
 
 Five blocks in the two batches held text that Alex approved on 2026-12-30 (T01 confirm-call, T04 type-text, T05
 open-outbox, T07 station-setup, T08 open-heard). They changed, so the check counts 27 STE lesson blocks by a

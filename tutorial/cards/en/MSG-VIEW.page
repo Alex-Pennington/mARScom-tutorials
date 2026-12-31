@@ -25,11 +25,22 @@ its own field of the message.
 {key:msg-view.reply} starts a reply. Compose opens with the sender as To and the original
 Subject; you write the text. Nothing goes out until you send it there.
 
-{key:msg-view.tag} adds your own tag to it, a note only this station sees.
+{key:msg-view.tag} adds your own tag to it, a note only this station sees. A
+tag is one line of 80 characters at most, on a received message only. A modem
+decode takes no receipt and no reply.
 
 {key:msg-view.sendAgain} and {key:msg-view.gotItReceipt} are the only keys on this screen that transmit. Each names the
 route and asks first; the default answer is No. {key:msg-view.sendAgain} sends the message on.
+It opens a panel: check To, then press {key:msg-view.sendItAgain}. If the
+message has a corrected copy, the station sends the corrected copy.
 {key:msg-view.gotItReceipt} marks a received message QSL and queues the receipt to its sender. If
 the route is over the air, sending keys the radio. While EMCON is on,
-nothing goes out.
+nothing goes out: the copy or the receipt waits in Waiting to send (OUTBOX),
+marked held. Cancel it there if it must not go.
+
+The station writes the copy or the receipt to Waiting to send (OUTBOX) before
+it asks. If you answer {key:confirm.no} to a send, the copy is not deleted: it
+stays there and waits for your {key:confirm.yes}. Cancel it there if it must
+not go. If you answer {key:confirm.no} to the receipt, the receipt is
+cancelled and the QSL mark is cleared. Practice traffic refuses both sends.
 END

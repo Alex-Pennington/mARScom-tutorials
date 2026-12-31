@@ -12,8 +12,17 @@ the roster with commas. Press {key:net.save}.
 Use {press:Up} and {press:Down} to select an open net. Press {key:net.check-in}. Enter the
 station and its traffic count. Press {key:net.save} to review the
 check-in. Use {press:j} and {key:net.pick-station-prev} to select a station for check-out.
+Then press {key:net.check-out} to check it out. {key:net.close} closes the
+selected net. Open, check-in, check-out and close each ask first. A note or a
+remark is 80 characters at most. Do not write a frequency in it.
 
 A call-up needs a service. Check the question before you send.
 Both call-ups go to all stations. The lower-case {key:net.call-missing} asks only
 the missing stations to check in.
+If no station is missing, it sends nothing: use {key:net.call-roster}.
+
+A call-up is a transmission. The station writes it to Waiting to send (OUTBOX)
+before it asks, and it goes only on your {key:confirm.yes}. If you answer
+{key:confirm.no}, it is not deleted: it stays there and waits. Cancel it there
+if it must not go. Practice traffic refuses a call-up.
 END

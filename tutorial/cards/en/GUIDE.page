@@ -9,9 +9,13 @@ the guide shows the first steps.
 
 Select All pages to find a screen, topic, form or message type.
 Use {key:guide.up} and {key:guide.down} to select a row. Press {key:guide.open}. Use {key:guide.page-up} and
-{key:guide.page-down} to read a long page.
+{key:guide.page-down} to read a long page. {key:guide.topic-prev} and
+{key:guide.topic-next} change the topic. On a page, {key:guide.related}
+opens a numbered See also page.
 
 In Station setup, press {key:guide.edit} to edit a page that permits changes.
 Press {key:guide.save-page} to review the change or {key:guide.close-editor} to close the editor.
 On the page, {key:guide.put-back} asks you to restore the built-in text.
+A page with no built-in text is removed. A page changed in training is
+changed for the real station too.
 END

@@ -35,3 +35,23 @@ each was compared with lessons T01 to T11. Nothing was run on a station. No pers
 - The Apps and Contracts changes of candidate 10 were not read line by line for behaviour. Only the Web changes and
   the Apps guide cards and practice text were read.
 - The STE text of T01 step 2 has an agent review only.
+
+## Missing instructions written, first batch (lessons T01 to T04)
+
+These come from `docs/review-c8/lessons-T01-T06.md`. Each finding there names the file and line that shows it.
+
+| Lesson, step | Instruction added | Finding |
+|---|---|---|
+| T01, confirm-call | The box shows the start screen after a yes: read the title bar, then open This station. | T01-4 |
+| T01, confirm-call | A fingerprint that shows a question mark is not read to the keymaster. | T01-5 |
+| T02, open-training | Practice traffic is not available: stop and tell the station technician. | T02-2 |
+| T02, confirm-off | How to go back to the start screen, and that the screen letters work only there. | T02-4 |
+| T03, open-inbox | An empty list, and a list that the box cannot read. | T03-3 |
+| T03, open-message | "Pick a message first". | T03-4 |
+| T04, type-text | The key of the service is published: the message is not secret. | T04-10 |
+
+Not written yet: the findings for T05 to T11, and the findings for the guide cards. A card change needs the same
+text in Apps, so each card batch also needs a pull request there.
+
+Two of these blocks (T01 confirm-call, T04 type-text) held text that Alex approved on 2026-12-30. They changed,
+so the check counts 30 STE lesson blocks by a person, down from 32, until he reads the new text.

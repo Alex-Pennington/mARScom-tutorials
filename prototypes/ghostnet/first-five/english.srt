@@ -1,0 +1,191 @@
+1
+00:00:00,320 --> 00:00:02,200
+Here's your first practice check.
+
+2
+00:00:02,430 --> 00:00:04,740
+Start with the radio disconnected,
+
+3
+00:00:04,910 --> 00:00:07,040
+after the setup checks have passed.
+
+4
+00:00:07,420 --> 00:00:10,610
+Find radio silence ON, in red.
+
+5
+00:00:10,910 --> 00:00:12,140
+Leave it on.
+
+6
+00:00:12,290 --> 00:00:14,720
+Press F8 for Station setup.
+
+7
+00:00:14,820 --> 00:00:17,080
+Then T for Practice traffic.
+
+8
+00:00:17,420 --> 00:00:19,340
+The row should say OFF.
+
+9
+00:00:20,360 --> 00:00:21,600
+Press T again.
+
+10
+00:00:21,740 --> 00:00:24,600
+Does it say, “Enter Practice traffic?”
+
+11
+00:00:25,000 --> 00:00:27,090
+Only then, press Y.
+
+12
+00:00:27,380 --> 00:00:29,050
+Look for ON,
+
+13
+00:00:30,650 --> 00:00:32,780
+and the TRAINING badge on the right.
+
+14
+00:00:33,550 --> 00:00:35,730
+Give the band ten seconds to confirm
+
+15
+00:00:35,730 --> 00:00:38,010
+the real station is in radio silence.
+
+16
+00:00:38,250 --> 00:00:40,580
+If it doesn't, stop.
+
+17
+00:00:41,350 --> 00:00:44,000
+Press F8 to leave setup,
+
+18
+00:00:44,270 --> 00:00:46,810
+then F2 for a new message.
+
+19
+00:00:47,270 --> 00:00:49,730
+Use the practice address shown here.
+
+20
+00:00:49,880 --> 00:00:52,970
+Choose ARS if you're asked.
+
+21
+00:00:53,890 --> 00:00:55,680
+Tab out of the address.
+
+22
+00:00:55,790 --> 00:00:57,120
+Check for errors,
+
+23
+00:00:57,120 --> 00:00:59,870
+then make up a subject
+and one short line.
+
+24
+00:01:00,280 --> 00:01:02,160
+Check the badge and band again.
+
+25
+00:01:02,290 --> 00:01:05,600
+In practice, press Control and Enter
+together,
+
+26
+00:01:05,730 --> 00:01:06,930
+just once.
+
+27
+00:01:07,040 --> 00:01:08,340
+Read the help line.
+
+28
+00:01:08,530 --> 00:01:11,590
+“Not sent. Practice traffic is on.”
+
+29
+00:01:11,680 --> 00:01:12,990
+That's what we want.
+
+30
+00:01:13,090 --> 00:01:15,270
+Any other result? Stop.
+
+31
+00:01:15,670 --> 00:01:17,700
+If a send question appears,
+
+32
+00:01:17,740 --> 00:01:19,730
+press N to decline it.
+
+33
+00:01:21,800 --> 00:01:24,480
+On a pass, press Escape twice.
+
+34
+00:01:24,780 --> 00:01:26,210
+Only confirm the question
+
+35
+00:01:26,210 --> 00:01:27,970
+about dropping what you typed.
+
+36
+00:01:28,240 --> 00:01:29,680
+Leave practice on.
+
+37
+00:01:29,730 --> 00:01:33,080
+Restart the computer
+and reopen the local screen.
+
+38
+00:01:33,680 --> 00:01:35,720
+The badge should be gone,
+
+39
+00:01:35,840 --> 00:01:38,400
+and radio silence should still be on.
+
+40
+00:01:39,240 --> 00:01:40,910
+Open Practice traffic again.
+
+41
+00:01:41,070 --> 00:01:42,370
+Check for OFF.
+
+42
+00:01:42,490 --> 00:01:44,730
+Then enter practice just as before.
+
+43
+00:01:44,910 --> 00:01:47,250
+Check the band. Press T.
+
+44
+00:01:47,580 --> 00:01:50,800
+This time, confirm only if
+the question says,
+
+45
+00:01:50,890 --> 00:01:52,770
+“Leave Practice traffic?”
+
+46
+00:01:53,320 --> 00:01:56,060
+The row says OFF. The badge is gone.
+
+47
+00:01:56,120 --> 00:01:58,610
+The screen name on the left can stay.

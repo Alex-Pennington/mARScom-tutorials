@@ -1,0 +1,38 @@
+;FFMETADATA1
+title=Your First Five Minutes
+comment=Independent GhostNet technical preview | Candidate 11 | Internal review
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=12000
+title=Start
+[CHAPTER]
+TIMEBASE=1/1000
+START=12000
+END=20000
+title=Station setup
+[CHAPTER]
+TIMEBASE=1/1000
+START=20000
+END=41000
+title=Enter practice
+[CHAPTER]
+TIMEBASE=1/1000
+START=41000
+END=60000
+title=Compose
+[CHAPTER]
+TIMEBASE=1/1000
+START=60000
+END=80000
+title=Local check
+[CHAPTER]
+TIMEBASE=1/1000
+START=80000
+END=99000
+title=Restart
+[CHAPTER]
+TIMEBASE=1/1000
+START=99000
+END=120000
+title=Leave practice

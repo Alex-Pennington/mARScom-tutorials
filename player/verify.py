@@ -30,6 +30,8 @@ def run(browser, root):
         page.wait_for_function("transcript.length > 0")
         assert page.evaluate("video.textTracks[0].mode") == "showing"
         assert page.evaluate("video.duration") == movie["duration"]
+        assert page.title() == f"{movie['title']} · {movie['series']}"
+        assert page.locator("#context").inner_text() == (movie.get("context") or movie["series"])
         assert page.locator("#full-film").get_attribute("href") == movie["mp4"]
         assert page.locator("#english").get_attribute("href") == movie["captions"]
         assert page.locator("#list button").count() == len(movie["chapters"])
@@ -76,9 +78,14 @@ def run(browser, root):
     page.goto(root + "embed.html")
     frame = page.frame_locator("iframe")
     frame.locator("#watch").wait_for()
+    version = frame.locator("#version")
+    assert version.inner_text() == (videos[0].get("context") or videos[0]["series"])
     for width in [1440, 1160, 1024, 920, 880, 768, 635, 610, 480, 390, 360, 320]:
         page.set_viewport_size({"width": width, "height": 980})
         page.wait_for_timeout(75)
+        assert version.is_visible(), width
+        assert version.evaluate("""e => e.scrollWidth <= e.clientWidth &&
+            e.scrollHeight <= e.clientHeight && e.clientHeight <= 3 * parseFloat(getComputedStyle(e).fontSize)"""), width
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
         assert frame.locator("body").evaluate("""e => document.documentElement.scrollWidth <= innerWidth
             && document.documentElement.scrollHeight <= innerHeight + 1

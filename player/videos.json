@@ -2,31 +2,31 @@
   {
     "id": "meet",
     "title": "Meet mARScom",
-    "series": "GhostNet preview",
-    "context": "Candidate 11 · No radio connected",
+    "series": "mARScom tutorials",
+    "context": "Test version · candidate 11 screens",
     "topic": "Overview",
     "summary": "Tour the station screen and see how practice mode keeps an invented message off the air.",
-    "mp4": "prototypes/ghostnet/meet/review/Meet-mARScom.mp4",
+    "mp4": "prototypes/videos/meet/review/Meet-mARScom.mp4",
     "art": "station"
   },
   {
     "id": "first-five",
     "title": "Your First Five Minutes",
-    "series": "GhostNet preview",
-    "context": "Candidate 11 · No radio connected",
+    "series": "mARScom tutorials",
+    "context": "Test version · candidate 11 screens",
     "topic": "Walkthrough",
-    "summary": "Enter practice, write a message and check the local refusal. The demo restarts the application core. The guide calls for a full computer restart.",
-    "mp4": "prototypes/ghostnet/first-five/review/Your-First-Five-Minutes.mp4",
+    "summary": "In practice, a refusal to send is a pass. The demo restarts the application core. The guide calls for a full computer restart.",
+    "mp4": "prototypes/videos/first-five/review/Your-First-Five-Minutes.mp4",
     "art": "keys"
   },
   {
     "id": "alpha",
     "title": "Become an Alpha Tester",
-    "series": "GhostNet preview",
-    "context": "Candidate 11 · No radio connected",
+    "series": "mARScom tutorials",
+    "context": "Test version · candidate 11 screens",
     "topic": "Tester guide",
-    "summary": "Find out what equipment you’ll need and how to report the first unexpected result. Wait for an invitation before testing.",
-    "mp4": "prototypes/ghostnet/alpha/review/Become-an-Alpha-Tester.mp4",
+    "summary": "Check both version numbers in your guide and report the first difference. Leave out real call signs and real addresses. Wait for an invitation before testing.",
+    "mp4": "prototypes/videos/alpha/review/Become-an-Alpha-Tester.mp4",
     "art": "tester"
   }
 ]

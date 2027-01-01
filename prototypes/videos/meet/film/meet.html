@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Meet mARScom · Test version · candidate 11 screens</title>
+<link rel="stylesheet" href="t02.css">
+<style>
+@font-face{font-family:barlow;src:url(type/barlow-700.woff2);font-weight:700}
+@font-face{font-family:ibm-plex-sans;src:url(type/ibm-plex-sans-400.woff2)}
+@font-face{font-family:ibm-plex-sans;src:url(type/ibm-plex-sans-600.woff2);font-weight:600}
+@font-face{font-family:mono;src:url(type/mono-400.woff2)}
+@font-face{font-family:mono;src:url(type/mono-700.woff2);font-weight:700}
+:root{--g:21px}
+body.film{width:1440px;height:810px;min-height:0;overflow:hidden;zoom:1.3333333333}
+.film .wrap{width:1310px}
+.film .masthead{height:61px}
+.film h1{font-size:39px}
+.film .heading{margin:17px 0 20px}
+.film .heading .edition{color:#c2cdca;font:400 14px var(--mono);letter-spacing:.8px}
+.edition i{margin:0 8px;color:#768887;font-style:normal}
+.strip .take{font:400 11px var(--mono);letter-spacing:1px;color:#c9d2d3;text-transform:uppercase}
+.film .lessonCopy p{font-size:18.7px;line-height:1.43}
+.film .lessonCopy{padding:21px 23px}
+.film .lessonCopy h2{font-size:27px}
+.film #steps button{font-size:15.8px}
+#tap span{font-size:31px}
+#view{background:#050e0a}
+#graphic{position:absolute;inset:0;background:radial-gradient(ellipse at 48% 49%,#123026,#05110e 73%);overflow:hidden}
+#graphic:before{content:"";position:absolute;inset:0;background:linear-gradient(#91feca0b 1px,transparent 1px),linear-gradient(90deg,#91feca0b 1px,transparent 1px);background-size:30px 30px}
+.art{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.eyebrow{font:700 15px var(--mono);text-transform:uppercase;letter-spacing:2.8px;color:#8ee9ae}
+.art h2{font:700 47px/1.12 barlow;letter-spacing:-.65px;margin:0 0 20px;color:#fffbec}
+#stack{display:flex;width:84%;justify-content:space-between;align-items:center;margin:18px 0 13px}
+.layer{height:168px;width:31%;border-radius:10px;background:#10281f;border:1.5px solid #416f59;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:17px;font:700 23px barlow}
+.layer svg{width:132px;height:77px;stroke:#84eea8;stroke-width:2.5}
+.layer.live{border-color:#ffc252;color:#ffd27b;background:#213325}
+.layer.live svg{stroke:#ffc252}
+#bridge{width:55%;height:36px;border:2px solid #619a7b;border-top:none;position:relative;margin:1px 0 22px}
+#bridge:after{content:'';position:absolute;left:50%;width:2px;top:0;bottom:-22px;background:#619a7b}
+#linux{font:600 21px ibm-plex-sans;color:#eff9ef;border:1px solid #85a590;padding:10px 40px;border-radius:7px;background:#173029;display:flex;align-items:center;gap:15px}
+#linux svg{width:31px;height:31px;stroke:#93e4aa}
+#report{align-items:flex-start;padding:0 70px}
+#report h2{margin:15px 0 30px;font-size:44px}
+.detail{display:flex;gap:24px;align-items:center;border-top:1px solid #39544a;padding:17px 0;width:100%;font:400 21px ibm-plex-sans;color:#f3f5ed}
+.detail strong{color:#ffcc6c;font:700 15px var(--mono);width:145px;letter-spacing:.7px}
+.detail b{font-weight:600;color:#90e8ad}
+#reveal{position:absolute;left:17%;top:23.6%;width:44%;height:4%;background:#050b07;transform-origin:100% 0}
+#pulse{position:absolute;height:3%;width:.68%;background:#77ec8a;top:23.75%}
+#titleLine{font-size:16px;color:#bdc8c7;letter-spacing:.7px}
+#spot{box-shadow:0 0 0 200vw rgba(0,6,8,.26),0 0 10px #ffb63477}
+#stampState{letter-spacing:.4px;font:700 16px mono;color:#ffcd74}
+.film .heading .edition{font:600 19px ibm-plex-sans;color:#a0edbe;letter-spacing:.1px}
+.film .lessonCopy kbd{font-size:16px}
+</style>
+<body class="film">
+<header><div class="wrap masthead"><div class="branding"><svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="3.5" fill="currentColor" stroke="none"/><path d="m17 20-5 17m11-17 5 17M14 31h12l-9-7h6l-9 7M12 7a11 11 0 0 0 0 16M28 7a11 11 0 0 1 0 16M7 2a18 18 0 0 0 0 26M33 2a18 18 0 0 1 0 26" stroke-width="2.6"/></svg><strong>mARScom</strong><span>tutorials</span></div>
+<span class="filmOnly"><b id="stampState">Test version · candidate 11 screens</b> &nbsp; / &nbsp; NO RADIO CONNECTED</span></div></header>
+<main class="wrap">
+<div class="heading"><h1><span>INTRO</span><b>Meet mARScom</b></h1><div class="edition">No-radio practice · No delivery expected</div></div>
+<div id="stage">
+<section class="monitor"><div class="strip"><span><i></i><b id="mode">Station display</b></span><div class="vent"></div><div class="take" id="info"></div></div>
+<div id="view"><div id="camera"><div id="screens"></div><div id="reveal" hidden></div><div id="pulse" hidden></div><div id="spot"></div></div>
+<div id="graphic">
+<section class="art" id="overview">
+<div class="eyebrow">mARScom</div>
+<h2 style="margin-top:13px">An HF station on one computer</h2>
+<div id="stack">
+<div class="layer"><svg viewBox="0 0 140 80"><path id="signal"/><path opacity=".5" d="M5 40H135"/></svg>Software modem</div>
+<div class="layer"><svg viewBox="0 0 140 80"><circle cx="29" cy="40" r="6"/><circle cx="111" cy="40" r="6"/><path d="M40 26q14 14 0 28m8-36q22 22 0 44m52-36q-14 14 0 28m-8-36q-22 22 0 44M63 40h14m-6-6 6 6-6 6"/></svg>Automatic link setup</div>
+<div class="layer"><svg viewBox="0 0 140 80"><rect x="30" y="15" width="80" height="50" rx="5"/><path d="m33 19 37 26 37-26M33 62l25-24m49 24L82 38"/></svg>Messaging</div>
+</div>
+<div id="bridge"></div><div id="linux"><svg viewBox="0 0 28 28"><rect x="2" y="4" width="24" height="16" rx="2"/><path d="M14 20v5m-6 0h12M6 9l3 3-3 3m6 0h5"/></svg>Linux</div>
+</section>
+<section class="art" id="report"><div class="eyebrow">mARScom tutorials &nbsp; / &nbsp; Private report</div>
+<h2>Where did your screen differ?</h2>
+<div class="detail"><strong>CHECK</strong><span>P5 &nbsp;·&nbsp; An invented message in Practice traffic</span></div>
+<div class="detail"><strong>EXPECTED</strong><span><b>not sent: Practice traffic is on</b></span></div>
+<div class="detail"><strong>IF DIFFERENT</strong><span>Stop and record the first difference privately.</span></div>
+<div class="detail"><strong>LEAVE OUT</strong><span>Personal details, real calls and message text.</span></div>
+</section></div>
+<div id="tap"><span></span></div>
+</div></section>
+<aside class="paper"><div class="illustration"><div class="stamp" id="count"></div><div class="sound"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="portrait"><img id="point" src="point.jpg"><img id="done" src="done.jpg" hidden></div></div>
+<div class="lessonCopy"><h2 id="stepTitle"></h2><p id="text"></p></div></aside>
+</div>
+<section class="transport"><div class="chapters"><div id="steps"></div></div></section></main>
+<script src="motion.js"></script></body></html>

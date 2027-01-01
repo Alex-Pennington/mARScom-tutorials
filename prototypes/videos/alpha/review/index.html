@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Become an Alpha Tester · Test version · candidate 11 screens</title>
+<style>
+@font-face{font-family:barlow;src:url(barlow-700.woff2);font-weight:700}
+@font-face{font-family:mono;src:url(mono-400.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#0d1315;color:#f5f2e9;font:15px system-ui,sans-serif}
+main{width:min(96vw,1450px,max(840px,calc((100svh - 130px)*1.7778)));margin:auto;padding:14px 0}
+video{display:block;width:100%;aspect-ratio:16/9;box-shadow:0 12px 42px #0009;border-radius:10px;outline:1px solid #374145;background:#101719}
+nav,footer{display:flex;align-items:center;gap:5px}
+nav{margin:17px 0 12px}button{flex:1;text-align:left;padding:7px 7px;border:none;color:#c3ced1;background:transparent;border-top:3px solid #3d4e55;cursor:pointer;font:700 clamp(14px,1.3vw,18px) barlow;white-space:nowrap}
+button small{display:block;font:11px mono;color:#92a5aa;margin-bottom:3px}
+button:disabled{opacity:.5;cursor:wait}button:hover{background:#283337}button[aria-current=true]{color:#ffc252;border-color:#ffc252}button[aria-current=true] small{color:#ffc252}
+footer{font:12px mono;color:#aab7b9;justify-content:space-between;padding:0 6px}
+a{color:#ffc252;text-underline-offset:3px}
+@media(max-width:780px){main{padding-top:6vw}nav{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:20px 0}button{padding-block:10px}footer{align-items:start;flex-direction:column;gap:10px;line-height:1.7}}
+</style>
+<main>
+<video controls playsinline preload="metadata" poster="poster.jpg" aria-label="Become an Alpha Tester"><track kind="captions" label="English" src="english.vtt" srclang="en"></video>
+<nav aria-label="Jump to chapter"></nav>
+<footer><span id="notice">Loading Become an Alpha Tester…</span><a href="Become-an-Alpha-Tester.mp4" download>Download MP4</a></footer>
+</main>
+<script>
+const v=document.querySelector('video'),nav=document.querySelector('nav');
+const times=[0, 12.8, 23, 34, 50.45, 63.5, 74.7]
+const tabs=["Who can help", "Prepare", "Version check", "The test", "When to stop", "Mark results", "Private report"].map((name,i)=>{
+ const b=document.createElement('button'),at=Math.round(times[i]);
+ b.innerHTML='<small>'+Math.floor(at/60)+':'+String(at%60).padStart(2,'0')+'</small>'+name;
+ b.addEventListener('click',async()=>{v.currentTime=times[i];await v.play()});nav.append(b);return b
+})
+function current(){const i=times.findLastIndex(t=>t<=v.currentTime+.004);tabs.forEach((b,k)=>b.setAttribute('aria-current',String(i===k)))}
+v.ontimeupdate=current;current()
+const note=document.querySelector('#notice')
+tabs.forEach(b=>b.disabled=true)
+v.addEventListener('loadedmetadata',()=>{
+  tabs.forEach(b=>b.disabled=false)
+  note.textContent='mARScom tutorials · Test version · candidate 11 screens'
+})
+v.addEventListener('error',()=>note.textContent='If playback is unavailable, download the MP4 to watch.')
+async function loadVideo(){
+ try{
+  const response=await fetch('Become-an-Alpha-Tester.mp4')
+  if(!response.ok) throw new Error('Unavailable')
+  if(response.headers.get('Accept-Ranges')==='bytes'){
+   v.src='Become-an-Alpha-Tester.mp4'
+   return
+  }
+  const size=Number(response.headers.get('Content-Length'))
+  if(!size||!response.body){v.src=URL.createObjectURL(await response.blob());return}
+  const reader=response.body.getReader(),chunks=[]
+  let length=0
+  for(;;){
+   const {done,value}=await reader.read()
+   if(done)break
+   chunks.push(value)
+   length+=value.byteLength
+   note.textContent='Loading Become an Alpha Tester · '+Math.floor(length*100/size)+'%'
+  }
+  v.src=URL.createObjectURL(new Blob(chunks,{type:'video/mp4'}))
+ }catch(e){v.src='Become-an-Alpha-Tester.mp4'}
+}
+loadVideo()
+</script></html>

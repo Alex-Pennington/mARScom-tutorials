@@ -1,0 +1,38 @@
+;FFMETADATA1
+title=Become an Alpha Tester
+comment=mARScom tutorials | Test version · candidate 11 screens | No radio connected
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=12800
+title=Who can help
+[CHAPTER]
+TIMEBASE=1/1000
+START=12800
+END=23000
+title=Prepare
+[CHAPTER]
+TIMEBASE=1/1000
+START=23000
+END=34000
+title=Version check
+[CHAPTER]
+TIMEBASE=1/1000
+START=34000
+END=50450
+title=The test
+[CHAPTER]
+TIMEBASE=1/1000
+START=50450
+END=63500
+title=When to stop
+[CHAPTER]
+TIMEBASE=1/1000
+START=63500
+END=74700
+title=Mark results
+[CHAPTER]
+TIMEBASE=1/1000
+START=74700
+END=90000
+title=Private report

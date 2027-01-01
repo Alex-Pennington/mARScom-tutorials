@@ -27,10 +27,12 @@ that {key:confirm.yes} again.
 in the queue before they ask. If you answer {key:confirm.no}, nothing is sent
 and the message is not deleted: it stays here, ready, and waits for your
 {key:confirm.yes}. One that was held is held again. To stop it, cancel it.
+If a standing grant is on, a message that an automatic mode sent can go
+before your {key:confirm.yes}. The question says so.
 
-{key:msg-outbox.hold} holds a queued message at once, with no question.
-{key:msg-outbox.release} asks, then puts a held one back in the queue. If the
-station could not release it now, it does not hold it, and says why.
+{key:msg-outbox.hold} holds a queued message at once, with no question. If the
+station could not release it now, {key:msg-outbox.hold} does not hold it, and says why.
+{key:msg-outbox.release} puts a held one back in the queue, then asks.
 
 While radio silence (EMCON) is on, the screen says so and nothing goes.
 

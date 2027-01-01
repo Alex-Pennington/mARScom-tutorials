@@ -51,9 +51,9 @@
       "ste_sha256": "4838cf2e89e0c71cecbab4fb949d062657a7c7a3d8579600d472495b8edb44db"
     },
     "EMCON": {
-      "en_sha256": "919c27583dc505a9faa1f5ab5e7c9f4bb93c7d2be939eaa25531d109e966e0c4",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud and two reviewer agents of the same session) wrote the changed STE text and read it against the English; no independent review; Alex has not read it",
-      "ste_sha256": "8e36b092e539e544b2f17af1369954c5c7b5a89308186b6ff419b7b3b16b1e5a"
+      "en_sha256": "881ccea8a85a2b5e50d20e1582866b3eaff0244971c415f099b52edb085b5bd6",
+      "reviewer": "agent (integration lead, session 01CV2JSvYy73mUnUiEaaQgY9) wrote the text for candidate 12; code-mARScom-tutorials-1230-0837-cloud copied it from the comment on pull request 7 and from merged Apps; no person has read it",
+      "ste_sha256": "8179ca59460a4153ad2f3c8c46b26a4aa2f5a7ad430e1edeac55c0c3a808205a"
     },
     "FIRST-RUN": {
       "en_sha256": "6c4a5a0afbec13a2ce4f0cedb3631c62ddf41978b3ae852e88e7ef6e105906b2",
@@ -106,9 +106,9 @@
       "ste_sha256": "9d1b5d388fafb8f2e3795c58224275e6f0164a9257d7944173bca0f9393e2730"
     },
     "GW-STEPS": {
-      "en_sha256": "831ed28e5919d21bbe4c220accc3f85de432676dac252deca1f1a0fde6703e0f",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud) wrote the added STE text and checked it against the English; no independent review",
-      "ste_sha256": "b5731fa3862c51e702830feae459c9e668ada38b025faa369a3a09e689d58147"
+      "en_sha256": "79118f260ac8c41be001a8369e1ed438499168302b68f6610cf3fee80bf7c5cd",
+      "reviewer": "agent (integration lead, session 01CV2JSvYy73mUnUiEaaQgY9) wrote the text for candidate 12; code-mARScom-tutorials-1230-0837-cloud copied it from the comment on pull request 7 and from merged Apps; no person has read it",
+      "ste_sha256": "fc4f4d5d6794cd42f64aad67c3df844b189d3306bc438730c8c76b7864f235af"
     },
     "HEALTH": {
       "en_sha256": "a2ad1ed8d167b40fdd91ad3be30726551b03b237992b8f30d8e24f7ddf7ef49a",
@@ -161,9 +161,9 @@
       "ste_sha256": "9c5a4a9be23a3c4c744de069d243e65a443535fa797dfb5f9723486be17522ac"
     },
     "MSG-OUTBOX": {
-      "en_sha256": "dbd23d47538bac15230af60e45a7fb7562f56a56aa69d73b85f16ddbf6d4fb2b",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud and two reviewer agents of the same session) wrote the changed STE text and read it against the English; no independent review; Alex has not read it",
-      "ste_sha256": "c0bd2deef7263c3425ca243db5afb81b8a9b6d7ec5f4ecaace133732644279df"
+      "en_sha256": "4817e9cf6c32be05bb47c069996c94f737520ada03ac48887a909939e0bd8fc6",
+      "reviewer": "agent (integration lead, session 01CV2JSvYy73mUnUiEaaQgY9) wrote the text for candidate 12; code-mARScom-tutorials-1230-0837-cloud copied it from the comment on pull request 7 and from merged Apps; no person has read it",
+      "ste_sha256": "272f07e6aea3755194c3137f3ce093cfc1a6c7bc37fd6925322ff5fa470b963c"
     },
     "MSG-PENDING": {
       "en_sha256": "7ab4dbd4f599e5899785b14c3887afce1f2372c094c2607630bacb1772e4d4d8",
@@ -206,9 +206,9 @@
       "ste_sha256": "ba9f735543e1a5af4ab018324d87febb3c3c3aab1bc6ff735b90715e8e9fd365"
     },
     "RESENDS": {
-      "en_sha256": "ade8295b89f2fd284dc8e05994f168479870916405fad7946292375d264b757d",
-      "reviewer": "agent (code-mARScom-tutorials-1230-0837-cloud and two reviewer agents of the same session) wrote the changed STE text and read it against the English; no independent review; Alex has not read it",
-      "ste_sha256": "0ae28a45b104807a7ca16fe1017c35dae40db053b4ac0e1b5b47014c8b1ddce7"
+      "en_sha256": "cba800f8a9c7ee6de1401d33fbc64411fb9527c594cbb18071c2b830a3c66157",
+      "reviewer": "agent (integration lead, session 01CV2JSvYy73mUnUiEaaQgY9) wrote the text for candidate 12; code-mARScom-tutorials-1230-0837-cloud copied it from the comment on pull request 7 and from merged Apps; no person has read it",
+      "ste_sha256": "e897f2d05525370a9a364d5164766934cda62ff34acdab9b7e103d76b5cbe6ae"
     },
     "RX-LOG": {
       "en_sha256": "08700c4e8af2d16ce1ddf79cf24a1dc276a524dde56b00bb25504e223211a1cd",

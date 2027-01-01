@@ -1,12 +1,14 @@
 # mARScom tutorial player
 
-**Internal review.** The GitHub Pages build and the example below are for review. A push to the feature branch does not publish the player. The example URL is the proposed Pages address after approval.
+[Open the live player](https://alex-pennington.github.io/mARScom-tutorials/) · [Check the iframe at three widths](https://alex-pennington.github.io/mARScom-tutorials/embed.html) · [Open the embed directly](https://alex-pennington.github.io/mARScom-tutorials/?embed=1)
+
+GitHub Pages serves the root of the `gh-pages` branch. The three videos show the candidate 11 no-radio exercise and retain their internal review labels. Keep that context when introducing the player.
 
 The player follows the [demonstrations iframe](https://marscom.app/demonstrations). One iframe includes the playlist, chapter navigation, timed English transcript, captions, playback controls and downloads. It starts paused. Selecting a film or a chapter starts playback. The host does not need JavaScript or copies of the videos.
 
 ![Tutorial player in a demonstration-sized frame with the technician, playlist and chapter list](player/preview.png)
 
-## For the website agent after review
+## For the website agent
 
 Add the tutorials path to the **existing** frame-src directive on the page that embeds the player. Keep the recordings entry and any other sources already allowed. The policy observed on the demonstrations page allows the recordings path alone.
 
@@ -14,7 +16,7 @@ Add the tutorials path to the **existing** frame-src directive on the page that 
 frame-src https://alex-pennington.github.io/mARScom-recordings/ https://alex-pennington.github.io/mARScom-tutorials/;
 ```
 
-Keep the other directives and the host’s framing protections intact. Confirm the final Pages address before using this markup. Reuse the existing player class and the standalone fallback link.
+Keep the other directives and the host’s framing protections intact. Reuse the existing player class and the standalone fallback link.
 
 ```html
 <iframe id="player" class="marscom-player"
@@ -60,7 +62,7 @@ python3 -m http.server 4244 --bind 127.0.0.1 --directory .t/pages
 
 With Chromium and Python Playwright available, run `python3 player/verify.py http://127.0.0.1:4244/` from a second terminal. It checks chapter starts, caption loading, transcript search, sharing, playback and frame sizing. With the player focused, press Space or K to play and pause, M to mute, C for captions, F for fullscreen and the arrow keys to move five seconds.
 
-The output directory is disposable. Publish **only its contents** at the root of this repository’s GitHub Pages site after release approval. All assets are relative and served from one origin. A host with byte ranges can stream the selected file. Simple servers without range support download the chosen MP4 in full before seeking. No MP4 is requested on initial page load.
+For approved updates, publish only the static output at the root of `gh-pages`, including `.nojekyll` and excluding the local `.tutorial-build` marker. Pushing to the source branch does not deploy the player. All assets are relative and served from one origin. A host with byte ranges can stream the selected file. Simple servers without range support download the chosen MP4 in full before seeking. No MP4 is requested on initial page load.
 
 ## Add a video
 

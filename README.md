@@ -124,7 +124,8 @@ It uses the English training walk and runs independently of a station.
 
 The [independent technical preview videos](prototypes/ghostnet/) show candidate 11 in a no-radio exercise for internal review.
 
-The [tutorial player and iframe guide](EMBED.md) covers the GitHub Pages build, a responsive embed example and chapter links.
+[Watch the tutorial playlist](https://alex-pennington.github.io/mARScom-tutorials/) or [preview the responsive iframe](https://alex-pennington.github.io/mARScom-tutorials/embed.html).
+The [integration guide](EMBED.md) covers the GitHub Pages build, iframe markup and chapter links.
 Add future videos to [the catalog](player/videos.json). Each MP4 supplies its own chapter timing.
 
 ## Add a lesson

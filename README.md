@@ -122,7 +122,7 @@ Open any file in `tutorial/build/new-en/` or `tutorial/build/new-ste/` in a Mark
 The [T02 animated prototype](prototypes/T02/) includes an offline interactive player and a captioned video.
 It uses the English training walk and runs independently of a station.
 
-The [independent technical preview videos](prototypes/ghostnet/) show candidate 11 in a no-radio exercise for internal review.
+The [mARScom tutorials](prototypes/videos/) show the test version on candidate 11 screens. Practice uses no radio and no delivery is expected.
 
 [Watch the tutorial playlist](https://alex-pennington.github.io/mARScom-tutorials/) or [preview the responsive iframe](https://alex-pennington.github.io/mARScom-tutorials/embed.html).
 The [integration guide](EMBED.md) covers the GitHub Pages build, iframe markup and chapter links.

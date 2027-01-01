@@ -9,7 +9,7 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-ART = ROOT / "prototypes/ghostnet/meet/film"
+ART = ROOT / "prototypes/videos/meet/film"
 ASSETS = ["index.html", "embed.html", "example.css", "site.css", "player.js", "mark.svg"]
 
 

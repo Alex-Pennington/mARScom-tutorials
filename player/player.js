@@ -87,7 +87,7 @@ function choose(index, initialChapter, autoplay) {
   transcript = [];
   const start = item.chapters[initialChapter] || item.chapters[0];
   waitingAt = start.start;
-  document.title = item.title + ' · mARScom tutorials';
+  document.title = item.title + ' · ' + item.series;
   video.setAttribute('aria-label', item.title);
   byId('poster').hidden = false;
   byId('problem').hidden = true;
@@ -101,7 +101,7 @@ function choose(index, initialChapter, autoplay) {
   byId('runtime').textContent = clock(Math.round(waitingAt || item.duration));
   byId('total').textContent = clock(item.duration);
   byId('description').textContent = item.summary;
-  byId('context').textContent = item.context || item.series;
+  byId('context').textContent = byId('version').textContent = item.context || item.series;
   byId('current-title').textContent = item.title;
   byId('full-film').href = byId('fallback').href = item.mp4;
   byId('full-film').lastChild.textContent = 'MP4 · ' + item.mb + ' MB';
@@ -456,7 +456,7 @@ function links() {
   const selection = 'video=' + item.id + start;
   byId('url').value = base + '?' + selection;
   const embed = base + '?embed=1&amp;' + selection.replace('&', '&amp;');
-  byId('snippet').value = '<iframe id="player" class="marscom-player" src="' + embed + '" title="mARScom operator tutorials" width="100%" height="760" loading="lazy" allow="fullscreen; clipboard-write" allowfullscreen></iframe>';
+  byId('snippet').value = '<iframe id="player" class="marscom-player" src="' + embed + '" title="mARScom tutorials" width="100%" height="760" loading="lazy" allow="fullscreen; clipboard-write" allowfullscreen></iframe>';
   byId('notice').textContent = '';
 }
 byId('open-share').onclick = () => {

@@ -2,7 +2,7 @@
 
 [Open the live player](https://alex-pennington.github.io/mARScom-tutorials/) · [Check the iframe at three widths](https://alex-pennington.github.io/mARScom-tutorials/embed.html) · [Open the embed directly](https://alex-pennington.github.io/mARScom-tutorials/?embed=1)
 
-GitHub Pages serves the root of the `gh-pages` branch. The three videos show the candidate 11 no-radio exercise and retain their internal review labels. Keep that context when introducing the player.
+GitHub Pages serves the root of the `gh-pages` branch. This draft labels the films “Test version · candidate 11 screens”. Practice uses no radio and no delivery is expected. The public links above continue to serve the previous build until the reviewed changes are published.
 
 The player follows the [demonstrations iframe](https://marscom.app/demonstrations). One iframe includes the playlist, chapter navigation, timed English transcript, captions, playback controls and downloads. It starts paused. Selecting a film or a chapter starts playback. The host does not need JavaScript or copies of the videos.
 
@@ -21,7 +21,7 @@ Keep the other directives and the host’s framing protections intact. Reuse the
 ```html
 <iframe id="player" class="marscom-player"
   src="https://alex-pennington.github.io/mARScom-tutorials/?embed=1"
-  title="mARScom operator tutorials" width="100%" height="760"
+  title="mARScom tutorials" width="100%" height="760"
   loading="lazy" allow="fullscreen; clipboard-write" allowfullscreen></iframe>
 <p class="after-player">
   <a class="text-link" href="https://alex-pennington.github.io/mARScom-tutorials/">Open the player on its own page</a>
@@ -70,4 +70,4 @@ For approved updates, publish only the static output at the root of `gh-pages`, 
 2. Append an object to [player/videos.json](player/videos.json) following the existing examples. Pick a unique, stable lowercase ID with hyphens between words. The ID determines links. List order determines playback order. The path to the MP4 is relative to the repository root.
 3. Set the title, series, topic and short summary. Use `context` for the candidate and hardware conditions that apply to this film. Pick `station`, `keys` or `tester` for the artwork. Run the build and check the new entry in both views. The iframe URL does not change.
 
-The controls, mark, embed example and interaction patterns are adapted from [mARScom-recordings at d21a02c](https://github.com/Alex-Pennington/mARScom-recordings/tree/d21a02c8bdfbed7e31831829c85e76f1fddcb307). The illustrations and licensed Barlow type come from the existing T02 and GhostNet tutorial assets. The [video notes](prototypes/ghostnet/README.md) cover the independent preview and its limits.
+The controls, mark, embed example and interaction patterns are adapted from [mARScom-recordings at d21a02c](https://github.com/Alex-Pennington/mARScom-recordings/tree/d21a02c8bdfbed7e31831829c85e76f1fddcb307). The illustrations and licensed Barlow type come from the existing T02 and mARScom tutorial assets. The [video notes](prototypes/videos/README.md) describe the practice exercise and its limits.

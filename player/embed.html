@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; frame-src 'self'">
+  <title>Embed preview · mARScom tutorials</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="example.css">
+</head>
+<body>
+  <main>
+    <h1>mARScom tutorials</h1>
+    <a href="./">Open standalone player ↗</a>
+    <fieldset>
+      <legend>Preview width</legend>
+      <label><input type="radio" name="width" checked> Full width</label>
+      <label><input type="radio" id="tablet" name="width"> Tablet</label>
+      <label><input type="radio" id="phone" name="width"> Phone</label>
+    </fieldset>
+    <iframe class="marscom-player" id="player" src="./?embed=1"
+      title="mARScom operator tutorials" width="100%" height="760"
+      loading="lazy" allow="fullscreen; clipboard-write" allowfullscreen></iframe>
+  </main>
+</body>
+</html>

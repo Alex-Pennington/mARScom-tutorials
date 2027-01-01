@@ -1,0 +1,32 @@
+[
+  {
+    "id": "meet",
+    "title": "Meet mARScom",
+    "series": "GhostNet preview",
+    "context": "Candidate 11 · No radio connected",
+    "topic": "Overview",
+    "summary": "Tour the station screen and see how practice mode keeps an invented message off the air.",
+    "mp4": "prototypes/ghostnet/meet/review/Meet-mARScom.mp4",
+    "art": "station"
+  },
+  {
+    "id": "first-five",
+    "title": "Your First Five Minutes",
+    "series": "GhostNet preview",
+    "context": "Candidate 11 · No radio connected",
+    "topic": "Walkthrough",
+    "summary": "Enter practice, write a message and check the local refusal. The demo restarts the application core. The guide calls for a full computer restart.",
+    "mp4": "prototypes/ghostnet/first-five/review/Your-First-Five-Minutes.mp4",
+    "art": "keys"
+  },
+  {
+    "id": "alpha",
+    "title": "Become an Alpha Tester",
+    "series": "GhostNet preview",
+    "context": "Candidate 11 · No radio connected",
+    "topic": "Tester guide",
+    "summary": "Find out what equipment you’ll need and how to report the first unexpected result. Wait for an invitation before testing.",
+    "mp4": "prototypes/ghostnet/alpha/review/Become-an-Alpha-Tester.mp4",
+    "art": "tester"
+  }
+]

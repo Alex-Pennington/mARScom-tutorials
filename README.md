@@ -124,6 +124,9 @@ It uses the English training walk and runs independently of a station.
 
 The [independent technical preview videos](prototypes/ghostnet/) show candidate 11 in a no-radio exercise for internal review.
 
+The [tutorial player and iframe guide](EMBED.md) covers the GitHub Pages build, a responsive embed example and chapter links.
+Add future videos to [the catalog](player/videos.json). Each MP4 supplies its own chapter timing.
+
 ## Add a lesson
 
 1. Import or write the walk: `python3 -I tools/tutorials.py import-walk <task> --ids <names>` (names one step each; `--hint N=table.action` settles a key bound twice).

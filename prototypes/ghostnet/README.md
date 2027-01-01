@@ -8,6 +8,8 @@ Internal review drafts for the independent GhostNet evaluation. These films show
 | [Your First Five Minutes](first-five/) | 2:00 | [MP4](first-five/review/Your-First-Five-Minutes.mp4) · [English captions](first-five/english.srt) |
 | [Become an Alpha Tester](alpha/) | 1:30 | [MP4](alpha/review/Become-an-Alpha-Tester.mp4) · [English captions](alpha/english.srt) |
 
+For a single player with all three videos, see the [tutorial player and iframe guide](../../EMBED.md).
+
 Download the MP4 using **Download raw file** on GitHub. Alternatively, from this folder run `python3 -m http.server 4244 --bind 127.0.0.1` and open [the Meet mARScom player](http://127.0.0.1:4244/meet/review/), [the practice walkthrough](http://127.0.0.1:4244/first-five/review/) or [the tester orientation](http://127.0.0.1:4244/alpha/review/). The video, narration, chapters and captions need no connection to a station.
 
 These cuts stay separate from the [T02 prototype](../T02/), which shows candidate 10. No footage or audio from a live station is used.

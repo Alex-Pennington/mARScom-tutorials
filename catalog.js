@@ -2,8 +2,8 @@ const videos = [
   {
     "id": "meet",
     "title": "Meet mARScom",
-    "series": "GhostNet preview",
-    "context": "Candidate 11 \u00b7 No radio connected",
+    "series": "mARScom tutorials",
+    "context": "Test version \u00b7 candidate 11 screens",
     "topic": "Overview",
     "summary": "Tour the station screen and see how practice mode keeps an invented message off the air.",
     "mp4": "media/meet/Meet-mARScom.mp4",
@@ -39,16 +39,16 @@ const videos = [
         "name": "Your report"
       }
     ],
-    "mb": 32.1,
+    "mb": 32.4,
     "captions": "media/meet/english.vtt"
   },
   {
     "id": "first-five",
     "title": "Your First Five Minutes",
-    "series": "GhostNet preview",
-    "context": "Candidate 11 \u00b7 No radio connected",
+    "series": "mARScom tutorials",
+    "context": "Test version \u00b7 candidate 11 screens",
     "topic": "Walkthrough",
-    "summary": "Enter practice, write a message and check the local refusal. The demo restarts the application core. The guide calls for a full computer restart.",
+    "summary": "In practice, a refusal to send is a pass. The demo restarts the application core. The guide calls for a full computer restart.",
     "mp4": "media/first-five/Your-First-Five-Minutes.mp4",
     "art": "keys",
     "duration": 120.0,
@@ -82,16 +82,16 @@ const videos = [
         "name": "Leave practice"
       }
     ],
-    "mb": 39.5,
+    "mb": 40.0,
     "captions": "media/first-five/english.vtt"
   },
   {
     "id": "alpha",
     "title": "Become an Alpha Tester",
-    "series": "GhostNet preview",
-    "context": "Candidate 11 \u00b7 No radio connected",
+    "series": "mARScom tutorials",
+    "context": "Test version \u00b7 candidate 11 screens",
     "topic": "Tester guide",
-    "summary": "Find out what equipment you\u2019ll need and how to report the first unexpected result. Wait for an invitation before testing.",
+    "summary": "Check both version numbers in your guide and report the first difference. Leave out real call signs and real addresses. Wait for an invitation before testing.",
     "mp4": "media/alpha/Become-an-Alpha-Tester.mp4",
     "art": "tester",
     "duration": 90.0,
@@ -125,7 +125,7 @@ const videos = [
         "name": "Private report"
       }
     ],
-    "mb": 24.1,
+    "mb": 24.4,
     "captions": "media/alpha/english.vtt"
   }
 ];

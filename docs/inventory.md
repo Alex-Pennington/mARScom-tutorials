@@ -3,7 +3,10 @@
 Read-only sources, read with `git show`/`git archive`. Nothing was written to any source. Owner is who keeps the file after the move
 (Tutorials, Web, Apps, Contracts, or Station for deployment and harness wiring). "Not carried" means left behind on purpose.
 
-Pinned inputs (suite pins at mARScom `47f581d05e16`): mARScom-web `c791693434a0`, mARScom-apps `e352b6995d94`, mARScom-contracts `498c5256d43d`.
+The [guide verification handoff](guide-proof.md) gives the current inputs, owners and results. The tables below preserve
+the migration baseline, including its old gaps and the comparison to the archived screen pin.
+
+Historical inputs (suite pins at mARScom `47f581d05e16`): mARScom-web `c791693434a0`, mARScom-apps `e352b6995d94`, mARScom-contracts `498c5256d43d`.
 
 ## Headline numbers
 

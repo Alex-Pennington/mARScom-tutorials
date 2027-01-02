@@ -88,6 +88,11 @@ class Tree(unittest.TestCase):
         w(root / "tutorial/lessons/T07.en.md", self.en)
         w(root / "tutorial/lessons/T07.ste.md", self.ste)
         self.web, self.apps = web, apps
+        w(web / "src/screens.ts", "{ id: 'MAIN', layer: 'both' }")
+        w(root / "tutorial/binding-reviews.json", {})
+        for cid in ("MAIN", "SETTINGS", "OTHER"):
+            rc, out = self.run_cmd("review", "bindings", cid, "--reviewer", "test agent")
+            self.assertEqual(rc, 0, out)
 
     def run_cmd(self, *args, root=None):
         out, err = io.StringIO(), io.StringIO()
@@ -492,6 +497,62 @@ class TestStale(Tree):
         self.assertEqual(rc, 1)
         self.assertIn("unused known gap", out)
 
+    def test_sheet_label_alone_requires_binding_review(self):
+        self.setup_clean()
+        p = self.web / "sheets/new/radio.json"
+        p.write_text(p.read_text().replace("Radio silence ON", "Silence on"))
+        self.build()
+        rc, out = self.check()
+        self.assertEqual(rc, 1)
+        self.assertIn("radio-SETTINGS.emcon-on (sheets/new/radio.json", out)
+        self.assertNotRegex(out, r"\nMAIN\s+(en|ste)")
+        self.assertIn("review bindings SETTINGS", out)
+        self.assertEqual(self.run_cmd("review", "bindings", "SETTINGS", "--reviewer", "test agent")[0], 0)
+        self.assertEqual(self.check()[0], 0)
+
+    def test_unmapped_screen_and_deleted_action(self):
+        self.setup_clean()
+        w(self.web / "src/screens.ts", "{ id: 'NEW-SCREEN', layer: 'both' }")
+        w(self.web / "src/guide-features.json", [{"pages": ["MAIN"], "table": "main", "actions": []},
+                                                {"pages": ["SETTINGS"], "table": "radio-SETTINGS", "actions": []}])
+        rc, out = self.check()
+        self.assertEqual(rc, 1)
+        self.assertRegex(out, r"NEW-SCREEN\s+en\s+missing")
+        self.assertIn("radio-SETTINGS.emcon-on", out)
+
+    def test_deleting_all_copies_cannot_hide_a_missing_pair(self):
+        self.setup_clean()
+        for base in (self.root / "tutorial/cards", self.apps / "guide", self.web / "src/core/core-guide"):
+            for page in base.rglob("SETTINGS.page"):
+                page.unlink()
+        rc, out = self.check()
+        self.assertEqual(rc, 1)
+        self.assertRegex(out, r"SETTINGS\s+en\s+missing")
+        self.assertRegex(out, r"SETTINGS\s+ste\s+missing")
+
+    def test_missing_binding_input_is_an_error(self):
+        self.setup_clean()
+        (self.root / "tutorial/binding-reviews.json").unlink()
+        self.assertEqual(self.check()[0], 2)
+
+    def test_missing_embedded_translation_flags_fallback(self):
+        self.setup_clean()
+        (self.apps / "guide/ste/MAIN.page").unlink()
+        rc, out = self.check()
+        self.assertEqual(rc, 1)
+        self.assertRegex(out, r"MAIN\s+ste\s+missing\s+yes")
+
+    def test_stale_picture_bytes_fail_without_a_key_change(self):
+        self.setup_clean()
+        cap = self.root / "tutorial/captures/T07.settings.new-en.png"
+        cap.parent.mkdir()
+        cap.write_bytes(png())
+        self.assertEqual(self.run_cmd("sidecar", cap.name)[0], 0)
+        cap.write_bytes(png() + b"changed")
+        rc, out = self.check()
+        self.assertEqual(rc, 1)
+        self.assertIn("image bytes", out)
+
     def test_lesson_english_edit_flags_ste_block(self):
         self.setup_clean()
         p = self.root / "tutorial/lessons/T07.en.md"
@@ -539,6 +600,16 @@ class TestStale(Tree):
         rc, out = self.check()
         self.assertEqual(rc, 1)
         self.assertIn("missing", out)
+
+    def test_named_capture_cannot_disappear_with_its_sidecar(self):
+        self.setup_clean()
+        path = self.root / "tutorial/sources.json"
+        cfg = json.loads(path.read_text())
+        cfg["captures"] = ["T07.settings.new-en.png"]
+        w(path, cfg)
+        rc, out = self.check()
+        self.assertEqual(rc, 1)
+        self.assertIn("T07.settings.new-en.png: missing", out)
 
     def test_missing_source_is_an_input_error(self):
         os.environ["TUT_WEB"] = str(self.tmp / "nowhere")

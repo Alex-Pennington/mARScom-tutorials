@@ -15,22 +15,23 @@ This repository teaches. It holds no deployment maps and no station test wiring.
 | `docs/` | The move plan, the design, the [inventory](docs/inventory.md) of mixed material, the [proposal for Contracts](docs/contracts-guide-fields-proposal.md) | hand |
 | `tutorial/cards/` | One editable file per guide card and language: `en/<ID>.page` and `ste/<ID>.page` (47 each). Apps' `guide/` and Web's mirror are generated from them. See [tutorial/cards/README.md](tutorial/cards/README.md) | hand, `tools/tutorials.py review card` writes the STE marker |
 | `tutorial/lessons/` | One English and one Simplified Technical English (STE) file per lesson: `T07.en.md`, `T07.ste.md`. One `## step-name` block per walk step | hand |
-| `tutorial/walks/` | The walk of each lesson: named steps, the key action of each, the words read by tag. Imported once from Web's walk record. Web owns walks and should adopt this form | `tools/tutorials.py import-walk`, then hand |
+| `tutorial/walks/` | The walk of each lesson: named steps, the key action of each, the words read by tag. Web owns named walks. T07 is checked step by step against task e. Other lessons retain their editorial step names | `tools/tutorials.py import-walk`, then hand |
 | `tutorial/records/` | The walk record of each walk and row (`new:en`, `new:ste`): keys, labels and words resolved, with the SHA-256 of every Web file used | generated |
 | `tutorial/build/` | The rendered lessons for each row | generated |
-| `tutorial/captures/` | Pictures and their provenance files (`<lesson>.<step>.<row>.png` and `.json`) | Web's screenshot tool, then `tools/tutorials.py sidecar` |
+| `tutorial/captures/` | Pictures and their provenance files (`<lesson>.<step>.<row>.png` and `.json`) | Playwright on the pinned Web build, then `tools/tutorials.py sidecar` |
 | `tutorial/unsheeted-keys.json` | The keys a card names that no sheet binds, each with the Web file that shows it | hand |
 | `tutorial/sources.json` | The pinned Web, Apps and Contracts revisions and where the cards live | hand, after review |
+| `tutorial/binding-reviews.json` | Each card’s reviewed screen aliases and key, label and help digests in both languages at a specific Web revision | `review bindings` after checking Web |
 | `tutorial/reviews.json` | The review ledger: the digests a reviewer approved for each STE card and STE lesson block | `tools/tutorials.py review` only |
-| `tools/` | `tutorials.py` (the command, including `generate-cards`), `tutlib.py`, `cardlib.py`, `fetch_sources.py`, `card_table.py` | hand |
+| `tools/` | `tutorials.py` (the command, including `generate-cards`), `tutlib.py`, `cardlib.py`, `bindings.py`, `fetch_sources.py`, `card_table.py` | hand |
 | `verification/` | `verify.sh` (the one command), the tests, `known-gaps.json`, `evidence/` | hand |
-| `demos/` | Recorded and appliance demos. Owned by the demo agent. See `demos/README.md` once it lands | demo agent |
+| `demos/` | Recorded and appliance demos. Owned by the demo agent. See the [demo README](https://github.com/Alex-Pennington/mARScom-tutorials/blob/d4a54361c70d628817be9072833cf13eee5bcb97/demos/README.md) | demo agent |
 
 Never edit a generated file. The check compares each one with a fresh generation and fails on any difference.
 
 ## Setup
 
-Python 3 and git. No other dependency. The tools use only the standard library.
+Python 3.10+ and Git for the offline checks. See the [pinned inventory and handoff](docs/guide-proof.md) for the runtime build. The tools use only the standard library.
 
 Place the pinned checkouts. Either run
 
@@ -43,7 +44,7 @@ These checkouts are inputs and are only read.
 
 ## Verify (the one command)
 
-    sh verification/verify.sh          # at the pinned revisions
+    sh verification/verify.sh          # strict checks at the pinned revisions
     sh verification/verify.sh main     # fetches the heads of Web, Apps and Contracts, then reports against them
 
 It runs the tests of the tools, then `tools/tutorials.py check`. The check does these in order:
@@ -52,29 +53,46 @@ It runs the tests of the tools, then `tools/tutorials.py check`. The check does 
 2. Lesson prose is linted: a typed key, a step the walk lacks and a missing tag each fail with the file and step.
 3. Every record and rendered lesson equals a fresh generation from the sheets, language files and prose. A hand-edited or out-of-date
    file fails and names the Web files that changed.
-4. Each picture has a provenance file whose digest equals the current record of its step.
+4. Each required picture and its sidecar exist. The image bytes, Web revision, step name and resolved step digest must match.
 5. The stale-card report: one row per card and language with its screen, status (current, stale or missing), whether the guide would
    answer an STE request with English (fallback), the changed dependency, the owner and the step that corrects it. A card is stale when
    it types a key, names a key no sheet has, differs from what Apps' `guide/` or Web's mirror holds, or when its STE text has no review
-   of the text now rendered. The report counts reviews by a person and by an agent apart.
+   of the text now rendered. Each language is also checked against the reviewed Web revision, aliases, actions, keys, labels and help.
+   The report counts reviews by a person and by an agent apart.
+6. The guide fields remain optional in Contracts. T07 matches the named Web walk in both languages and the 47 pairs have unique mappings.
 
 The report is written to `verification/out/report.txt` and `report.json`. Exit 0: nothing stale or missing. Exit 1: something is, and
-the report names it. Exit 2: an input is missing, so nothing was verified. `verification/known-gaps.json` can waive a named gap; an
-unused waiver fails, and `check --strict` ignores the file. No GitHub job runs any of this: run the command after a change in Web, Apps
-or here.
+the report names it. Exit 2 indicates an unavailable input. The verification command always runs the strict check.
+The lower-level checker retains legacy waiver support only for examining old snapshots.
+
+### Local CI
+
+    python3 -I verification/ci.py --watch
+    python3 -I verification/prove_ci.py
+
+The first command runs `sh verification/verify.sh` on startup and again when local inputs change. Keep it running in a dedicated CI
+checkout that receives source updates. It watches the Tutorials sources, pins, tools and tests, Web screens, sheets, words, walks
+and mirror, Apps guide and loader, Contracts API and vectors, and the three Git heads. No network polling or credentials are needed.
+`verification/out/ci.json` records the latest trigger, input digest and exit code. Omit `--watch` for one CI job that exits with the
+verification status. The second command proves automatic triggering and recovery in a disposable tree. No hosted workflow is installed.
+
+### Binding and prose review
+
+A changed Web binding requires reading the affected card and its Keys block in both languages. Correct the sheet or record the review
+with `python3 -I tools/tutorials.py review bindings GUIDE --reviewer NAME`. This updates only the binding evidence. A sheet change
+that also changes rendered English still requires the separate STE review below. Neither `build` nor `generate-cards` writes reviews.
 
 ## Runtime simulation
 
     sh verification/runtime_sim.sh
+    sh verification/make_evidence.sh
 
-Builds the pinned Apps core and Web client from disposable copies under `.t/`. It then asks the core for an embedded, a locally overridden and a fallback guide page, and presses `?` on the screen in
-the Web client under headless Chromium, and compares the keys Web draws with the sheet's. It exits 0 only when all cases render as expected, and writes
-[verification/evidence/runtime-sim.md](verification/evidence/runtime-sim.md). `sh verification/make_evidence.sh` writes
-[verification/evidence/stale-report-demo.md](verification/evidence/stale-report-demo.md): a changed key and an English edit flag their
-dependencies, and a review clears them.
-
-The simulation needs network, node, cmake and a C++ compiler, so it is not part of
-`verify.sh`. `RT_CLEAN=1` also removes the downloaded clones, npm cache and browser first.
+The first command builds the pinned Apps and Web sources in `.t/rt` and checks the two languages through a disposable loopback pair.
+It checks the complete set before building the missing and stale STE examples. It also runs the Apps guide tests, Contracts vectors
+and Web rendering checks. A real Chromium drives `?`, related-page navigation and Escape. See the
+[runtime evidence](verification/evidence/runtime-sim.md) and the [setup, offline option and capture instructions](docs/guide-proof.md).
+The second command verifies the [negative and recovery cases](verification/evidence/stale-report-demo.md) in temporary clones.
+Both scripts fail on unexpected results. Neither requires a station.
 
 ## Generate
 

@@ -19,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cardlib  # noqa: E402
+import bindings  # noqa: E402
 from tutlib import (ROOT, Fail, Web, canon, check_captures, check_pins, config, load_json, load_walk, parse_lesson,  # noqa: E402
                     prose_hash, render_lesson, resolve_record, row_parts, row_slug, sha, step_digest, repo_dir)
 
@@ -36,7 +37,11 @@ def compute(root, cfg, web):
     """Everything generated, from the sources: {path: text}, records, and lesson rows."""
     out, records, rows = {}, {}, []
     led = cardlib.ledger(root)["lessons"]
-    for lid in lessons(root):
+    ids = lessons(root)
+    missing = {key.split("/")[0] for key in led} - set(ids)
+    if not ids or missing:
+        raise Fail(f"Restore the missing English lessons in tutorial/lessons: {sorted(missing) or 'no lessons found'}", 2)
+    for lid in ids:
         fm, en_blocks, _ = parse_lesson(Path(root) / "tutorial" / "lessons" / f"{lid}.en.md")
         wid = fm["walk"]
         wtext = (Path(root) / "tutorial" / "walks" / f"{wid}.json").read_text()
@@ -69,7 +74,7 @@ def compute(root, cfg, web):
                              owner="Tutorials", fix=f"Revise the '{sid}' block of {lid}.{lang}.md, then `python3 -I tools/tutorials.py review lesson {lid} --step {sid} --reviewer NAME`")
                 else:
                     L = led.get(f"{lid}/{sid}")
-                    if not L or L.get("en_sha256") != enh or L.get("ste_sha256") != prose_hash(b["prose"]):
+                    if not L or not L.get("reviewer", "").strip() or L.get("en_sha256") != enh or L.get("ste_sha256") != prose_hash(b["prose"]):
                         why = "not reviewed" if not L else ("English changed since the review" if L.get("en_sha256") != enh else "STE prose edited since the review")
                         r.update(status="stale", dep=f"review ledger tutorial/reviews.json: {why}", owner="Tutorials",
                                  fix=f"Read the block against the English, then `python3 -I tools/tutorials.py review lesson {lid} --step {sid} --reviewer NAME`")
@@ -186,11 +191,13 @@ def cmd_check(a, root):
         cardlib.reviewer_kind(ledles[r["card"]]["reviewer"]) == "person" for r in les if r["card"] in ledles)
     lines.append(f"STE reviews that are current: {persons} by a person, {len(ste) + len(les) - persons} by an agent only "
                  f"(of {len(ste)} cards and {len(les)} lesson blocks)")
+    if fails:
+        lines.extend(["Generated output drift:", *fails])
     txt = "\n".join(lines) + "\n\n" + report(rows, lrows, cap, unused, a.strict)
     if a.report:
         Path(a.report).parent.mkdir(parents=True, exist_ok=True)
         Path(a.report).write_text(txt + "\n")
-        Path(a.report).with_suffix(".json").write_text(canon({"cards": rows, "lessons": lrows, "pictures": cap,
+        Path(a.report).with_suffix(".json").write_text(canon({"cards": rows, "lessons": lrows, "pictures": cap, "outputs": fails,
                                                               "totals": {"cards": cardlib.totals(rows), "lessons": cardlib.totals(lrows)}}))
     print(txt)
     for r in rows:
@@ -213,6 +220,16 @@ def cmd_check(a, root):
 
 def cmd_review(a, root):
     cfg = config(root)
+    if not a.reviewer.strip():
+        raise Fail("Name the reviewer who read the changed text or bindings")
+    if a.what == "bindings":
+        cards = cardlib.Cards(cfg, root, Web(cfg, root))
+        file = bindings.review_path(root)
+        book = load_json(file)
+        book[a.id] = bindings.reviewed(cards, bindings.groups_of(cards), a.id, a.reviewer)
+        file.write_text(canon(book))
+        print(f"reviewed Web bindings for {a.id} at {cards.web.rev}")
+        return 0
     if a.what == "card":
         print(cardlib.review_card(root, cfg, Web(cfg, root), a.id, a.reviewer))
         return 0
@@ -247,7 +264,9 @@ def cmd_sidecar(a, root):
     fm, _, _ = parse_lesson(Path(root) / "tutorial" / "lessons" / f"{lid}.en.md")
     row = slug.replace("new-", "new:")
     rec = records[(fm["walk"], row)]
-    png.with_suffix(".json").write_text(canon({"lesson": lid, "walk": fm["walk"], "row": row, "step": step,
+    if not png.is_file() or not any(s["id"] == step for s in rec["steps"]):
+        raise Fail(f"{png.name}: missing picture or unknown step {step}")
+    png.with_suffix(".json").write_text(canon({"pngSha256": sha(png.read_bytes()), "lesson": lid, "walk": fm["walk"], "row": row, "step": step,
                                                "stepSha256": step_digest(rec, step), "webRev": web.rev}))
     print(f"wrote {png.with_suffix('.json').relative_to(root)}")
     return 0
@@ -349,7 +368,7 @@ def main(argv=None):
     p.add_argument("--web", help="a Web tree to write src/core/core-guide/ into")
     p.add_argument("--check", action="store_true", help="write nothing; exit 1 if a file would change")
     p = sub.add_parser("review")
-    p.add_argument("what", choices=["card", "lesson"])
+    p.add_argument("what", choices=["card", "lesson", "bindings"])
     p.add_argument("id")
     p.add_argument("--step")
     p.add_argument("--reviewer", required=True)
@@ -380,6 +399,11 @@ def main(argv=None):
             return 1 if any(r["status"] != "current" and not r.get("waived") for r in rows) else 0
         return {"generate-cards": cmd_generate_cards, "review": cmd_review, "sidecar": cmd_sidecar, "import-walk": cmd_import_walk}[a.cmd](a, root)
     except Fail as e:
+        if a.cmd == "check" and a.report:
+            path = Path(a.report)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(f"FAIL: {e}\n")
+            path.with_suffix(".json").write_text(canon({"error": str(e), "exit": e.code}))
         print(f"FAIL: {e}", file=sys.stderr)
         return e.code
 

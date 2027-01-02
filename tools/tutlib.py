@@ -401,8 +401,11 @@ def check_captures(root, records):
     """Each picture needs a sidecar whose digest equals the step's record. Returns (problems, lines)."""
     probs = []
     cdir = Path(root) / "tutorial" / "captures"
-    if not cdir.is_dir():
-        return probs
+    for required in config(root).get("captures", []):
+        if not (cdir / required).is_file():
+            probs.append({"item": required, "kind": "capture", "state": "missing", "dep": "tutorial/sources.json",
+                          "owner": "Tutorials", "fix": f"Run sh verification/runtime_sim.sh and review .t/rt/{required} "
+                          "before copying it to tutorial/captures and writing the sidecar"})
     for png in sorted(cdir.glob("*.png")):
         side = png.with_suffix(".json")
         name = png.name
@@ -419,11 +422,17 @@ def check_captures(root, records):
         if rec is None or not any(s["id"] == sc.get("step") for s in rec["steps"]):
             probs.append({"item": name, "kind": "capture", "state": "stale", "dep": f"walk {sc.get('walk')} step {sc.get('step')}",
                           "owner": "Tutorials", "fix": "the walk or step is gone; delete the picture and its sidecar"})
+        elif name != f"{sc.get('lesson')}.{sc.get('step')}.{row_slug(sc['row'])}.png":
+            probs.append({"item": name, "kind": "capture", "state": "stale", "dep": "sidecar names a different step",
+                          "owner": "Tutorials", "fix": f"retake the picture and run `python3 -I tools/tutorials.py sidecar {name}`"})
+        elif sc.get("pngSha256") != sha(png.read_bytes()) or sc.get("webRev") != rec["sources"]["mARScom-web"]["rev"]:
+            probs.append({"item": name, "kind": "capture", "state": "stale", "dep": "image bytes or Web revision changed",
+                          "owner": "Tutorials", "fix": f"retake the picture, then `python3 -I tools/tutorials.py sidecar {name}`"})
         elif sc.get("stepSha256") != step_digest(rec, sc["step"]):
             probs.append({"item": name, "kind": "capture", "state": "stale",
                           "dep": f"record {sc['walk']}.{row_slug(sc['row'])} step {sc['step']} changed since the picture",
                           "owner": "Tutorials",
-                          "fix": f"retake the picture with the Web screenshot tool, then `python3 -I tools/tutorials.py sidecar {name}`"})
+                          "fix": f"retake the picture with `sh verification/runtime_sim.sh`, review and copy it from .t/rt, then `python3 -I tools/tutorials.py sidecar {name}`"})
     for side in sorted(cdir.glob("*.json")):
         if not side.with_suffix(".png").is_file():
             probs.append({"item": side.name, "kind": "capture", "state": "stale", "dep": "picture missing", "owner": "Tutorials",

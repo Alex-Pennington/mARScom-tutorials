@@ -14,6 +14,8 @@ rendered text, so a key change in a sheet flags the card. Regeneration never wri
 import re
 from pathlib import Path
 
+import bindings
+
 from tutlib import ROOT, Fail, expand, load_json, repo_dir, sha, canon
 
 HDR = "; EN_SHA256 "
@@ -251,21 +253,26 @@ def build_rows(cfg, root, web):
     apps = {lang: read_cards(expand(cfg, cfg["cards"][lang], root)) for lang in ("en", "ste")}
     feats = cards.feats
     led = ledger(root)["cards"]
-    ids = sorted(set(en) | set(mirror["en"]) | set(ste) | set(apps["en"]))
+    approved = load_json(bindings.review_path(root))
+    ids = sorted(set(approved) | set(led) | set(en) | set(ste) | set(mirror["en"]) | set(mirror["ste"])
+                 | set(apps["en"]) | set(apps["ste"]))
     rows = []
     regen = "`python3 -I tools/tutorials.py generate-cards --apps <Apps worktree>`, review the diff, commit"
     sync = "In Web run `npm run core-guide:sync -- <Apps worktree>` (or generate-cards --web), review the diff, commit"
 
     def drift(r, lang, cid, want):
         """A generated copy that is not what the sources give."""
+        issues = []
         for name, have, owner, fix, rel in (("Apps", apps, "Apps", regen, cfg["cards"][lang].split("/", 1)[1]),
                                             ("Web", mirror, "Web", sync, cfg["cards"]["mirror"].split("/", 1)[1]
                                              + ("" if lang == "en" else "/ste"))):
             if have[lang].get(cid) != want:
-                r.update(status="stale" if cid in have[lang] else "missing", owner=owner, fix=fix,
-                         dep=f"{name} {rel}/{cid}.page differs from what tutorial/cards/{lang}/{cid}.page and the sheet give")
-                return True
-        return False
+                issues.append((owner, fix, f"{name} {rel}/{cid}.page", cid not in have[lang]))
+        if issues:
+            r.update(status="missing" if any(i[3] for i in issues) else "stale",
+                     owner=", ".join(i[0] for i in issues), fix=". ".join(i[1] for i in issues),
+                     dep=", ".join(i[2] for i in issues) + f" — expected output of tutorial/cards/{lang}/{cid}.page and its sheet")
+        return bool(issues)
 
     for cid in ids:
         e, probs = cards.render("en", cid) if cid in en else (None, [])
@@ -308,7 +315,7 @@ def build_rows(cfg, root, web):
                           dep=f"English card {cid} changed after the STE card was reviewed, in its words or a sheet key "
                               f"({(m.group(1)[:8] if m else 'no marker')} vs {enh[:8]})",
                           owner="Tutorials", fix=f"Read tutorial/cards/ste/{cid}.page against the English, {again}")
-            elif not L or L.get("en_sha256") != enh or L.get("ste_sha256") != sha(s):
+            elif not L or not L.get("reviewer", "").strip() or L.get("en_sha256") != enh or L.get("ste_sha256") != sha(s):
                 why = "not reviewed" if not L else ("English changed since the review" if L.get("en_sha256") != enh
                                                     else "STE text changed since the review")
                 r2.update(status="stale", dep=f"review ledger tutorial/reviews.json: {why}", owner="Tutorials",
@@ -316,7 +323,11 @@ def build_rows(cfg, root, web):
             else:
                 r2["reviewedBy"] = reviewer_kind(L["reviewer"])
                 drift(r2, "ste", cid, s)
+        live_marker = re.match(rb"; EN_SHA256 ([0-9a-f]{64})\n", apps["ste"].get(cid, b""))
+        if not live_marker or live_marker[1].decode() != sha(apps["en"].get(cid, b"")):
+            r2["fallback"] = True
         rows.append(r2)
+    bindings.check(cards, rows, approved, parse_card)
     return rows
 
 

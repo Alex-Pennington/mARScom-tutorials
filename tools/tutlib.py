@@ -419,6 +419,9 @@ def check_captures(root, records):
         if rec is None or not any(s["id"] == sc.get("step") for s in rec["steps"]):
             probs.append({"item": name, "kind": "capture", "state": "stale", "dep": f"walk {sc.get('walk')} step {sc.get('step')}",
                           "owner": "Tutorials", "fix": "the walk or step is gone; delete the picture and its sidecar"})
+        elif sc.get("pngSha256") != sha(png.read_bytes()) or sc.get("webRev") != rec["sources"]["mARScom-web"]["rev"]:
+            probs.append({"item": name, "kind": "capture", "state": "stale", "dep": "image bytes or Web revision changed",
+                          "owner": "Tutorials", "fix": f"retake the picture, then `python3 -I tools/tutorials.py sidecar {name}`"})
         elif sc.get("stepSha256") != step_digest(rec, sc["step"]):
             probs.append({"item": name, "kind": "capture", "state": "stale",
                           "dep": f"record {sc['walk']}.{row_slug(sc['row'])} step {sc['step']} changed since the picture",

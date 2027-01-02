@@ -601,6 +601,16 @@ class TestStale(Tree):
         self.assertEqual(rc, 1)
         self.assertIn("missing", out)
 
+    def test_named_capture_cannot_disappear_with_its_sidecar(self):
+        self.setup_clean()
+        path = self.root / "tutorial/sources.json"
+        cfg = json.loads(path.read_text())
+        cfg["captures"] = ["T07.settings.new-en.png"]
+        w(path, cfg)
+        rc, out = self.check()
+        self.assertEqual(rc, 1)
+        self.assertIn("T07.settings.new-en.png: missing", out)
+
     def test_missing_source_is_an_input_error(self):
         os.environ["TUT_WEB"] = str(self.tmp / "nowhere")
         shutil.rmtree(self.tmp / "web")

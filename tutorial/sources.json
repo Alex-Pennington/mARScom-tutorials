@@ -6,6 +6,7 @@
     "apps": {"repo": "mARScom-apps", "rev": "97694d325dc38e0a39f3555e7667eb41755f9560"},
     "contracts": {"repo": "mARScom-contracts", "rev": "839d7be813326afcd843313451bbc2e283789def"}
   },
+  "captures": ["T11.open-guide.new-en.png", "T11.open-guide.new-ste.png"],
   "rows": ["new:en", "new:ste"],
   "card_sources": {
     "en": "tutorial/cards/en",

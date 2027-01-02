@@ -110,8 +110,8 @@ def check(cards, rows, approved, parse_card):
         if problems:
             if row["status"] == "current":
                 row["status"] = "stale"
-            row["owner"] = ", ".join(filter(None, (row["owner"], "Web / Tutorials")))
+            row["owner"] = ", ".join(sorted({o for o in row["owner"].split(", ") if o} | {"Web", "Tutorials"}))
             row["dep"] = "; ".join(filter(None, [row["dep"], *problems]))
-            row["fix"] = " ".join(filter(None, [row["fix"],
+            row["fix"] = ". ".join(filter(None, [row["fix"].rstrip("."),
                 f"Check tutorial/cards/{lang}/{cid}.page against the named Web files. Correct the input or, "
                 f"after review, run `python3 -I tools/tutorials.py review bindings {cid} --reviewer NAME`."]))

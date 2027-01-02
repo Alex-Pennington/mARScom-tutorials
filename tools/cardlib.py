@@ -271,7 +271,7 @@ def build_rows(cfg, root, web):
         if issues:
             r.update(status="missing" if any(i[3] for i in issues) else "stale",
                      owner=", ".join(i[0] for i in issues), fix=". ".join(i[1] for i in issues),
-                     dep=", ".join(i[2] for i in issues) + f" differs from tutorial/cards/{lang}/{cid}.page and its sheet")
+                     dep=", ".join(i[2] for i in issues) + f" — expected output of tutorial/cards/{lang}/{cid}.page and its sheet")
         return bool(issues)
 
     for cid in ids:

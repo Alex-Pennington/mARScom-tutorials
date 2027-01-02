@@ -10,11 +10,11 @@
     "mARScom-web": {
       "files": {
         "lang/ste/new/compose.json": "196503961cee7464e2feb65722a3d1fa3ebb7caf87e7a005b9bd48b7eb53ad74",
-        "lang/ste/new/frame.json": "64525bea089de985b1c517fa473dce0d38f2dc24e184a38ff533d8b1ae7e8917",
+        "lang/ste/new/frame.json": "61b2a25eba093bb2bd6a399766a7d4003e227280b5845e3320c48a66a65fa499",
         "sheets/new/frame.json": "b27b459b66d17d308018840b054e66bca95b60ffd3b48fd374820d7577058ce8",
         "sheets/new/msg.json": "54592780487ef22ea0540a0c6403be4f0b53b8ab7c0d1a3ecc1d3f3e07f587d2"
       },
-      "rev": "1d57279652bccc9238154a3d7931a184404af44c"
+      "rev": "232565e9250b303d8c341c697c8feeaef0577d2d"
     }
   },
   "steps": [

@@ -17,3 +17,4 @@ case "${1:-}" in
 esac
 python3 -I -m unittest discover -s verification -p 'test_*.py'
 python3 -I tools/tutorials.py check --strict --report verification/out/report.txt "$@"
+python3 -I verification/guide_inputs.py
